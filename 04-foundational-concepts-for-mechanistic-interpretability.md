@@ -38,35 +38,15 @@ Será que coloco isso?
 
 ## 4.5 Circuitos como descrições de mecanismos internos
 
-Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vezes o termo mecanismo e até agora não defini. Entenda como mecanismo interno toda a transformação feita por um modelo usando as ativações e suas unidades de representação para produzir um output específico.
-*Page 25*
+Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vezes o termo mecanismo e até agora não defini. Entenda como mecanismo interno toda a transformação feita por um modelo usando as ativações e suas unidades de representação para produzir um output específico. Uma maneira possível de estudar mecanismos internos é através de circuitos.
 
-Sections 4.2–4.3 introduce neurons and features as representational units for describing what is represented in model activations, and Section 4.4 introduces the computations that transform and route activations through the model. We use the term *mechanism* to refer to the organisation of model activations, their representational units, or the transformations applied to them that together produce a particular model behaviour. A central topic in mechanistic interpretability is identifying and understanding such mechanisms in neural networks
-
-> **Circuit (Figure 3)**
+>**Circuito (Figure 3)**
+Para uma computação específica de um modelo, seja $G$ o gráfico computacional acíclico correspondente. Um circutio $C \subseteq G$ é um subgrafo de $G$, onde:
+>- **Nós:** componetens computacionais, como $\mathrm{Attn}_\ell$ e $\mathrm{MLP}_\ell$, ou unidades de representação, como as features $\phi_i$;
+>- **Arestas:** conexões direcionadas representando fluxo de informação ou transformações entre nós.
 >
-> For a fixed model computation, let $G$ denote the corresponding directed acyclic computational graph. A circuit $C \subseteq G$ is a subgraph of $G$, where:
->
-> - **Nodes:** computational components, such as $\mathrm{Attn}_\ell$ and $\mathrm{MLP}_\ell$, or representational units, such as features $\phi_i$;
-> - **Edges:** directed connections representing information flow or transformation between nodes.
->
-> The subgraph $C$ represents a collection of components and interactions that jointly contribute to a particular computation or model behaviour, and can therefore serve as a description of the underlying mechanism.
+>O subgrafo $C$ representa uma coleção de componentes e interações que contribuem de forma conjunta a um comportamento ou output específico, e pode portanto servir como uma descrição daquele mecanismo correspondente.
 
-> **Examples of Circuits**
->
-> - **Induction head circuit:** Two attention heads cooperate to implement in-context learning (Olsson et al., 2022).
-> - **QK circuits:** Query–Key interactions prioritising specific token positions (Kamath et al., 2025).
-
-*Source: [Fazl_mechinterp_survey.pdf](https://drive.google.com/file/d/1aP6thgRGHvfz_8j95ty_1jKNa73Owm86/view), p. 25. Verbatim excerpts reformatted in Markdown and LaTeX.*
-
-<!-- PDF page 26 -->
-
-*Page 26*
-
-study of circuits has developed along two complementary lines. The first line of work referred to as *capability circuit discovery* by Wu & Barez (2026), aims to identify minimal sets of architectural components, such as attention heads or MLP layers, that are sufficient to reproduce a given *behaviour* or *capability* of the model, such as indirect object identification (Wang et al., 2023), numerical comparison (Hanna et al., 2023), and in-context learning (Kharlapenko et al., 2025
-
-more
-
-leverage
-
-<!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
+**Examplos de circutos**
+ - **Circuito Induction head:** duas cabeças de atenção que cooperativamente implementam in-context learning (Olsson et al., 2022).
+ - **Circuito QK:** Interações entre as matrizes Query-Key que priorizam certas posições de tokens (Kamath et al., 2025).
