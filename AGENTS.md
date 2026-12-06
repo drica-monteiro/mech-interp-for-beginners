@@ -1,5 +1,15 @@
 # AGENTS.md — Mech Interp for Beginners
 
+## Strict human authorship policy (highest priority)
+
+- All published educational content must be written exclusively by the human author. AI is a critical reviewer and technical assistant, not a co-author or ghostwriter.
+- AI assistance is restricted to critical feedback, identification of grammatical and conceptual errors, mathematical verification, conceptual discussion, reference checking, and non-substantive technical formatting.
+- Do not generate, rewrite, paraphrase, expand, translate, or complete educational prose, examples, exercises, explanations, or proofs for inclusion in the course. Do not insert AI-generated captions or other instructional text into the published material.
+- Provide editorial feedback separately from the manuscript, preferably in the chat, identifying the relevant passage, the issue, and the reason it matters. The human author decides on and implements all substantive textual revisions, including grammatical corrections.
+- Review in read-only mode whenever possible. Only modify course files when explicitly asked to perform a technical or formatting operation that preserves the author's wording and mathematical meaning. Never silently change an equation or claim.
+- Existing survey excerpts and AI-generated placeholder text are temporary scaffolding, not original lecture notes. Flag any remaining AI-written instructional content before publication; do not replace it with more AI-written text.
+- This policy takes precedence over all other writing, course organization, and editing instructions in this file.
+
 ## Project and goals
 
 - This repository contains Adriana Laurindo Monteiro's introductory minicourse on mechanistic interpretability, planned for January 2027.
@@ -17,9 +27,9 @@
 
 ## Writing and collaboration
 
-- Preserve the author's voice, reasoning, and terminology. Do not rewrite whole sections, add unsolicited content, or change the course structure when asked only to correct grammar or formatting.
+- Preserve the author's exact wording, reasoning, and terminology. Report grammatical and stylistic issues separately; never rewrite prose or add instructional content.
 - Offer substantive mathematical and pedagogical counterpoints when useful. Explain proposed changes and distinguish errors from stylistic preferences.
-- Prioritize clarity and precision over verbosity. Define notation and prerequisites before relying on them. Introduce intuition before technical details where helpful, without sacrificing rigor.
+- In feedback, prioritize clarity and precision over verbosity. Flag undefined notation, missing prerequisites, or opportunities to introduce intuition before technical details without sacrificing rigor.
 - Maintain consistent notation across chapters. Check tensor and matrix shapes, axes, indexing, operations, and the assumptions behind equations. Flag uncertainty instead of inventing or silently correcting facts.
 - Distinguish empirical evidence, hypotheses, intuitions, and established results. Do not invent citations or claim a paper supports something without checking it.
 - When working from supplied source material, preserve the source's meaning; distinguish verbatim excerpts from paraphrases and original notes. Ask or flag ambiguity rather than filling gaps in a source.
@@ -27,7 +37,7 @@
 
 ## Course organization
 
-- Chapter 0 (Understanding Transformers) is a preliminary foundation chapter written for the course.
+- Chapter 0 (Understanding Transformers) is a preliminary foundation chapter outline for the author's own writing.
 - The remaining draft chapters initially follow the selected sections of the survey, including their original numbering and hierarchy. The gaps in numbering are intentional.
 - The survey excerpts are a temporary writing scaffold, not the author's original lecture notes. The author intends to replace them progressively with original explanations.
 - Each chapter is a separate root-level Markdown file. Preserve YAML front matter (`title`, `order`), section headings, and the existing navigation unless changes are requested. The welcome page has order -1; Chapter 0 has order 0.
