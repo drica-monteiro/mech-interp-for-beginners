@@ -4,6 +4,7 @@
 
 ## Course chapters
 
+- [0. Understanding Transformers](00-understanding-transformers.md)
 - [1. Introduction](01-introduction.md)
 - [2. The Limits of Behavioural Evaluation](02-the-limits-of-behavioural-evaluation.md)
 - [3. The Interpretability Landscape](03-the-interpretability-landscape.md)

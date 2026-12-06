@@ -1,13 +1,14 @@
 ---
 title: Welcome
-order: 0
+order: -1
 permalink: /
 ---
 
 # Draft course outline
 
-Working version of Mech Interp for Beginners, January 2027. The source extracts below are a writing scaffold, not finished lecture notes. Original survey chapter numbers are retained; chapters without selected excerpts are omitted.
+Working version of Mech Interp for Beginners, January 2027. The source extracts below are a writing scaffold, not finished lecture notes. Chapter 0 is a separate introductory chapter on Transformers. Original survey chapter numbers are retained for the remaining chapters; chapters without selected excerpts are omitted.
 
+- [0. Understanding Transformers]({{ '/00-understanding-transformers.html' | relative_url }})
 - [1. Introduction]({{ '/01-introduction.html' | relative_url }})
 - [2. The Limits of Behavioural Evaluation]({{ '/02-the-limits-of-behavioural-evaluation.html' | relative_url }})
 - [3. The Interpretability Landscape]({{ '/03-the-interpretability-landscape.html' | relative_url }})
