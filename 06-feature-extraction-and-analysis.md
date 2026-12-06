@@ -23,6 +23,8 @@ SAEs implement this with neural networks: h are model activations, D = $W_{\math
 
 *Page 32*
 
+SAEs (Figure 6) extract monosemantic features from polysemantic model activations. They are trained to reconstruct activations at a specific location in neural networks, such as the output of an MLP block or an entire transformer layer (i.e., the residual stream), while keeping only a few features active in any given forward pass.
+
 **Sparse Autoencoder (Figure 6)**
 
 A sparse autoencoder learns a component-specific encoder–decoder pair
@@ -35,6 +37,12 @@ $$\hat h_\ell=D(E(h_\ell)),$$
 
 while encouraging the feature activations z = E($h_\ell$) to be sparse. Usually, $d_{\mathrm{sparse}}$ = ed, where e is an integer expansion factor.
 
+**Canonical Formulation.** Given activations of a model component $h_\ell\sim H$, where $H$ is the distribution of that component’s activations over a large corpus, the canonical SAE objective is
+
+$L_{\mathrm{SAE}}=\mathbb{E}_{h_\ell\sim H}\left[\|h_\ell-D(z)\|_2^2+\lambda\|z\|_1\right],\qquad z=E(h_\ell),$
+
+where $\lambda>0$ controls sparsity (Cunningham et al., 2024). Canonical SAEs use $L_1$ regularisation instead of $L_0$ regularisation. This is because, for each feature, $L_0$’s derivative is almost everywhere zero and thus does not provide useful signals for promoting feature sparsity during gradient descent. Additionally, the decoder columns are typically constrained to unit norm. This is to prevent the case where the SAE learns to reduce its $L_1$ loss by generating smaller values of $z$—not exactly 0 so that many features can be active, each having a small coefficient—and enlarging the norm of each column of the decoder to compensate. In this way, the SAE output remains the same, while $L_1$ loss can be substantially reduced, without any real gain in sparsity.
+
 <!-- PDF page 33 -->
 
 *Page 33*
@@ -42,6 +50,12 @@ while encouraging the feature activations z = E($h_\ell$) to be sparse. Usually,
 **From Monosemanticity to Concept Identification.** For each input activation, the raw SAE outputs are just a small set of vectors. Practical interpretability requires identifying the semantic concepts these vectors correspond to in natural language (so that they become human-understandable features). Empirically, SAE features selectively activate on structured token patterns that recur across input sequences, suggesting sensitivity to specific abstract semantic, functional, or lexical concepts (Marks et al., 2024b). Automated analysis pipelines (Gur-Arieh et al., 2025a; Paulo et al., 2025b) aggregate highly activating inputs to infer the concept each feature captures (see Section 12.6 for a detailed discussion
 
 ## 6.5 Challenges and Failure Modes of SAEs
+
+<!-- PDF page 37 -->
+
+*Page 37*
+
+SAEs have become a standard tool for feature extraction, but they exhibit systematic failure modes that undermine their interpretability claims. It is therefore essential to understand these issues when using SAEs as mechanistic tools. This section provides a systematic discussion of them.
 
 ### 6.5.1 Dead Features
 
@@ -73,7 +87,7 @@ dictionary learning, identifiability holds under low-coherence conditions, i.e.,
 
 *Page 41*
 
-multi-layer feature extraction and analysis, revealing how representations and features associated with particular model components—most commonly MLP blocks—transform across depth.
+Standard SAEs analyse individual layers in isolation. However, features can evolve as information propagates through the network. Transcoders (Figure 7a), cross-layer transcoders (Figure 7b), and crosscoders (Figure 9) enable multi-layer feature extraction and analysis, revealing how representations and features associated with particular model components—most commonly MLP blocks—transform across depth.
 
 ## 6.8 Case Study: Induction Heads
 
