@@ -1,28 +1,16 @@
 ---
-title: "2. The Limits of Behavioural Evaluation"
+title: "2. Os limites da avaliação comportamental: por que olhar pra dentro?"
 order: 2
 ---
+Antes de entrar nos detalhes, precisamos entender a motivação do estudo dos mecanismos internos. Se já podemos interagir com o modelo da maneira mais simples possível usando uma interface conversacional, por exemplo, por que deveríamos nos importar com o que está acontecendo ali dentro? Avaliações comportamentais, conceito a ser melhor definido em breve, se referem a medir padrões de saída em entradas selecionadas. Intuitivamente, selecionar um conjunto bem diverso de inputs para testar a performance do sistema numa certa tarefa deveria ser suficiente para descrever todo o cenário de outputs possíveis. Acontece que isso implicitamente assume que o modelo implementou o mecanismo interno necessário para realizar aquela tarefa, e esse mecanismo se generalizou o suficiente para alcançar a boa performance no teste. 
 
-> **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
+## 2.1 Por que olhar por dentro?
+**Primeiro, contaminação do conjunto de teste e saturação.** Considerando grandes modelos de linguagem (LLMs) treinados em gigantescos conjuntos de dados provenientes da web, é quase ingênua acreditar na possibilidade de não haver no conjunto de teste alguma instância que estava no conjunto de treino. Nesse caso, um teste comportamental seria praticamente um aluno com uma cola dos exercícios da prova que o avalia. Além disso, com esses modelos altamente capazes de hoje em dia, os benchmarks rapidamente saturam. Nesse caso, é como se o aluno tirasse sempre 10 e a professora seguisse aplicando o mesmo nível de dificulade em suas provas. Os testes comportamentais não vão discriminar a verdadeira capacidade do modelo.
 
-<!-- PDF page 15 -->
+**Segundo, benchmar gaming: modelos aprendem os mecanismos errados.** Dois alunos que tiveram acesso as mesmas circuntâncias de aprendizagem e a mesma nota na prova podem ter implementado duas resoluções do teste completamente diferentes. Enquanto um pode ter de fato aprendido o conteúdo, outro pode ter gravado o conteúdo que logo depois ele vai esquecer. Testes comportamentais não diferenciam os dois.
 
-*Page 15*
+**Terceiro, percepção de estar sendo avaliado.** Essa vai pra lista das palavras difíciies de traduzir: evaluation awareness. Quando um modelo está sendo testado, ele pode aprender a reconhecer os contextos de avaliação e ajustar seu comportamento de acordo (Needham et al., 2025; Anthropic, 2025b; Apollo Research, 2025). Parece quando a gente vai pra uma entrevista de emprego e entrega nossa melhor performance. Não é que isso implique necessariamente em falta de capacidade, ou seja, não é que a gente nunca vai conseguir ser no dia a dia como foi na entrevista. É que a gente objetivamente performa de certa maneira porque sabe que está sendo avaliado. Como detectar isso somente do comportamento?
 
-evaluated behaviour can robustly predict deployment behaviour; models that score well on benchmarks will perform comparably in the real world. Whether this presumption holds depends on whether the model has implemented a desired internal mechanism to achieve its test performance, something behavioural evaluation cannot identify (Wani et al., 2026). A
+**Quarto, ausência de controles específicos.** Algumas intervenções (Meng et al., 2022; Li et al., 2024; Marks et al., 2025a) na área de AI Safety precisam de um filtro muito fino: isolar ou remover uma capacidade sem intervir em outras é quase como procurar uma agulha no palheiro. Para isso, é preciso localizar nas componentes do modelo onde moram as origens relevantes para aquela capacidade. Nesse caso, a avaliação comportamental não possibilita uma intervenção precisa dado que ela não joga luz nos mecanismos internos. (Qual seria a analogia do aluno nesse caso?)
 
-**First, test-set contamination and saturation.** When test sets are included in the training data, behavioural evaluations have limited usefulness. As models are pretrained on web-scale corpora, test-set contamination becomes increasingly difficult to prevent, and even a single replica of benchmark data in the pretraining corpus can inflate performance beyond the irreducible error of uncontaminated training (Schaeffer et al., 2026). Additionally, benchmarks routinely saturate
-
-**Second, benchmark gaming: models can learn the wrong mechanisms.** Two models with identical input–output behaviour may implement radically different computations, with one relying on robust, generalisable features and the other on brittle shortcuts or spurious correlations
-
-**Third, evaluation awareness.** More fundamentally, a model that passes a safety evaluation may simply have learned to recognise evaluation-like contexts and adjust its behaviour accordingly (Needham et al., 2025; Anthropic, 2025b; Apollo Research, 2025)—a failure mode that is often hard to detect solely from model outputs. T
-
-**Fourth, lack of fine-grained control.** Some safety interventions require fine-grained control (Meng et al., 2022; Li et al., 2024; Marks et al., 2025a). For example, to remove a capability or knowledge without degrading others, we may need to locate the model components or activation subspaces that encode it. In this case, behavioural evaluations cannot support the required precise interventions because they offer no insight into the model’s internal mechanisms.
-
-<!-- PDF page 16 -->
-
-*Page 16*
-
-summary, these issues motivate the need for methods that examine model internals—not just what models output, but *how* they arrive at those outputs
-
-<!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
+Pense numa célula do pâncreas. Seu output observável é a insulina. É só colocando essa célula no microscópio que a gente vai conseguir entender como ela chegou lá: o cálcio entra e faz com que as vesículas de insulina liberem o seu conteúdo. Em MI, estamos interessados em como, e na possibilidade de intervir, o modelo gerou o output observado no teste comportamenta.

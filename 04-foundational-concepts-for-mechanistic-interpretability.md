@@ -1,124 +1,44 @@
 ---
-title: "4. Foundational Concepts for Mechanistic Interpretability"
+title: "4. Conceitos fundamentais"
 order: 4
 ---
+Essa é uma seção dicionário. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.
 
-> **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
+## 4.1 Compreensão comportamental vs. mecanicista
 
-## 4.1 Behavioural vs. Mechanistic Understanding
+**Interpretabilidade comportamental**
 
-<!-- PDF page 21 -->
+Interpretabilidade comportamental estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ através dos pares de input–output (x, $f_\theta(x)$) para $x\in\mathcal{D}\subseteq\mathcal{X}$, sendo D um conjunto de teste finito. Também podemos usar o termo 'black-box' para nos referirmos a essa classe de métodos, já que nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
 
-*Page 21*
+**Interpretabilidade Mecanística (IM)**
+Interpretabilidade Mecanística estuda um modelo model $f_\theta:\mathcal{X}\to\mathcal{Y}$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros θ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
 
-**Behavioural Interpretability**
+## 4.2 Polissemia neural nas representações do modelo
 
-Behavioural interpretability studies a model $f_\theta:\mathcal{X}\to\mathcal{Y}$ through input–output pairs (x, $f_\theta(x)$) for $x\in\mathcal{D}\subseteq\mathcal{X}$, where D is a finite test set. Behavioural interpretability treats the model as a black box.
+**Conceito.** Um conceito é uma unidade de informação ou conhecimento que pode ser identificada e reutilizada em diferentes contextos e instâncias. Podem corresponder ou não a conceitos familiares para humanos, como 'um cachorro' ou 'a cor vermelha'.
 
-**Mechanistic Interpretability**
+Para um neurônio $n_\ell$ na camada ℓ, considere sua ativação no token de posição t para algum prompt de x, denotado por $n_\ell^t(x)$. Podemos facilmente interpretar esse neurônio se ele responde a somente um único significado semântico. Por exemplo, quando $n_\ell^t(x)$ é maior e positivo toda vez que a posição t corresponder a palavra 'azul' e fica perto de zero caso contrário,e também quando ele tem um efeito causal nas saídas do modelo em direções mais próximas ou mais distantes a conceitos relacionados semanticamente a palavra azul. Nesse caso, podemos concluir que esse neurônio corresponde ao conceito de azul.
 
-Mechanistic interpretability studies a model $f_\theta:\mathcal{X}\to\mathcal{Y}$ by examining its internal computations, including model activations and parameters θ that produce them, at different levels of granularity in relation to its behaviour. In short, mechanistic interpretability characterises how a model’s behaviour or output is computed.
+**Polissemia neural.**Neuron Polysemanticity é o fenômeno em que um neurônio $n_\ell$ responde simultaneamente a múltiplos conceitos. Formalmente, considere dois conceitos distintos $c_1$ e $c_2$ e seus inputs correspondentes $x_1$ e $x_2$, além de duas posições de tokens de interesse $t_{c_1}$ e $t_{c_2}$. As ativações $n_\ell^{t_{c_1}}(x_1)$ e $n_\ell^{t_{c_2}}(x_2)$ são ambas altas, além de também influenciarem causalmente o comportamente do modelo associado aos dois conceitos.
 
-## 4.2 Neuron Polysemanticity in Model Representations
+## 4.3 Features como unidades de representação
 
-<!-- PDF page 21 -->
+Dado que neurônios podem ser polissêmicos, IM passou a olhar para outras alternativas de unidades de análise. Por exemplo, alguns trabalhos mostraram que modelos codificam conceitos interpretáveis a humanos como direções lineares ou variedades de baixa-dimensão no espaço de ativações (Arditi et al., 2024; Wurgaft et al., 2026). 
 
-*Page 21*
+**Feature.** Uma feature $\phi$ associada ao conceito $c$ é i,a estrutura geométrica no espaço de ativações do modelo $\mathbb{R}^d$ cuja ativação contém sinal preditivo e causal para o conceito $c$.
 
-Notably, concepts do not necessarily correspond to categories humans can readily name or understand; neural networks may represent them in ways humans lack the vocabulary to describe
+Note que o termo feature não tem uma formulação matemática precisa quanto a sua forma, premissas e restrições. Além disso, muitos trabalhos divergem quanto ao que se chama de feature e operacionalizam seus métodos de maneiras distintas: alguns podem calculá-las a partir de métodos lineares ou aproximadamente lineares ou componentes linearizadas das representações internas enquanto outros podem considerar features originadas a partir de estuturas nao-lineares (ADICIONAR REFS DE CADA UM DOS CASOS).
 
-<!-- PDF page 22 -->
+⚠️ **Atenção** Feature no contexto de IM não tem o mesmo significado de Machine Learning em geral. Ou seja, feature aqui não é uma variável a ser usada para um algoritmo de regressão ou classificação.
 
-*Page 22*
+### 4.3.1 Espaço de ativações
+É uma cópia de $\mathbb{R}^d$ onde vivem as ativações.
+### 4.3.2 Qual a diferença entre neurônio vs ativação vs pesos
+Será que coloco isso?
 
-For a single neuron $n_\ell$ in layer ℓ, consider its activation at token position t for some input prompt x, denoted by $n_\ell^t(x)$. We can straightforwardly interpret a neuron if it responds to a single concept. For example, if $n_\ell^t(x)$ is large and positive whenever position t corresponds to the word “blue”, remains close to zero otherwise, and can causally shift the model’s outputs towards or away from blue-related concepts when manipulated, we can conclude that the neuron corresponds to the concept of blue.
+## 4.5 Circuitos como descrições de mecanismos internos
 
-## 4.3 Features as Representational Units
-
-<!-- PDF page 22 -->
-
-*Page 22*
-
-has increasingly shifted towards alternative units of analysis. For example, it has been found that models sometimes encode human-interpretable concepts as linear directions or low-dimensional manifolds in the activation space (Arditi et al., 2024; Wurgaft et al., 2026). We thus use the term *feature* broadly to encompass any model representation corresponding to a human-interpretable concept. Such distributed representations motivate analysing the activation space as a whole, rather than individual neurons in isolation
-
-<!-- PDF page 23 -->
-
-*Page 23*
-
-At this stage, we remain agnostic about the precise mathematical form features take and how the model encodes them. Instead, we treat existing methods for identifying and manipulating features as operational approximations shaped by their methodological assumptions and constraints
-
-practice, many such approaches operationalise features as approximately linear or linearised components of internal representations
-
-important caveat is that, for a given concept, an identified manipulable geometric structure—that is, a candidate feature—may be only one of many possible internal representations associated with that concept. For example, a language model may encode the concept of “refusal” in a complex manner across multiple layers and components. Successfully identifying a linear direction in the residual stream that can steer the model towards or away from refusal (Arditi et al., 2024) does not imply that this direction uniquely or exhaustively captures how refusal is represented. Other causally relevant structures (e.g., low-dimensional manifolds) for refusal may also exist but remain unidentified.
-
-## 4.4 Transformer Computation
-
-<!-- PDF page 23 -->
-
-*Page 23*
-
-**Residual Stream and Computational Components**
-
-Let
-
-$$h_\ell^{1:T}(x)\in\mathbb{R}^{d\times T}$$
-
-denote the sequence of residual-stream activations at layer ℓ for an input sequence x, where T is the sequence length and d is the model hidden size. The residual stream serves as the shared communication channel through which transformer components exchange information. Below, in this box, we let $h_\ell(x)$ := $h_\ell^{1:T}(x)$ to simplify the notation.
-
-<!-- PDF page 24 -->
-
-*Page 24*
-
-For a standard transformer layer ℓ, consisting of a multi-head attention module $\operatorname{Attn}_\ell(\cdot)$ and a multi-layer perceptron $\operatorname{MLP}_\ell(\cdot)$, we have
-
-$$h_\ell^{\prime}(x)=h_{\ell-1}(x)+\operatorname{Attn}_\ell(h_{\ell-1}(x)),$$
-
-$$h_\ell(x)=h_\ell^{\prime}(x)+\operatorname{MLP}_\ell(h_\ell^{\prime}(x))=h_{\ell-1}(x)+\operatorname{Attn}_\ell(h_{\ell-1}(x))+\operatorname{MLP}_\ell(h_\ell^{\prime}(x)).$$
-
-Unrolling the recursion gives
-
-$$h_\ell(x)=h_0(x)+\sum_{k=1}^{\ell}\left(\operatorname{Attn}_k(h_{k-1}(x))+\operatorname{MLP}_k(h_k^{\prime}(x))\right),$$
-
-where $h_0(x)$ denotes the input embedding representation. The equation shows that the residual stream at layer ℓ equals the input embeddings plus the accumulated outputs of all computational components that have written to the residual stream up to that point. This perspective is central to mechanistic interpretability, as it lets us decompose model computation into additive contributions from individual components (Elhage et al., 2021).
-
-For simplicity, we omit layer-normalisation operations from the notation. Following Elhage et al. (2021), most of the layer-normalisation transformation can be absorbed into adjacent linear components
-
-**Attention Module**
-
-A multi-head attention module consists of $N_H$ attention heads operating in parallel. Consider the residual-stream activations $h_\ell^{1:T}(x)$ ∈ $\mathbb{R}^{d\times T}$ and let h := $h_\ell^{1:T}(x)$ for notational simplicity. For each head r ∈{1, . . . , $N_H$}, the residual stream is first projected into query, key, and value representations:
-
-$$Q^r=W_Q^rh,\qquad K^r=W_K^rh,\qquad V^r=W_V^rh,$$
-
-where $W_Q^r, W_K^r, W_V^r$ ∈ $\mathbb{R}^{d_{\mathrm{head}}\times d}$ and $d_{\mathrm{head}}$ denotes the dimensionality of each attention head. The *attention pattern* of head r is then computed as
-
-$$A^r=\operatorname{softmax}\left(\frac{(Q^r)^\top K^r}{\sqrt{d_{\mathrm{head}}}}\right)\in\mathbb{R}^{T\times T},$$
-
-where the softmax is applied row-wise. Thus, $A^r_{t,t^{\prime}}$ denotes the attention weight assigned by the query at position t to the key at position t′. The head then writes an update to the residual stream:
-
-$$\Delta h^r=W_O^rV^r(A^r)^\top,$$
-
-where $W_O^r$ ∈ $\mathbb{R}^{d\times d_{\mathrm{head}}}$. The output of the full multi-head attention module is the sum of the contributions from all heads:
-
-$$\operatorname{Attn}(h)=\sum_{r=1}^{N_H}\Delta h^r.$$
-
-<!-- PDF page 25 -->
-
-*Page 25*
-
-**MLP Block**
-
-An MLP block applies a position-wise nonlinear transformation to each position of the residual stream. In the canonical transformer architecture (Vaswani et al., 2017), this transformation takes the form
-
-$$\Delta h_{\mathrm{MLP}}=W_2\,\sigma(W_1h+b_1)+b_2,$$
-
-where $W_1$ ∈ $\mathbb{R}^{d_{\mathrm{mlp}}\times d}$, $W_2$ ∈ $\mathbb{R}^{d\times d_{\mathrm{mlp}}}$, and σ(·) denotes a nonlinear activation function, for which the original transformer uses ReLU (Nair & Hinton, 2010). The same transformation is applied independently at each position in the sequence. MLP blocks primarily transform and generate internal features, writing new directions into the residual stream.
-
-Notably, $W_1$ typically projects the activations into a much higher-dimensional space ($d_{\mathrm{mlp}}$ ≫d), which has recently been found to yield more interpretable representations natively in the model (Nikankin et al., 2025; Arora et al., 2026).
-
-## 4.5 Circuits as Descriptions of Internal Mechanisms
-
-<!-- PDF page 25 -->
-
+Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vezes o termo mecanismo e até agora não defini. Entenda como mecanismo interno toda a transformação feita por um modelo usando as ativações e suas unidades de representação para produzir um output específico.
 *Page 25*
 
 Sections 4.2–4.3 introduce neurons and features as representational units for describing what is represented in model activations, and Section 4.4 introduces the computations that transform and route activations through the model. We use the term *mechanism* to refer to the organisation of model activations, their representational units, or the transformations applied to them that together produce a particular model behaviour. A central topic in mechanistic interpretability is identifying and understanding such mechanisms in neural networks

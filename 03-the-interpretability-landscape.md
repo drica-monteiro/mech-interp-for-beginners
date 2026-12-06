@@ -1,13 +1,18 @@
 ---
-title: "3. The Interpretability Landscape"
+title: "3. IA Interpretabilidade (como traduzir ai interpretability): uma visão geral"
 order: 3
 ---
+<!-- NAO SEI SE VOU MANTER ESSA SECAO -->
 
-> **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
+Na seção anterior tivemos um brilho do porque IM é necessária. Mas o campo de interpretabilidade em Inteligência Artificial (IA) é um termo guarda-chuva sob o qual estão várias abordagens que se diferem em como elas sao aplicadas e quais conclusões elas fornecem. Aparece uma pergunta central: quando um análise mecanicista é necessária e quando métodos mais simples são suficientes?
+
+
+
+This section discussed different interpretability methods based on the evidence they provide. Behavioural methods measure and analyse model responses to inputs; concept-based methods explain predictions through human-interpretable concepts; input attribution methods identify which parts of the input influence an output; probing tests what information is decodable from representations; mechanistic methods identify and describe internal mechanisms that produce a behaviour. Among them, mechanistic analysis offers the strongest claims, but it is costly, often incomplete, and does not guarantee reliable control. In the next section, we introduce the core concepts on which mechanistic analysis is built
 
 ## 3.1 Behavioural Methods
 
-<!-- PDF page 17 -->
+
 
 *Page 17*
 
@@ -83,6 +88,5 @@ Furthermore, an intervention that successfully steers one model’s behaviour on
 
 challenges but not fundamental barriers. Active research in areas such as establishing more effective representational units, discovering more robust model properties, developing more efficient circuit-discovery methods, and designing more reliable intervention approaches across distributions is working to address them. Nevertheless, these studies highlight a clear gap between mechanistic explanation and reliable control or safety guarantees
 
-This section discussed different interpretability methods based on the evidence they provide. Behavioural methods measure and analyse model responses to inputs; concept-based methods explain predictions through human-interpretable concepts; input attribution methods identify which parts of the input influence an output; probing tests what information is decodable from representations; mechanistic methods identify and describe internal mechanisms that produce a behaviour. Among them, mechanistic analysis offers the strongest claims, but it is costly, often incomplete, and does not guarantee reliable control. In the next section, we introduce the core concepts on which mechanistic analysis is built
 
 <!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
