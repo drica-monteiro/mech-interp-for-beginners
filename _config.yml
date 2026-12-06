@@ -1,0 +1,13 @@
+title: Mech Interp for Beginners
+description: An introductory course in mechanistic interpretability
+markdown: kramdown
+kramdown:
+  math_engine: mathjax
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: lesson
+exclude:
+  - README.md
+  - EDITING.md

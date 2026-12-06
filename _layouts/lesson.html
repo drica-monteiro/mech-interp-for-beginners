@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><span>Minicourse · January 2027</span></header>
+<div class="shell">
+<aside><nav aria-label="Course contents"><p class="eyebrow">Course contents</p>
+{% assign lessons = site.pages | where_exp: 'p', 'p.order != nil' | sort: 'order' %}
+{% for lesson in lessons %}<a class="{% if page.url == lesson.url %}active{% endif %}" href="{{ lesson.url | relative_url }}" {% if page.url == lesson.url %}aria-current="page"{% endif %}>{{ lesson.title | escape }}</a>{% endfor %}
+</nav></aside>
+<main><p class="eyebrow">Course notes</p><h1>{{ page.title | escape }}</h1>{{ content }}
+{% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
+{% for lesson in lessons %}{% if found %}{% assign next = lesson %}{% break %}{% endif %}{% if lesson.url == page.url %}{% assign found = true %}{% else %}{% assign prev = lesson %}{% endif %}{% endfor %}
+<div class="pager">{% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}">{{ next.title | escape }} →</a>{% endif %}</div>
+</main></div></body></html>
