@@ -4,7 +4,7 @@ order: 0
 ---
 
 <!-- Preliminary chapter outline. Add your own lecture notes below each heading. -->
-
+TESTE USANDO O VSCODE PARA ALTERAR OS .md
 ## 0.1 From text to tokens and embeddings
 
 ## 0.2 The Transformer architecture
