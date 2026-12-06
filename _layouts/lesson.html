@@ -19,4 +19,5 @@
 {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
 {% for lesson in lessons %}{% if found %}{% assign next = lesson %}{% break %}{% endif %}{% if lesson.url == page.url %}{% assign found = true %}{% else %}{% assign prev = lesson %}{% endif %}{% endfor %}
 <div class="pager">{% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}">{{ next.title | escape }} →</a>{% endif %}</div>
+<footer style="margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.65"><p>© 2026 Adriana Laurindo Monteiro. Original educational content is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, unless otherwise indicated. Third-party materials retain their respective licenses.</p></footer>
 </main></div></body></html>
