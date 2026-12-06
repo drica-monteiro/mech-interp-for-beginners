@@ -43,6 +43,22 @@ Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vez
 
 Sections 4.2–4.3 introduce neurons and features as representational units for describing what is represented in model activations, and Section 4.4 introduces the computations that transform and route activations through the model. We use the term *mechanism* to refer to the organisation of model activations, their representational units, or the transformations applied to them that together produce a particular model behaviour. A central topic in mechanistic interpretability is identifying and understanding such mechanisms in neural networks
 
+> **Circuit (Figure 3)**
+>
+> For a fixed model computation, let $G$ denote the corresponding directed acyclic computational graph. A circuit $C \subseteq G$ is a subgraph of $G$, where:
+>
+> - **Nodes:** computational components, such as $\mathrm{Attn}_\ell$ and $\mathrm{MLP}_\ell$, or representational units, such as features $\phi_i$;
+> - **Edges:** directed connections representing information flow or transformation between nodes.
+>
+> The subgraph $C$ represents a collection of components and interactions that jointly contribute to a particular computation or model behaviour, and can therefore serve as a description of the underlying mechanism.
+
+> **Examples of Circuits**
+>
+> - **Induction head circuit:** Two attention heads cooperate to implement in-context learning (Olsson et al., 2022).
+> - **QK circuits:** Query–Key interactions prioritising specific token positions (Kamath et al., 2025).
+
+*Source: [Fazl_mechinterp_survey.pdf](https://drive.google.com/file/d/1aP6thgRGHvfz_8j95ty_1jKNa73Owm86/view), p. 25. Verbatim excerpts reformatted in Markdown and LaTeX.*
+
 <!-- PDF page 26 -->
 
 *Page 26*
