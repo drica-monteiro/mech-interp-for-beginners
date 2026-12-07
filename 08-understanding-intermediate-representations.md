@@ -1,67 +1,53 @@
 ---
-title: "8. Understanding Intermediate Representations"
+title: "8. Colocando uma lente nas representações intermediárias"
 order: 8
 ---
 
 > **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
 
-## 8.1 Logit Lens: Tracing Predictions Through Depth
+Essa seção discute técnicas que traduzem representações intermediárias direto para linguagem natural. Todas as três abordagens aqui descritas são 'técnicas de decodificação', no sentido de transformar representações intermediárias em tokens intelegíveis para humanos. Em particular, podemos dizer que as duas primeiras, *logit* e *tuned lens* tentam responder 'o que o modelo provavelmente diria nessa etapa?' enquanto a terceira, *J-lens* investiga 'o que o modelo está internamente calculando?'.
 
-<!-- PDF page 67 -->
+## 8.1 Logit Lens: 
 
-*Page 67*
+**Logit Lens (Figure 10)** A técnica logit lens (nostalgebraist, 2020) aplica a matriz de unembedding $W_U$ em qualquer camada intermediária ℓ resultando nas logits, isto é, nos scores que podem ser traduzidos em probabilidades sobre o vocabulário do modelo. Para uma ativação $h_\ell$ na camada ℓ, logit lens computa:
+$$\mathrm{logits}_\ell=W_Uh_\ell.$$
+O objetivo é produzir uma trajetória da previsão do modelo, mostrando quando e onde o modelo se compromete a gerar certos tokens.
 
-**Logit Lens (Figure 10)**
-
-Logit lens (nostalgebraist, 2020) applies the model’s unembedding matrix to activations at intermediate layers, revealing what the model *would predict* if computation stopped at that layer. For a hidden activation $h_\ell$ at layer ℓ, logit lens computes:
-
-$$\mathrm{logits}_\ell=W_Uh_\ell,$$
-
-where $W_U$ represents the model’s unembedding matrix. Applying it across layers reveals the prediction trajectory, showing when and where the model commits to specific outputs (nostalgebraist, 2020).
-
-## 8.2 Tuned Lens: Learning Per-Layer Transforms
-
-<!-- PDF page 68 -->
-
-*Page 68*
-
-**Tuned Lens**
-
-Tuned lens (Belrose et al., 2025) addresses logit lens’ concern of representational mismatch by learning per-layer affine transformations that map intermediate activations to the output layer’s activation space: 
+## 8.2 Tuned Lens:
+**Tuned Lens** Tuned lens (Belrose et al., 2025) também produz um ranking de tokens mais prováveis numa camada específica da rede, porém ela tenta resolver um gap da logit lens que é a incompatibilidade entre o que a lens aprende e a distribuição final. Para isso, o método aprende a melhor representação afim que mapa a distribuição referente às ativações daquela camada à distribuição final do output: 
 
 $$\mathrm{logits}_\ell^{\mathrm{TL}}=W_U(W_\ell h_\ell+b_\ell),$$
 
-where $W_\ell$ and $b_\ell$ are learned affine transformations for layer ℓ. These transforms are trained to minimise the divergence between the tuned lens’ predicted distribution $p_\ell^{\mathrm{TL}}=\operatorname{softmax}(\mathrm{logits}_\ell^{\mathrm{TL}})$ and the model output distribution $p_{\mathrm{final}}$ via:
+onde $W_\ell$ e $b_\ell$ são aprendidos por camada ℓ. Essa transformação afim é obtida por meio do seguinte problema de minimização entre a distribuição prevista pela tuned lens $p_\ell^{\mathrm{TL}}=\operatorname{softmax}(\mathrm{logits}_\ell^{\mathrm{TL}})$ e a distribuição final do modelo $p_{\mathrm{final}}$ via:
 
 $$\min_{W_\ell,b_\ell}\mathbb{E}_{x\sim\mathcal{D}}\left[\mathrm{KL}(p_{\mathrm{final}}(x)\|p_\ell^{\mathrm{TL}}(x))\right].$$
 
-## 8.3 Jacobian Lens: Decoding Computational Dispositions
+## 8.3 Jacobian Lens:
 
-<!-- PDF page 68 -->
-
-*Page 68*
-
-**Jacobian Lens**
-
-Jacobian lens (J-lens; Gurnee et al., 2026) adopts a decoding paradigm distinct from logit lens and tuned lens. It uses the Jacobian to characterise how an intermediate representation influences certain model outputs.
-
-Let $h_\ell^t$ denote the residual stream at layer ℓ and position t. A perturbation to $h_\ell^t$ propagates to the final-layer residual stream at every position t′ ≥t; to first order, this influence is captured by the Jacobian 
+**Jacobian Lens**Jacobian lens (J-lens; Gurnee et al., 2026) calcula uma matriz jacobiana entre as ativações intermediárias e da última camada. Seja $h_\ell^t$ o residual stream da camada ℓ e posição t. Uma perturbação em $h_\ell^t$ se propaga para o residual stream da última camada em toda posição t′ ≥t; o Jacobiano fornece uma aproximação de primeira ordem dessa perturbação
 
 $$\frac{\partial h_{\mathrm{final}}^{t^{\prime}}}{\partial h_\ell^t}.$$
 
-The lens matrix is defined as the expectation of this Jacobian over prompts and positions:
+A matriz de decodificação do J-lens é definida como a média desse Jacobiano sobre prompts e posições:
 
 $$J_\ell=\mathbb{E}_{\mathrm{prompt},\,t,\,t^{\prime}\geq t}\left[\frac{\partial h_{\mathrm{final}}^{t^{\prime}}}{\partial h_\ell^t}\right].$$
 
-<!-- PDF page 69 -->
-
-*Page 69*
-
-J-lens then decodes intermediate representations by
+No fim, J-lens decodifica as representações intermediárias usando
 
 $$p_\ell^{\mathrm{JL}}=\operatorname{softmax}\left(W_U\operatorname{norm}(J_\ell h_\ell)\right).$$
 
-Gurnee et al. (2026) further defined layer-specific concept (token) representations using the rows of $W_UJ_\ell$, called *J-lens vectors*. The inner product between a J-lens vector and $h_\ell$ measures how strongly the current activation will promote the corresponding token in model outputs.
+Gurnee et al. (2026) posteriormente definiu *J-lens vectors* considerando as linhas de $W_UJ_\ell$. O produto interno entre um J-lens vector e $h_\ell$ mede o quão fortemente tal ativação pode favorecer o aparecimento do token correspondente no output do modelo.
+
+Resumindo, J-lens fornece uma aproximação linear local de $h_{\mathrm{final}}^{t^{\prime}}$ na posição t’ ≥ t avaliada em $h_\ell^t$, tomando a média sobre prompts e posições finais de tokens. Ou seja, considere o restante do forward pass como uma função que mapeia $h_\ell^t$ até $h_{\mathrm{final}}^{t^{\prime}}$, com todo o restante fixado. A matriz $J_\ell$ é o jacobiano dessa função. Consider the rest of the forward pass as a function from h_l,t to h_final,t’ for t’ ≥ t, with everything else held fixed. Then consider J, the Jacobian of this function, and average over all prompts and late token positions.
+
+### 8.4 Evidências e limitações
+
+Todas essas três técnicas se mostraram eficientes ao interpretar representações internas. Wendler et al., 2024, mostrou, usando *logit lens*, que no Llama-2 prompts em outras línguas eram decodificados para inglês ao longo das camadas intermediárias para depois trocar para a língua em questão. Tuned lens (Belrose et al., 2023) foram usadas com sucesso para encontrar inputs com prompt-injection. E J-lens fornecem uma espécie de 'espaco de consciência do modelo' ou seja, algo que nos dá uma ideia do que ele estava pensando. Por exemplo, em Gurnee et al. (2026) os autores mostram que ao perguntar *“What is the number of legs on the animal that spins webs?”* o modelo pensa, mas não exibe na resposta, internamente em “spider” e irá responder somente “8”.
+
+
+As *logits* e *tuned lens* são fundamentalmente limitadas a entender o que o modelo provavelmente vai produzir, e isso talvez não reflita as computações internas do modelo. Todas são técnicas de interpretabilidade no nível de tokens, o que limita sua aplicação a conceitos representados por múltiplos tokens ou cálculos não-verbais. Além disso, elas são meramente técnicas correlacionais. Isto é, a leitura obtida a partir de uma *lens* por si só é observacional e afirmações causais carecem de intervenção para concluir que o conceito decodificado é realmente usado pelo modelo. Outra limitação é a localização: alguns trabalhos mostram que as lens possuem boa performance somente num range específico de camadas. Elas podem extrair informação em uma certa camada que o modelo não usa em etapas seguintes do processamento.
+
+
 
 ## 8.6 Probing Classifiers: Capabilities, Critiques, and Causal Limitations
 

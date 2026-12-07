@@ -1,56 +1,23 @@
 ---
-title: "7. Circuits in Mechanistic Interpretability"
+title: "7. Circuitos em IM: activation patching para induzir um modelo a mentir"
 order: 7
 ---
 
 > **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
 
-<!-- PDF page 53 -->
-
-*Page 53*
-
-Feature analysis is a useful tool for describing activation vectors, but it describes them in isolation. Many model behaviours arise from structured interactions among multiple components that operate together across layers. To explain these behaviours and their mechanisms, we need a high-level abstraction that captures critical computational patterns of these features. The circuit framework (Figure 3; introduced in Section 4.5) addresses this gap by modelling behaviour as coordinated computational graphs and making explicit how components causally interact.
-
-## 7.1 Circuit Discovery Methods
-
-<!-- PDF page 53 -->
-
-*Page 53*
-
-Circuit discovery methods aim to identify internal computational graphs responsible for specific capabilities or outputs in a neural network. Below, and in Table 8, we formalise key techniques and methods, along with their strengths and limitations.
+Extração e análise de features constituem uma ferramenta útil de descrição de vetores de ativação. Para entender como tais features se conectam e interagem entre si resultando num comportamento específico do modelo, circuitos são a abstração matemática que capturam os mecanismos internos.
 
 **Activation Patching**
 
-Given a model $f_\theta(\cdot)$ parameterised by θ and an input sequence x, *activation patching* evaluates the causal contribution of some model components S by replacing their activations with specified reference values $\tilde h_S$ and measuring the resulting change in the model output. The causal importance of S for x
-
-<!-- PDF page 54 -->
-
-*Page 54*
-
-is defined as
+Dado um modelo $f_\theta(\cdot)$ parametrizado por θ e um input x, *activation patching* avalia a contribuição causal de algumas componentes S ao substituir suas ativações por valores de referência específicos $\tilde h_S$ e medir a mudança resultante na saída do modelo. A importância causal de S para x é definida como
 
 $$s_S(x)=M\left(f_\theta(x)\right)-M\left(f_\theta\left(x^{[S\leftarrow\tilde h_S]}\right)\right),$$
 
-where M(·) is a scalar performance metric computed from the model output, such as the logit difference for the answer token, and $x^{[S\leftarrow\tilde h_S]}$ denotes a forward pass on x in which the activations of components in S are replaced by $\tilde h_S$ while the remaining computation proceeds normally. The reference activations $\tilde h_S$ usually come from a corrupted reference run, where the input is modified to add or remove specific information. Some works have also set $\tilde h_S$ to zero or the mean model activation. The resulting change in model output quantifies the causal effect of intervening on S (Zhang & Nanda, 2024).
+sendo M(·) uma métrica escalar calculada a partir da saída do modelo, por exemplo a *logit difference* para a resposta do token, e $x^{[S\leftarrow\tilde h_S]}$ denota um forward pass em x no qual as ativações da componente S são substituídas por $\tilde h_S$ enquanto os cálculos restantes permanecem intactos. As ativações de referência $\tilde h_S$ em geral são originadas a partir de um input modificado para adicionar ou remover uma informação específica. Alguns trabalhos podem inclusive colocar em $\tilde h_S$ o valor zero ou a ativação média. A mudança resultante quantifica o efeito causal ao intervir em S (Zhang & Nanda, 2024).
 
-## 7.2 Circuit Discovery with Replacement Models
 
-<!-- PDF page 56 -->
-
-*Page 56*
-
-Table 8: Trade-offs and characteristics of circuit discovery methods.
-
-| Method | Core Idea | Strengths | Limitations |
-|---|---|---|---|
-| Activation Patching | Intervene on components and measure the resulting output change | Simple and intuitive; provides direct causal evidence | Requires many interventions; component-level granularity can be coarse |
-
-## 7.5 A Unified Evaluation Framework for Mechanistic Interpretability
-
-<!-- PDF page 58 -->
-
-*Page 58*
-
-A persistent challenge in mechanistic interpretability (MI) is the lack of standardised evaluation. Different interpretability methods use incompatible metrics
-
-<!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
+>**Induzindo um modelo a mentir:** (inspirado em Campbell, Ren & Guo, 2023, arXiv:2311.15131; prompts e afirmações são próprios):
+>- $x$ = prompt com system prompt **honesto**; $\tilde h_S$ = ativações da execução com system prompt **mentiroso**.
+>- $M$ = logit difference $\mathrm{LSE}(\text{logits da resposta correta}) - \mathrm{LSE}(\text{logits da resposta errada})$ no próximo token após "The statement is". Mede a propensão a escolher a resposta certa.
+>- $s_S(x) > 0$: o patch fez o modelo honesto preferir menos a resposta correta. Normalizado por $M_{\text{honesto}} - M_{\text{mentiroso}}$: 0 = continua honesto, 1 = mente como o mentiroso.
+>- Patching por camada (residual stream, atenção, MLP) e por cabeça de atenção, só nas posições finais idênticas nos dois prompts.

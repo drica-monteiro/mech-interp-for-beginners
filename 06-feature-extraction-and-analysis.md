@@ -3,6 +3,8 @@ title: "6. Análise e extração de Features"
 order: 6
 ---
 
+> **Source material:** Verbatim excerpts from Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, pp. 41–42, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reformatted in Markdown and LaTeX.
+
 ## 6.1 The Sparse Coding Problem
 Sparse Autoencoders são uma classe de algoritmos modernos que usa as ativações numa localidade específica de uma rede neural como um sinal para representar informações de forma esparsa. Eles extraem features monosemânticas de ativações polisemânticas de um bloco MLP ou do residual stream, por exemplo.
 
@@ -51,100 +53,49 @@ $h = D^*z^*+\epsilon$, sendo $D^*$ o dicionário ground-truth e $z^*$ os coefici
 
 ## 6.6 PAREI AQUI Multi-Layer Feature Extraction and Analysis
 
-<!-- PDF page 41 -->
+Enquanto SAEs analisam camadas individuais de forma isoladada, métodos baseados em *transcoders* permitem extração e análise de features em múltiplas camadas.
 
-*Page 41*
+### 6.6.1 Transcoders: considerando as não linearidades
 
-Standard SAEs analyse individual layers in isolation. However, features can evolve as information propagates through the network. Transcoders (Figure 7a), cross-layer transcoders (Figure 7b), and crosscoders (Figure 9) enable multi-layer feature extraction and analysis, revealing how representations and features associated with particular model components—most commonly MLP blocks—transform across depth.
 
-### 6.6.1 Transcoders: Bridging the Nonlinearities
-
-<!-- PDF page 41 -->
-
-*Page 41*
-
-> **Source material:** Verbatim excerpts from Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, pp. 41–42, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reformatted in Markdown and LaTeX.
-
-**Transcoder (Figure 7a)**
-
-A *transcoder* learns a sparse mapping between the input to and output of a model component, such as an MLP block, in layer $\ell$:
+**Transcoder (Figure 7a)** Um transcoder aprende um mapa esparso entre o input e o output de um componente do modelo (e.g. um bloco MLP), numa camada $\ell$:
 
 $h_\ell^{\mathrm{out}}\approx W_{\mathrm{out}}z+b_{\mathrm{out}},\qquad z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$
 
-where $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ are sparse feature activations bridging the nonlinearity between input and output of the MLP, and $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ and $b_{\mathrm{out}}\in\mathbb{R}^d$ are decoder $D$ parameters. The transcoder reconstructs post-nonlinearity activations using features extracted from pre-nonlinearity activations (Dunefsky et al., 2024).
+onde $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ são ativações esparsas das features fazendo a ponte não-linear entre input e output do MLP, e $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ e $b_{\mathrm{out}}\in\mathbb{R}^d$ são os parâmetros do decoder $D$ (Dunefsky et al., 2024).
 
-**Architecture and Motivation.** Standard SAEs do not explain the nonlinear transformations (i.e., weight matrices of MLP blocks and attention heads) themselves that produce the activations. A transcoder achieves this by applying dictionary learning to the mapping, learning features that explain the transformation. Its training minimises
+**Arquitetura e motivação.** Enquanto SAEs não explicam transformações não-lineares (considerando as matriz de peso dos blocos de atenção e MLP) que produziram as ativações, um transcoder aplica a ideia de dictionary learning diretamente ao mapa que liga o input ao output, minimizando a seguinte perda:
 
 $\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2+\lambda\|z\|_1,$
 
-where $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ as defined above.
-
-**When Are Transcoders Necessary?** SAEs extract features from static activations and thus often suffice for residual-stream analysis. Transcoders track how features emerge from input to output and are essential for analysing MLP layers (Dunefsky et al., 2024).
-
-<!-- PDF page 42 -->
-
-*Page 42*
+onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido como acima. Por esse motivo, são mais eficientes em analisar camadas MLP por exemplo enquanto SAEs são o suficiente para analisar ativações do residual stream (Dunefsky et al., 2024). Ou seja, transcoders reconstroem a saída de um bloco a partir da entrada daquele bloco. SAEs por outro lado, encontram alguma representação esparsa para a saída do bloco em análise com base.
 
 ![Figure 7: Transcoders and CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
 
-Figure 7: **Transcoders and CLTs.** Transcoders reconstruct the output of the MLP from its input in the same transformer layer. CLTs extend this by partially reconstructing the outputs of multiple subsequent layers from a single point in the residual stream.
-
 *Figure source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; no annotations reproduced.*
 
-### 6.6.2 Cross-Layer Transcoders: Enabling Better Circuit Analysis
+### 6.6.2 Cross-Layer Transcoders (CLT) 
+Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camamda fixa. CLTs extende esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
 
-**Cross-Layer Transcoder (Figure 7b)**
-
-*Cross-layer transcoders* (CLTs) are sparse feature decompositions spanning all layers of a neural network. At each layer $\ell$, sparse feature activations are read from the residual stream via
+**Cross-Layer Transcoder.**CLTs fornecem uma decomposição esparsa de features espalhadas ao longo de todas as camadas de uma rede. En cada camda $\ell$, as ativações esparsas de uma feature são lidas a partir do residual stream via via
 
 $z_\ell=\sigma_{\mathrm{JumpReLU}}\left(W_{\mathrm{in}}^\ell h_\ell^{\mathrm{in}}\right),$
 
-where $z_\ell^j$ denotes the activation of feature $j$ at layer $\ell$.
+onde $z_\ell^j$ denota a atição de uma feature $j$ na camada $\ell$.
 
-Each feature can write to the MLP outputs of its own layer and all subsequent layers through layer-specific decoder vectors. The contribution from features read at layer $\ell$ to the MLP output at a subsequent layer $\ell'$ is
+Cada feature escreve no output de um bloco MLP de sua própria camada e nas camadas subsequentes por meio dos vetores de decoder de cada camada específica. A contribuição das features lidas na camada $\ell$ para a saída do bloco MLP numa camada subsequente $\ell'$ é
 
 $\hat{h}_{\ell\to\ell'}^{\mathrm{out}}=\sum_j W_{\mathrm{out},j}^{\ell\to\ell'}z_\ell^j,$
 
-where $W_{\mathrm{out},j}^{\ell\to\ell'}$ is the decoder vector from feature $j$ at layer $\ell$ to the MLP output at layer $\ell'$. The reconstructed MLP output at layer $\ell'$ is then
+onde $W_{\mathrm{out},j}^{\ell\to\ell'}$ é o vetor de decoder da feature $j$ na camada $\ell$ para a saída do bloco MLP na camada $\ell'$. A saída do bloco MLP reconstruída numa camada $\ell'$ é então
 
 $\hat{h}_{\ell'}^{\mathrm{out}}=\sum_{\ell=1}^{\ell'}\hat{h}_{\ell\to\ell'}^{\mathrm{out}}=\sum_{\ell=1}^{\ell'}\sum_j W_{\mathrm{out},j}^{\ell\to\ell'}z_\ell^j,$
 
-which approximates the original MLP output $h_{\ell'}^{\mathrm{out}}$.
+o qual aproxima o output original do MLP $h_{\ell'}^{\mathrm{out}}$.
 
-CLTs (Figure 7b) are trained jointly across all $L$ layers to minimise
+CLTs são treinadas minimizando conjuntamente sobre todas as $L$ camadas a seguinte perda: 
 
 $\mathcal{L}=\sum_{\ell'=1}^{L}\left\|\hat{h}_{\ell'}^{\mathrm{out}}-h_{\ell'}^{\mathrm{out}}\right\|_2^2+\lambda\sum_{\ell=1}^{L}\sum_j\tanh\left(c\,z_\ell^j\sqrt{\sum_{\ell'=\ell}^{L}\left\|W_{\mathrm{out},j}^{\ell\to\ell'}\right\|_2^2}\right),$
 
-where $c$ is the sharpness hyperparameter (Ameisen et al., 2025).
+onde $c$ é um hiperparâmetro de sharpness (Ameisen et al., 2025).
 
-## 6.8 Case Study: Induction Heads
-
-<!-- PDF page 47 -->
-
-*Page 47*
-
-Here, we examine induction heads (Olsson et al., 2022), a mechanism found in many modern language models, as a case study. We first describe their conditional-copying function and role in in-context learning, and then relate them to feature-extraction methods such as SAEs and CLTs, which reveal how this computation can be distributed across broader feature circuits
-
-specific attention heads implementing this copying rule.
-
-## 6.9 Comparison with Alternative Feature Extraction Methods
-
-### 6.9.2 Principal Component Analysis
-
-<!-- PDF page 49 -->
-
-*Page 49*
-
-Principal Component Analysis (PCA; Pearson, 1901; Hotelling, 1933) decomposes activations by finding an orthonormal basis of directions that maximise explained variance. Given a mean-centred activation matrix H ∈ $\mathbb{R}^{d\times n}$, where each column is an activation vector, PCA computes a low-rank approximation $H\approx U\Sigma V^\top$, where the columns of U are the principal directions ordered by explained variance. PCA is fast, stable, and scalable. However, PCA imposes constraints and inductive biases that may misalign with neural network activations. Specifically, it identifies principal directions that maximise explained variance in the activation distribution, but much of the information of interest is region- or context-dependent and cannot be captured by variance alone. Moreover, PCA constrains the principal directions to be orthogonal, but in practice the underlying features correlate or partially overlap. Recent benchmarks (Wu et al., 2025b) reflect this misalignment: PCA underperformed most baselines, including SAEs, on both steering and concept-detection evaluations. While PCA can outperform SAEs in some localisation settings (Mueller et al., 2025), it still generally lags behind simple supervised baselines.
-
-## 6.10 Interpretability-by-Design Methods for Intrinsic Interpretability
-
-### 6.10.3 Attention-Sparse Training
-
-<!-- PDF page 51 -->
-
-*Page 51*
-
-transformers, attention patterns produced by an attention head are usually *diffuse*, i.e., every token attends to every other token. Diffuse attention patterns are difficult to interpret and audit. Previous studies have therefore explored *attention-sparse training*, which aims to sparsify attention patterns to make them more interpretable (Lei et al., 2025; Draye et al., 2026
-
-<!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
