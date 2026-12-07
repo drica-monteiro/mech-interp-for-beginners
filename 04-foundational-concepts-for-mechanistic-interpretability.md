@@ -2,7 +2,7 @@
 title: "4. Conceitos fundamentais"
 order: 4
 ---
-Essa é uma seção dicionário. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.
+Essa é uma seção 'dicionário'. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.
 
 ## 4.1 Compreensão comportamental vs. mecanicista
 
@@ -50,3 +50,12 @@ Para uma computação específica de um modelo, seja $G$ o gráfico computaciona
 **Examplos de circutos**
  - **Circuito Induction head:** duas cabeças de atenção que cooperativamente implementam in-context learning (Olsson et al., 2022).
  - **Circuito QK:** Interações entre as matrizes Query-Key que priorizam certas posições de tokens (Kamath et al., 2025).
+
+ ## 4.6 Probes
+ *Probe* é uma função (em geral simples, por exemplo uma função linear) que aprende alguma quantidade de interesse a partir das ativações de uma rede neural.
+
+ ## 4.7 Análise mecanicista
+ Embora AI Interpretability possa ser um termo muito amplo para métodos que trazem um entendimento dos mecanismos de um modelo de IA, vamos usar o termo 'mecanicista' apenas para aqueles cuja análise satisfaz dois critérios:
+ - Análise de componentes internos: tem como alvo as representações intermediárias do modelo, sejam elas neurônios, ativações, features, attention heads etc ou quaisquer outros parâmetros de aprendizado (normalizacao, embedding, unembedding).
+ - Afirmações causais: análises que envolvem intervenção (ablações, patching ou steering) e estabelecem relações de causa e consequência.
+ Uma probe linear por exemplo pode ser ótima estratégia para extrair conceitos decodificados no espaco de ativações, mas é ao realizar uma intervenção causal usando a feature extraída que a probe linear deixa de ser uma abordagem correlacional para se tornar mecanicista.

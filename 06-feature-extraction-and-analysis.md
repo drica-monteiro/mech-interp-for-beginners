@@ -1,15 +1,10 @@
 ---
-title: "6. Feature Extraction and Analysis"
+title: "6. Análise e extração de Features"
 order: 6
 ---
 
-> **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
-
 ## 6.1 The Sparse Coding Problem
-
-<!-- PDF page 32 -->
-
-*Page 32*
+Sparse Autoencoders são uma classe de algoritmos modernos que usa as ativações numa localidade específica de uma rede neural como um sinal para representar informações de forma esparsa. Eles extraem features monosemânticas de ativações polisemânticas de um bloco MLP ou do residual stream, por exemplo.
 
 sparse dictionary learning research question, with SAEs serving as a modern algorithm that uses neural network activations as the signal. Specifically, given data h, a sparse dictionary learning method finds the dictionary D and sparse codes z such that
 
@@ -23,65 +18,38 @@ SAEs implement this with neural networks: h are model activations, D = $W_{\math
 
 *Page 32*
 
-SAEs (Figure 6) extract monosemantic features from polysemantic model activations. They are trained to reconstruct activations at a specific location in neural networks, such as the output of an MLP block or an entire transformer layer (i.e., the residual stream), while keeping only a few features active in any given forward pass.
-
 **Sparse Autoencoder (Figure 6)**
 
-A sparse autoencoder learns a component-specific encoder–decoder pair
+Um SAE aprende um par encoder-decoder de um componente específico de uma rede
 
 $$E:\mathbb{R}^d\to\mathbb{R}^{d_{\mathrm{sparse}}},\qquad D:\mathbb{R}^{d_{\mathrm{sparse}}}\to\mathbb{R}^d,$$
 
-such that activations of a particular model component at a given layer, $h_\ell$∈ $\mathbb{R}^d$ (e.g., the output of the layer-ℓ MLP block), are reconstructed as
+tal que as ativações desse componente numa certa camada, $h_\ell$∈ $\mathbb{R}^d$ (e.g., a saída de um bloco MLP da camada ℓ), são reconstruídas da seguinte forma
 
 $$\hat h_\ell=D(E(h_\ell)),$$
 
-while encouraging the feature activations z = E($h_\ell$) to be sparse. Usually, $d_{\mathrm{sparse}}$ = ed, where e is an integer expansion factor.
+impondo a restrição de esparsidade, isto é, z = E($h_\ell$) satisfaz  $\|z\|_0\$ pequena. Em geral, $d_{\mathrm{sparse}}$ = ed, sendo e um fator de expansão inteiro.
 
-**Canonical Formulation.** Given activations of a model component $h_\ell\sim H$, where $H$ is the distribution of that component’s activations over a large corpus, the canonical SAE objective is
+**Formulação Canônica.** Dadas as ativações de um componente do modelo $h_\ell\sim H$, sendo $H$ a distribuição dessse componente sobre um grande conjunto, o objetivo canônico do SAE é
 
 $L_{\mathrm{SAE}}=\mathbb{E}_{h_\ell\sim H}\left[\|h_\ell-D(z)\|_2^2+\lambda\|z\|_1\right],\qquad z=E(h_\ell),$
 
-where $\lambda>0$ controls sparsity (Cunningham et al., 2024). Canonical SAEs use $L_1$ regularisation instead of $L_0$ regularisation. This is because, for each feature, $L_0$’s derivative is almost everywhere zero and thus does not provide useful signals for promoting feature sparsity during gradient descent. Additionally, the decoder columns are typically constrained to unit norm. This is to prevent the case where the SAE learns to reduce its $L_1$ loss by generating smaller values of $z$—not exactly 0 so that many features can be active, each having a small coefficient—and enlarging the norm of each column of the decoder to compensate. In this way, the SAE output remains the same, while $L_1$ loss can be substantially reduced, without any real gain in sparsity.
+onde $\lambda>0$ controla esparsidade (Cunningham et al., 2024). SAEs canônicos usam regularização $L_1$ no lugar de regularização $L_0$. Isso acontece porque para cada feature, a derivada de $L_0$ é nula em quase todo ponto e portanto não fornece sinais úteis para impor a esparsidade durante a descida de gradiente. Além disso, as colunas do decoder são tipicamente de norma 1, o que evita que o SAE aprenda a reduzir a norma $L_1$ ao gerar pequenos valores de $z$ (não exatamente 0 o que ativa muitas features) o que aumenta a norma de cada coluna do decoder para compensar.
 
-<!-- PDF page 33 -->
+**Da monossemia a identificação de conceitos.** Para cada ativação de um input, as saídas raw do SAE são um pequeno conjunto de vetores. Interpretabilidade na prática requer traduzir para linguagem natural os conceitos semânticos aos quais correspondem esses vetores.
+Empiricamente, as features resultantes do SAE são ativadas de forma seletiva em padrões estruturados de tokens que aparecem em sequências, sugerindo conceitos semânticos, funcionais ou lexicais (Marks et al., 2024b). 
 
-*Page 33*
+### 6.2.1 SAEs: desafios e falhas
 
-**From Monosemanticity to Concept Identification.** For each input activation, the raw SAE outputs are just a small set of vectors. Practical interpretability requires identifying the semantic concepts these vectors correspond to in natural language (so that they become human-understandable features). Empirically, SAE features selectively activate on structured token patterns that recur across input sequences, suggesting sensitivity to specific abstract semantic, functional, or lexical concepts (Marks et al., 2024b). Automated analysis pipelines (Gur-Arieh et al., 2025a; Paulo et al., 2025b) aggregate highly activating inputs to infer the concept each feature captures (see Section 12.6 for a detailed discussion
+Além do alto custo computacional para treinar um SAE, tal método exibe falhas sistemáticas que limitam suas afirmações. 
 
-## 6.5 Challenges and Failure Modes of SAEs
+*Feature morta* é um elemento no dicionário que foi aprendido mas que nunca se ativa ou ativa muito raramente. 
+*Duplicação de feature* ocorre quando múltiplas features no dicionário codificam o mesmo ou conceitos parecidos (Templeton et al., 2024).
+*Identificabilidade* é a premissa de que o dicionário recupera as verdadeiras features, e não mera decomposição das mesmas. Isto é, suponha que as ativações são geradas por um processo latente e esparso:
+$h = D^*z^*+\epsilon$, sendo $D^*$ o dicionário ground-truth e $z^*$ os coeficientes da feature. Um SAE é identificável quando seu treinamento recupera $D^*$ e $z^*$ a menos de simetrias como permutação e mudança de escala.
 
-<!-- PDF page 37 -->
 
-*Page 37*
-
-SAEs have become a standard tool for feature extraction, but they exhibit systematic failure modes that undermine their interpretability claims. It is therefore essential to understand these issues when using SAEs as mechanistic tools. This section provides a systematic discussion of them.
-
-### 6.5.1 Dead Features
-
-<!-- PDF page 37 -->
-
-*Page 37*
-
-*dead feature* is an element in the learned dictionary that never activates or activates extremely rarely across training. Dead features waste the dictionary’s capacity, and they are common. In fact, they can constitute up to 10–50% of the dictionary in a poorly tuned SAE
-
-### 6.5.2 Feature Duplication
-
-<!-- PDF page 37 -->
-
-*Page 37*
-
-Feature duplication occurs when multiple features in the dictionary encode the same or similar concepts (Templeton et al., 2024), leading to potentially redundant features.
-
-### 6.5.5 Identifiability and Theoretical Concerns
-
-<!-- PDF page 40 -->
-
-*Page 40*
-
-dictionary learning, identifiability holds under low-coherence conditions, i.e., dictionary elements are sufficiently orthogonal to one another. However, when coherence is high, ambiguity arises: multiple distinct sparse combinations of features from the same dictionary can generate the same output (Schnass & Vandergheynst, 2008). In large language model activations, high coherence is likely unavoidable because of the model’s complicated internal structure and correlations within its feature space (Li et al., 2025b). So far, identifiability remains a stubborn issue in SAEs, even though it offers a theoretical explanation for several empirical observations.
-
-## 6.6 Multi-Layer Feature Extraction and Analysis
+## 6.6 PAREI AQUI Multi-Layer Feature Extraction and Analysis
 
 <!-- PDF page 41 -->
 
