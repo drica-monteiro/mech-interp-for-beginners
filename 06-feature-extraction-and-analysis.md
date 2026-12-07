@@ -57,6 +57,66 @@ $h = D^*z^*+\epsilon$, sendo $D^*$ o dicionário ground-truth e $z^*$ os coefici
 
 Standard SAEs analyse individual layers in isolation. However, features can evolve as information propagates through the network. Transcoders (Figure 7a), cross-layer transcoders (Figure 7b), and crosscoders (Figure 9) enable multi-layer feature extraction and analysis, revealing how representations and features associated with particular model components—most commonly MLP blocks—transform across depth.
 
+### 6.6.1 Transcoders: Bridging the Nonlinearities
+
+<!-- PDF page 41 -->
+
+*Page 41*
+
+> **Source material:** Verbatim excerpts from Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, pp. 41–42, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reformatted in Markdown and LaTeX.
+
+**Transcoder (Figure 7a)**
+
+A *transcoder* learns a sparse mapping between the input to and output of a model component, such as an MLP block, in layer $\ell$:
+
+$h_\ell^{\mathrm{out}}\approx W_{\mathrm{out}}z+b_{\mathrm{out}},\qquad z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$
+
+where $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ are sparse feature activations bridging the nonlinearity between input and output of the MLP, and $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ and $b_{\mathrm{out}}\in\mathbb{R}^d$ are decoder $D$ parameters. The transcoder reconstructs post-nonlinearity activations using features extracted from pre-nonlinearity activations (Dunefsky et al., 2024).
+
+**Architecture and Motivation.** Standard SAEs do not explain the nonlinear transformations (i.e., weight matrices of MLP blocks and attention heads) themselves that produce the activations. A transcoder achieves this by applying dictionary learning to the mapping, learning features that explain the transformation. Its training minimises
+
+$\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2+\lambda\|z\|_1,$
+
+where $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ as defined above.
+
+**When Are Transcoders Necessary?** SAEs extract features from static activations and thus often suffice for residual-stream analysis. Transcoders track how features emerge from input to output and are essential for analysing MLP layers (Dunefsky et al., 2024).
+
+<!-- PDF page 42 -->
+
+*Page 42*
+
+![Figure 7: Transcoders and CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
+
+Figure 7: **Transcoders and CLTs.** Transcoders reconstruct the output of the MLP from its input in the same transformer layer. CLTs extend this by partially reconstructing the outputs of multiple subsequent layers from a single point in the residual stream.
+
+*Figure source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; no annotations reproduced.*
+
+### 6.6.2 Cross-Layer Transcoders: Enabling Better Circuit Analysis
+
+**Cross-Layer Transcoder (Figure 7b)**
+
+*Cross-layer transcoders* (CLTs) are sparse feature decompositions spanning all layers of a neural network. At each layer $\ell$, sparse feature activations are read from the residual stream via
+
+$z_\ell=\sigma_{\mathrm{JumpReLU}}\left(W_{\mathrm{in}}^\ell h_\ell^{\mathrm{in}}\right),$
+
+where $z_\ell^j$ denotes the activation of feature $j$ at layer $\ell$.
+
+Each feature can write to the MLP outputs of its own layer and all subsequent layers through layer-specific decoder vectors. The contribution from features read at layer $\ell$ to the MLP output at a subsequent layer $\ell'$ is
+
+$\hat{h}_{\ell\to\ell'}^{\mathrm{out}}=\sum_j W_{\mathrm{out},j}^{\ell\to\ell'}z_\ell^j,$
+
+where $W_{\mathrm{out},j}^{\ell\to\ell'}$ is the decoder vector from feature $j$ at layer $\ell$ to the MLP output at layer $\ell'$. The reconstructed MLP output at layer $\ell'$ is then
+
+$\hat{h}_{\ell'}^{\mathrm{out}}=\sum_{\ell=1}^{\ell'}\hat{h}_{\ell\to\ell'}^{\mathrm{out}}=\sum_{\ell=1}^{\ell'}\sum_j W_{\mathrm{out},j}^{\ell\to\ell'}z_\ell^j,$
+
+which approximates the original MLP output $h_{\ell'}^{\mathrm{out}}$.
+
+CLTs (Figure 7b) are trained jointly across all $L$ layers to minimise
+
+$\mathcal{L}=\sum_{\ell'=1}^{L}\left\|\hat{h}_{\ell'}^{\mathrm{out}}-h_{\ell'}^{\mathrm{out}}\right\|_2^2+\lambda\sum_{\ell=1}^{L}\sum_j\tanh\left(c\,z_\ell^j\sqrt{\sum_{\ell'=\ell}^{L}\left\|W_{\mathrm{out},j}^{\ell\to\ell'}\right\|_2^2}\right),$
+
+where $c$ is the sharpness hyperparameter (Ameisen et al., 2025).
+
 ## 6.8 Case Study: Induction Heads
 
 <!-- PDF page 47 -->
