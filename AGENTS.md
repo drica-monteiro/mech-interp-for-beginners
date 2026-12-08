@@ -12,7 +12,7 @@
 These edits must preserve the author's wording, reasoning, terminology and mathematical meaning.
 
 1. **Grammar and typos.** Fix spelling, accents, agreement, punctuation and obvious typos in Portuguese (Brazil), e.g. "camamda" → "camada". Do not change word choice, tone or sentence structure beyond what the fix requires. If a sentence is incomplete or ambiguous, do not finish it: flag it.
-2. **LaTeX.** Fix syntax and rendering problems (unbalanced braces, stray `\`, `$...$` vs `$$...$$`, missing spaces, math written as plain text such as `z = E($h_\ell$)` → `$z=E(h_\ell)$`). Make notation consistent across chapters when the intended symbol is unambiguous. Never change what an equation says; if an equation looks mathematically wrong, flag it.
+2. **LaTeX.** Fix syntax and rendering problems (unbalanced braces, stray `\`, single `$...$` instead of `$$...$$`, missing spaces, math written as plain text such as `z = E($h_\ell$)` → `$$z=E(h_\ell)$$`). Make notation consistent across chapters when the intended symbol is unambiguous. Never change what an equation says; if an equation looks mathematically wrong, flag it.
 3. **Markdown.** Fix heading levels, lists, emphasis, tables, links, image syntax, blank lines and front matter. Keep YAML front matter (`title`, `order`) valid.
 4. **English terms in italics.** Italicize English words and expressions used in Portuguese prose, uniformly in every occurrence (e.g. *steering vector*, *probing classifiers*, *tuned lens*, *residual stream*). Exceptions: headings, page titles, names of specific methods or models used as proper nouns when the author capitalizes them (e.g. Logit Lens, GPT-2), acronyms (SAE, CLT, MLP), code, math, link URLs and figure captions quoted from the source. Keep the list of terms in the "Glossary of English terms" section below up to date so the choice stays consistent.
 5. **Links in bibliographic references.** Turn every in-text citation such as (Arditi et al., 2024) into a link to the work, keeping the author's citation text: `([Arditi et al., 2024](https://arxiv.org/abs/...))`. Prefer the DOI or the arXiv abstract page, then the official publisher or proceedings page. Only link a work after confirming that author, year and title match.
@@ -50,7 +50,7 @@ Each suggestion names the file and passage, the problem, why it matters and, for
 
 ## Markdown, mathematics and figures
 
-- Inline math with single dollar signs, displayed equations with double dollar signs. Check rendering and escaping.
+- Use double dollar signs for all math, inline and displayed (`$$...$$`). kramdown, which GitHub Pages uses, only protects math between double dollar signs: inside single `$...$` it reads `_` and `*` as emphasis, drops the backslash in `\|` and curls primes. kramdown renders `$$...$$` inside a sentence as inline math and on its own paragraph (with blank lines around it) as displayed math. Check rendering and escaping.
 - Figures live under `figures/<chapter>/`, with descriptive filenames, meaningful alt text and relative links. Prefer SVG for original diagrams and PNG for raster images.
 - Do not change the layout or CSS for ordinary content edits.
 
