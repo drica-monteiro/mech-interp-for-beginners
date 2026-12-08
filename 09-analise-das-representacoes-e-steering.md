@@ -11,7 +11,7 @@ As últimas seções apresentaram ferramentas para localizar e entender as repre
 
 **Steering Vector (Figure 15)**
 
-Um *steering vector* $v_{\mathrm{steer}}\in\mathbb{R}^d$ é uma direção no espaço de ativações tal que, quando escalonada ($\alpha v_{\mathrm{steer}}$) e somada às ativações intermediárias, conduz os *outputs* do modelo em direção a um comportamento alvo. Por exemplo, um *steering vector* pode ser o vetor de pesos aprendido por uma *linear probe*. Outro método bem estabelecido (Rimsky et al., 2024) é chamado de *difference-in-means*, que obtém o vetor de *steering* tomando a diferença média entre ativações associadas a dois comportamentos (em geral, contrastivos):
+Um *steering vector* $v_{\mathrm{steer}}\in\mathbb{R}^d$ é uma direção no espaço de ativações tal que, quando escalonada ($\alpha v_{\mathrm{steer}}$) e somada às ativações intermediárias, conduz os *outputs* do modelo em direção a um comportamento alvo. Por exemplo, um *steering vector* pode ser o vetor de pesos aprendido por uma *linear probe*. Outro método bem estabelecido ([Rimsky et al., 2024](https://aclanthology.org/2024.acl-long.828/)) é chamado de *difference-in-means*, que obtém o vetor de *steering* tomando a diferença média entre ativações associadas a dois comportamentos (em geral, contrastivos):
 
 $$v_{\mathrm{steer}}=\mathbb{E}[h_\ell\mid\mathrm{preferred}]-\mathbb{E}[h_\ell\mid\mathrm{unpreferred}].$$
 
@@ -23,7 +23,7 @@ sendo $\alpha$ o parâmetro de intensidade.
 
 **Vetor de recusa**
 
-Um vetor de recusa (Arditi et al., 2024) é um vetor de *steering* associado à tendência do modelo de recusar pedidos. Defina $h_\ell^t\in\mathbb{R}^d$ como o *residual stream* na camada $\ell$ e posição de *token* $t$. Podemos construir o vetor de *diff-in means* abaixo:
+Um vetor de recusa ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717)) é um vetor de *steering* associado à tendência do modelo de recusar pedidos. Defina $h_\ell^t\in\mathbb{R}^d$ como o *residual stream* na camada $\ell$ e posição de *token* $t$. Podemos construir o vetor de *diff-in means* abaixo:
 
 $$r_\ell=\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{refuse}}}[h_\ell^t(x)]-\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{comply}}}[h_\ell^t(x)],$$
 
@@ -33,7 +33,7 @@ A projeção
 
 $$s_\ell^t=\langle h_\ell^t,r_\ell\rangle$$
 
-mede a ativação ao longo da direção de recusa. Usando essa ativação, é possível manipular o comportamento de recusa de diferentes modelos em diferentes famílias (Arditi et al., 2024).
+mede a ativação ao longo da direção de recusa. Usando essa ativação, é possível manipular o comportamento de recusa de diferentes modelos em diferentes famílias ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717)).
 
 
 ![Figure 15: Steering Vectors](figures/09-steering/figure-15-steering-vectors.png)

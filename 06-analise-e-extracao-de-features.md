@@ -40,7 +40,7 @@ Figure 6: **Sparse Autoencoder (SAE).** SAEs are trained to reconstruct activati
 
 $$L_{\mathrm{SAE}}=\mathbb{E}_{h_\ell\sim H}\left[\|h_\ell-D(z)\|_2^2+\lambda\|z\|_1\right],\qquad z=E(h_\ell),$$
 
-onde $\lambda>0$ controla esparsidade (Cunningham et al., 2024). SAEs canônicos usam regularização $L_1$ no lugar de regularização $L_0$. Isso acontece porque para cada *feature*, a derivada de $L_0$ é nula em quase todo ponto e portanto não fornece sinais úteis para impor a esparsidade durante a descida de gradiente. Além disso, as colunas do *decoder* são tipicamente de norma 1, o que evita que o SAE aprenda a reduzir a norma $L_1$ ao gerar pequenos valores de $z$ (não exatamente 0 o que ativa muitas *features*) o que aumenta a norma de cada coluna do *decoder* para compensar.
+onde $\lambda>0$ controla esparsidade ([Cunningham et al., 2024](https://arxiv.org/abs/2309.08600)). SAEs canônicos usam regularização $L_1$ no lugar de regularização $L_0$. Isso acontece porque para cada *feature*, a derivada de $L_0$ é nula em quase todo ponto e portanto não fornece sinais úteis para impor a esparsidade durante a descida de gradiente. Além disso, as colunas do *decoder* são tipicamente de norma 1, o que evita que o SAE aprenda a reduzir a norma $L_1$ ao gerar pequenos valores de $z$ (não exatamente 0 o que ativa muitas *features*) o que aumenta a norma de cada coluna do *decoder* para compensar.
 
 **Da monossemia a identificação de conceitos.** Para cada ativação de um *input*, as saídas *raw* do SAE são um pequeno conjunto de vetores. Interpretabilidade na prática requer traduzir para linguagem natural os conceitos semânticos aos quais correspondem esses vetores.
 Empiricamente, as *features* resultantes do SAE são ativadas de forma seletiva em padrões estruturados de *tokens* que aparecem em sequências, sugerindo conceitos semânticos, funcionais ou lexicais (Marks et al., 2024b). 
@@ -50,7 +50,7 @@ Empiricamente, as *features* resultantes do SAE são ativadas de forma seletiva 
 Além do alto custo computacional para treinar um SAE, tal método exibe falhas sistemáticas que limitam suas afirmações. 
 
 *Feature morta* é um elemento no dicionário que foi aprendido mas que nunca se ativa ou ativa muito raramente. 
-*Duplicação de feature* ocorre quando múltiplas *features* no dicionário codificam o mesmo ou conceitos parecidos (Templeton et al., 2024).
+*Duplicação de feature* ocorre quando múltiplas *features* no dicionário codificam o mesmo ou conceitos parecidos ([Templeton et al., 2024](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)).
 *Identificabilidade* é a premissa de que o dicionário recupera as verdadeiras *features*, e não mera decomposição das mesmas. Isto é, suponha que as ativações são geradas por um processo latente e esparso:
 $h = D^{\ast}z^{\ast}+\epsilon$, sendo $D^{\ast}$ o dicionário *ground-truth* e $z^{\ast}$ os coeficientes da *feature*. Um SAE é identificável quando seu treinamento recupera $D^{\ast}$ e $z^{\ast}$ a menos de simetrias como permutação e mudança de escala.
 
@@ -66,13 +66,13 @@ Enquanto SAEs analisam camadas individuais de forma isolada, métodos baseados e
 
 $$h_\ell^{\mathrm{out}}\approx W_{\mathrm{out}}z+b_{\mathrm{out}},\qquad z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$$
 
-onde $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ são ativações esparsas das *features* fazendo a ponte não-linear entre *input* e *output* do MLP, e $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ e $b_{\mathrm{out}}\in\mathbb{R}^d$ são os parâmetros do *decoder* $D$ (Dunefsky et al., 2024).
+onde $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ são ativações esparsas das *features* fazendo a ponte não-linear entre *input* e *output* do MLP, e $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ e $b_{\mathrm{out}}\in\mathbb{R}^d$ são os parâmetros do *decoder* $D$ ([Dunefsky et al., 2024](https://arxiv.org/abs/2406.11944)).
 
 **Arquitetura e motivação.** Enquanto SAEs não explicam transformações não-lineares (considerando as matrizes de peso dos blocos de atenção e MLP) que produziram as ativações, um *transcoder* aplica a ideia de *dictionary learning* diretamente ao mapa que liga o *input* ao *output*, minimizando a seguinte perda:
 
 $$\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2+\lambda\|z\|_1,$$
 
-onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido como acima. Por esse motivo, são mais eficientes em analisar camadas MLP por exemplo enquanto SAEs são o suficiente para analisar ativações do *residual stream* (Dunefsky et al., 2024). Ou seja, *transcoders* reconstroem a saída de um bloco a partir da entrada daquele bloco. SAEs por outro lado, encontram alguma representação esparsa para a saída do bloco em análise com base.
+onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido como acima. Por esse motivo, são mais eficientes em analisar camadas MLP por exemplo enquanto SAEs são o suficiente para analisar ativações do *residual stream* ([Dunefsky et al., 2024](https://arxiv.org/abs/2406.11944)). Ou seja, *transcoders* reconstroem a saída de um bloco a partir da entrada daquele bloco. SAEs por outro lado, encontram alguma representação esparsa para a saída do bloco em análise com base.
 
 (OBS SERA QUE DEFINE ESSA PERDA DE FORMA GERAL E COLOCA SAE E TRANSCODERS COMO CASOS ESPECIFICOS?voce consegue produzir uma tabela com duas linhas uma sae e outra transcoder, duas colunas uma de input e outra de alvo. e adicionar no texto?
 )
@@ -104,6 +104,6 @@ CLTs são treinadas minimizando conjuntamente sobre todas as $L$ camadas a segui
 
 $$\mathcal{L}=\sum_{\ell'=1}^{L}\left\|\hat{h}_{\ell'}^{\mathrm{out}}-h_{\ell'}^{\mathrm{out}}\right\|_2^2+\lambda\sum_{\ell=1}^{L}\sum_j\tanh\left(c\,z_\ell^j\sqrt{\sum_{\ell'=\ell}^{L}\left\|W_{\mathrm{out},j}^{\ell\to\ell'}\right\|_2^2}\right),$$
 
-onde $c$ é um hiperparâmetro de *sharpness* (Ameisen et al., 2025).
+onde $c$ é um hiperparâmetro de *sharpness* ([Ameisen et al., 2025](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)).
 
 (DUVIDA SE DEIXO O CLT OU COLOCO O CROSSCODER OU SO FALO DE SAE E TRANSCODER)

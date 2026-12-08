@@ -33,9 +33,9 @@ Unrolling the recursion gives
 
 $$h_\ell(x)=h_0(x)+\sum_{k=1}^{\ell}\left(\operatorname{Attn}_k(h_{k-1}(x))+\operatorname{MLP}_k(h_k^{\prime}(x))\right),$$
 
-where $h_0(x)$ denotes the input embedding representation. The equation shows that the residual stream at layer $\ell$ equals the input embeddings plus the accumulated outputs of all computational components that have written to the residual stream up to that point. This perspective is central to mechanistic interpretability, as it lets us decompose model computation into additive contributions from individual components (Elhage et al., 2021).
+where $h_0(x)$ denotes the input embedding representation. The equation shows that the residual stream at layer $\ell$ equals the input embeddings plus the accumulated outputs of all computational components that have written to the residual stream up to that point. This perspective is central to mechanistic interpretability, as it lets us decompose model computation into additive contributions from individual components ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html)).
 
-For simplicity, we omit layer-normalisation operations from the notation. Following Elhage et al. (2021), most of the layer-normalisation transformation can be absorbed into adjacent linear components
+For simplicity, we omit layer-normalisation operations from the notation. Following [Elhage et al. (2021)](https://transformer-circuits.pub/2021/framework/index.html), most of the layer-normalisation transformation can be absorbed into adjacent linear components
 
 **Attention Module**
 
@@ -61,11 +61,11 @@ $$\operatorname{Attn}(h)=\sum_{r=1}^{N_H}\Delta h^r.$$
 
 **MLP Block**
 
-An MLP block applies a position-wise nonlinear transformation to each position of the residual stream. In the canonical transformer architecture (Vaswani et al., 2017), this transformation takes the form
+An MLP block applies a position-wise nonlinear transformation to each position of the residual stream. In the canonical transformer architecture ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)), this transformation takes the form
 
 $$\Delta h_{\mathrm{MLP}}=W_2\,\sigma(W_1h+b_1)+b_2,$$
 
-where $W_1\in\mathbb{R}^{d_{\mathrm{mlp}}\times d}$, $W_2\in\mathbb{R}^{d\times d_{\mathrm{mlp}}}$, and $\sigma(\cdot)$ denotes a nonlinear activation function, for which the original transformer uses ReLU (Nair & Hinton, 2010). The same transformation is applied independently at each position in the sequence. MLP blocks primarily transform and generate internal features, writing new directions into the residual stream.
+where $W_1\in\mathbb{R}^{d_{\mathrm{mlp}}\times d}$, $W_2\in\mathbb{R}^{d\times d_{\mathrm{mlp}}}$, and $\sigma(\cdot)$ denotes a nonlinear activation function, for which the original transformer uses ReLU ([Nair & Hinton, 2010](https://mlanthology.org/icml/2010/nair2010icml-rectified)). The same transformation is applied independently at each position in the sequence. MLP blocks primarily transform and generate internal features, writing new directions into the residual stream.
 
 Notably, $W_1$ typically projects the activations into a much higher-dimensional space ($d_{\mathrm{mlp}}\gg d$), which has recently been found to yield more interpretable representations natively in the model (Nikankin et al., 2025; Arora et al., 2026
 

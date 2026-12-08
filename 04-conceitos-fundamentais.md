@@ -23,7 +23,7 @@ Para um neurônio $n_\ell$ na camada $\ell$, considere sua ativação no *token*
 
 ## 4.3 Features como unidades de representação
 
-Dado que neurônios podem ser polissêmicos, IM passou a olhar para outras alternativas de unidades de análise. Por exemplo, alguns trabalhos mostraram que modelos codificam conceitos interpretáveis a humanos como direções lineares ou variedades de baixa-dimensão no espaço de ativações (Arditi et al., 2024; Wurgaft et al., 2026). 
+Dado que neurônios podem ser polissêmicos, IM passou a olhar para outras alternativas de unidades de análise. Por exemplo, alguns trabalhos mostraram que modelos codificam conceitos interpretáveis a humanos como direções lineares ou variedades de baixa-dimensão no espaço de ativações ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717); Wurgaft et al., 2026). 
 
 **Feature.** Uma *feature* $\phi$ associada ao conceito $c$ é uma estrutura geométrica no espaço de ativações do modelo $\mathbb{R}^d$ cuja ativação contém sinal preditivo e causal para o conceito $c$.
 
@@ -49,8 +49,8 @@ Para uma computação específica de um modelo, seja $G$ o gráfico computaciona
 >O subgrafo $C$ representa uma coleção de componentes e interações que contribuem de forma conjunta a um comportamento ou *output* específico, e pode portanto servir como uma descrição daquele mecanismo correspondente.
 
 **Exemplos de circuitos**
- - **Circuito *Induction head*:** duas cabeças de atenção que cooperativamente implementam *in-context learning* (Olsson et al., 2022).
- - **Circuito QK:** Interações entre as matrizes *Query-Key* que priorizam certas posições de *tokens* (Kamath et al., 2025).
+ - **Circuito *Induction head*:** duas cabeças de atenção que cooperativamente implementam *in-context learning* ([Olsson et al., 2022](https://arxiv.org/abs/2209.11895)).
+ - **Circuito QK:** Interações entre as matrizes *Query-Key* que priorizam certas posições de *tokens* ([Kamath et al., 2025](https://transformer-circuits.pub/2025/attention-qk/)).
 
 ## 4.6 Probes
 *Probe* é uma função (em geral simples, por exemplo uma função linear) que aprende alguma quantidade de interesse a partir das ativações de uma rede neural.
