@@ -16,6 +16,6 @@ Há também um problema ontológico que extrapola a dificuldade técnica: o quã
 
 ## Conclusão 
 
-Apesar das várias limitações do campo, há diversos trabalhos que comprovam a utilidade e validam métodos de IM que são relevantes no contexto prático de segurança (detectando comportamento enganoso (INSERIR REF) ou identificando capacidades perigosas (INSERIR REF)). Além disso, a área apresentou progresso relevante (e acelerado) nos últimos anos.
+Apesar das várias limitações do campo, há diversos trabalhos que comprovam a utilidade e validam métodos de IM que são relevantes no contexto prático de segurança (detectando comportamento enganoso ([Goldowsky-Dill et al., 2025](https://arxiv.org/abs/2502.03407)) ou identificando capacidades perigosas (INSERIR REF)). Além disso, a área apresentou progresso relevante (e acelerado) nos últimos anos.
 
 Então não é que IM seja bagunça: esse é um campo da ciência que oferece um caminho para jogar luz numa das ferramentas mais impressionantes já criadas pela humanidade, as redes neurais. Talvez um entendimento completo e formal desses sistemas seja inalcançável ou nem seja necessário, desde que o humano não perca sua capacidade de supervisão. Nesse sentido, IM não deve ser vista como uma bala de prata salvadora da humanidade, nem como algo inútil. Pesquisadores da área devem reconhecer seus limites (e trabalhar para que eles sejam expandidos), produzir trabalhos rigorosamente avaliados e combinar esses estudos com outras estratégias de segurança.
