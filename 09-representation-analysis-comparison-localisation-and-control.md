@@ -1,64 +1,42 @@
 ---
-title: "9. Representation Analysis: Comparison, Localisation, and Control"
+title: "9. Análise das representações: direcionando o comportamento do modelo"
 order: 9
 ---
 
 > **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
 
-## 9.3 Representation Engineering and Steering
+## 9.3 Representation Engineering e Steering
 
-<!-- PDF page 80 -->
+As últimas seções apresentaram ferramentas para localizar e entender as representações internas de um modelo em sentido amplo. Agora veremos como é possível realizar um tipo de engenharia reversa: como o alteramos o espaço de atições diretamente com o objetivo de induzir certos comportamentos de um modelo.
 
-*Page 80*
-
-representation engineering alters activation-space representations directly,
-
-*Activation steering* generally refers to methods that target intermediate activations (usually the residual stream) by adding certain vectors that shift model outputs during inference. This differs from localisation methods, which determine where information or behaviour is represented, as steering techniques aim to identify a specific, manipulable vector that *changes* model behaviour. Because they require no weight updates or retraining, these interventions are lightweight approaches for controlling behaviour.
+*Steering de ativações* se refere a uma metodologia geral em que se adiciona um vetor específico às ativações intermediárias (em geral, o residual stream) para modificar os outputs de um modelo durante a inferência. O objetivo é encontrar vetores que sejam manipuláveis e relevantes para o comportamente, o que não requer mudança de pesos nem retreinamento (por isso é uma abordagem barata e muito difundida).
 
 **Steering Vector (Figure 15)**
 
-A *steering vector* $v_{\mathrm{steer}}$ ∈ $\mathbb{R}^d$ is an activation-space direction which, when scaled (α$v_{\mathrm{steer}}$) and added to an intermediate activation, shifts model outputs towards a targeted behaviour. For instance, one steering direction can use the weight vector of a trained linear probe. Another popular method is *difference-in-means*, which obtains the steering vector by taking the difference between activations associated with two behaviours (Rimsky et al., 2024):
+Um *steering vector* $v_{\mathrm{steer}}$ ∈ $\mathbb{R}^d$ é uma direção no espaço de ativações tal que, quando escalonada (α$v_{\mathrm{steer}}$) e somada às ativações intermediárias, conduz os outputs do modelo em direção a um comportamento alvo. Por exemplo, um steering vector pode ser o vetor de pesos aprendido por uma linear probe. Outro método bem estabelecido (Rimsky et al., 2024) é chamado de *difference-in-means*, que obtem o vetor de steering tomando a diferença média entre ativações associadas a dois comportamentos (em geral, contrastivos):
 
 $$v_{\mathrm{steer}}=\mathbb{E}[h_\ell\mid\mathrm{preferred}]-\mathbb{E}[h_\ell\mid\mathrm{unpreferred}].$$
 
-<!-- PDF page 81 -->
-
-*Page 81*
-
-During inference, the intervention takes the form
-
+Durante a inferência, a intervenção é
 $$\tilde h_\ell=h_\ell+\alpha v_{\mathrm{steer}},$$
+sendo α o parâmetro de intensidade.
 
-where α controls the intervention strength.
+**Vetor de recusa**
 
-**Refusal Vector**
-
-A *refusal vector* (Arditi et al., 2024) is a steering direction associated with a model’s tendency to refuse requests. Define $h_\ell^t$∈ $\mathbb{R}^d$ as the residual stream at layer ℓ and token position t. A simple contrastive construction is
-
+Um vetor de recusa (Arditi et al., 2024) é um vetor de steering associado a tendência do modelo de recusar pedidos. Defina $h_\ell^t$∈ $\mathbb{R}^d$ como o residual stream na camada ℓ e posição de token t. Podemos construir o vetor de diff-in means abaixo:
 $$r_\ell=\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{refuse}}}[h_\ell^t(x)]-\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{comply}}}[h_\ell^t(x)],$$
 
-where $\mathcal{D}_{\mathrm{refuse}}$ contains prompts eliciting refusal behaviour and $\mathcal{D}_{\mathrm{comply}}$ contains matched prompts for which the model should comply.
-
-The projection
+onde $\mathcal{D}_{\mathrm{refuse}}$ contém prompts que provocam a recusa e $\mathcal{D}_{\mathrm{comply}}$ contém prompts correspondentes para os quais o modelo deve obedecer.
+A projeção
 
 $$s_\ell^t=\langle h_\ell^t,r_\ell\rangle$$
 
-measures the activation along the refusal direction. When intervening on this direction, one can test if and how refusal behaviour is causally influenced by it. Previous experimental work shows that these interventions can strongly modulate refusal behaviour; however, the construction and interpretation of refusal directions can vary across models and experimental settings (Arditi et al., 2024).
+mede a ativação ao longo da direção de recusa. Usando essa ativação, é possível manipular o comportamente de recusa de diferentes modelos em diferentes famílias (Arditi et al., 2024).
 
-**Steering as a Causal Test for Feature Interpretability.** Activation steering can causally evaluate representations previously labelled by feature-extraction methods (such as CLTs or SAEs). For instance, a feature may be hypothesised to represent a particular concept. Supporting evidence can be obtained by steering along the identified feature direction and evaluating the resulting change in behaviour.
-
-<!-- PDF page 82 -->
-
-*Page 82*
 
 [Figure 15 — see the original survey, p. 82](https://arxiv.org/pdf/2611.08438v2#page=82)
 
 Figure 15: **Steering Vectors.** A steering vector $v_{\mathrm{steer}}$ can be constructed from the difference between the mean activations of positive and negative contrastive samples at a target layer. During inference, the vector is added to the original hidden state $h_\ell$to obtain a modified state $\tilde h_\ell$.
 
-**Limitations: Brittleness and Mechanistic Opacity**
-
-While steering methods effectively control behaviours and support causal testing, they have limitations. Notably, they can be brittle, as a direction identified for one distribution, model, or task may not generalise reliably. Another limitation is that successful behavioural steering does not, by itself, establish mechanistic transparency, because an intervention may simultaneously impact multiple features, interact nonlinearly with existing computations, or exploit unintended pathways that produce the desired behaviour without corresponding to a clean mechanism (Makelov et al., 2024). Thus, steering should generally be interpreted as evidence for causal influence, but it should not, by itself, be taken as a mechanistic explanation of the behaviour.
-
-and representation engineering analyses how representation manipulation controls behaviour. Steering has two important roles: as a control technique and as a way to causally test how representations affect behaviour (while noting that successful localisation or steering does not, by itself, provide a complete explanation for the mechanism underlying that behaviour
-
-<!-- Add or replace with your own lecture notes here. Keep attribution for any retained or adapted source material. -->
+**Limitações: fragilidade e opacidade**
+Embora comprovadamente úteis, métodos de steering podem ser frágeis gerando resultados que não necessariamente se transferem para outras circuntâncias (outros modelos ou datasets). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras features, interagir de forma não-linear com outras computações ou circuitos em paralelos sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 

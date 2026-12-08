@@ -3,8 +3,6 @@ title: "6. Análise e extração de Features"
 order: 6
 ---
 
-> **Source material:** Verbatim excerpts from Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, pp. 41–42, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reformatted in Markdown and LaTeX.
-
 ## 6.1 The Sparse Coding Problem
 Sparse Autoencoders são uma classe de algoritmos modernos que usa as ativações numa localidade específica de uma rede neural como um sinal para representar informações de forma esparsa. Eles extraem features monosemânticas de ativações polisemânticas de um bloco MLP ou do residual stream, por exemplo.
 
@@ -70,9 +68,9 @@ $\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2+
 
 onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido como acima. Por esse motivo, são mais eficientes em analisar camadas MLP por exemplo enquanto SAEs são o suficiente para analisar ativações do residual stream (Dunefsky et al., 2024). Ou seja, transcoders reconstroem a saída de um bloco a partir da entrada daquele bloco. SAEs por outro lado, encontram alguma representação esparsa para a saída do bloco em análise com base.
 
+(OBS SERA QUE DEFINE ESSA PERDA DE FORMA GERAL E COLOCA SAE E TRANSCODERS COMO CASOS ESPECIFICOS?voce consegue produzir uma tabela com duas linhas uma sae e outra transcoder, duas colunas uma de input e outra de alvo. e adicionar no texto?
+)
 ![Figure 7: Transcoders and CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
-
-*Figure source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; no annotations reproduced.*
 
 ### 6.6.2 Cross-Layer Transcoders (CLT) 
 Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camamda fixa. CLTs extende esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
@@ -99,3 +97,4 @@ $\mathcal{L}=\sum_{\ell'=1}^{L}\left\|\hat{h}_{\ell'}^{\mathrm{out}}-h_{\ell'}^{
 
 onde $c$ é um hiperparâmetro de sharpness (Ameisen et al., 2025).
 
+(DUVIDA SE DEIXO O CLT OU COLOCO O CROSSCODER OU SO FALO DE SAE E TRANSCODER)
