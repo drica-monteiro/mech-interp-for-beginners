@@ -5,11 +5,11 @@
 ## Course chapters
 
 - [0. Understanding Transformers](00-understanding-transformers.md)
-- [1. Introdução a Interpretabilidade Mecanística](01-introducao-interpretabilidade-mecanistica.md)
+- [1. Introdução à Interpretabilidade Mecanística](01-introducao-interpretabilidade-mecanistica.md)
 - [2. Os limites da avaliação comportamental: por que olhar pra dentro?](02-limites-da-avaliacao-comportamental.md)
 - [3. IA Interpretabilidade (como traduzir ai interpretability): uma visão geral](03-interpretabilidade-em-ia.md)
 - [4. Conceitos fundamentais](04-conceitos-fundamentais.md)
-- [5. Hipóteses fundamenteis em Interpretabilidade Mecanicista](05-hipoteses-fundamentais.md)
+- [5. Hipóteses fundamentais em Interpretabilidade Mecanicista](05-hipoteses-fundamentais.md)
 - [6. Análise e extração de Features](06-analise-e-extracao-de-features.md)
 - [7. Circuitos em IM: activation patching para induzir um modelo a mentir](07-circuitos-e-activation-patching.md)
 - [8. Colocando uma lente nas representações intermediárias](08-lentes-nas-representacoes-intermediarias.md)

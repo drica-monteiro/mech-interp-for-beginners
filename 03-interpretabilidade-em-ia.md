@@ -4,7 +4,7 @@ order: 3
 ---
 <!-- NAO SEI SE VOU MANTER ESSA SECAO -->
 
-Na seção anterior tivemos um brilho do porque IM é necessária. Mas o campo de interpretabilidade em Inteligência Artificial (IA) é um termo guarda-chuva sob o qual estão várias abordagens que se diferem em como elas sao aplicadas e quais conclusões elas fornecem. Aparece uma pergunta central: quando um análise mecanicista é necessária e quando métodos mais simples são suficientes?
+Na seção anterior tivemos um brilho do porquê IM é necessária. Mas o campo de interpretabilidade em Inteligência Artificial (IA) é um termo guarda-chuva sob o qual estão várias abordagens que se diferem em como elas são aplicadas e quais conclusões elas fornecem. Aparece uma pergunta central: quando uma análise mecanicista é necessária e quando métodos mais simples são suficientes?
 
 
 

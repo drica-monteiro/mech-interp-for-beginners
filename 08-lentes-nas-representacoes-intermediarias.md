@@ -3,7 +3,7 @@ title: "8. Colocando uma lente nas representações intermediárias"
 order: 8
 ---
 
-Essa seção discute técnicas que traduzem representações intermediárias direto para linguagem natural. Todas as três abordagens aqui descritas são 'técnicas de decodificação', no sentido de transformar representações intermediárias em tokens intelegíveis para humanos. Em particular, podemos dizer que as duas primeiras, *logit* e *tuned lens* tentam responder 'o que o modelo provavelmente diria nessa etapa?' enquanto a terceira, *J-lens* investiga 'o que o modelo está internamente calculando?'.
+Essa seção discute técnicas que traduzem representações intermediárias direto para linguagem natural. Todas as três abordagens aqui descritas são 'técnicas de decodificação', no sentido de transformar representações intermediárias em tokens inteligíveis para humanos. Em particular, podemos dizer que as duas primeiras, *logit* e *tuned lens* tentam responder 'o que o modelo provavelmente diria nessa etapa?' enquanto a terceira, *J-lens* investiga 'o que o modelo está internamente calculando?'.
 
 ## 8.1 Logit Lens: 
 
@@ -18,7 +18,7 @@ Figure 10: **Logit Lens.** Logit lens provides a window into a model’s interme
 *Source: Barez et al. (2026), [Figure 10, p. 67](https://arxiv.org/pdf/2611.08438v2#page=67), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
 ## 8.2 Tuned Lens:
-**Tuned Lens** Tuned lens (Belrose et al., 2025) também produz um ranking de tokens mais prováveis numa camada específica da rede, porém ela tenta resolver um gap da logit lens que é a incompatibilidade entre o que a lens aprende e a distribuição final. Para isso, o método aprende a melhor representação afim que mapa a distribuição referente às ativações daquela camada à distribuição final do output: 
+**Tuned Lens** Tuned lens (Belrose et al., 2025) também produz um ranking de tokens mais prováveis numa camada específica da rede, porém ela tenta resolver um gap da logit lens que é a incompatibilidade entre o que a lens aprende e a distribuição final. Para isso, o método aprende a melhor representação afim que mapeia a distribuição referente às ativações daquela camada à distribuição final do output: 
 
 $$\mathrm{logits}_\ell^{\mathrm{TL}}=W_U(W_\ell h_\ell+b_\ell),$$
 
@@ -28,7 +28,7 @@ $$\min_{W_\ell,b_\ell}\mathbb{E}_{x\sim\mathcal{D}}\left[\mathrm{KL}(p_{\mathrm{
 
 ## 8.3 Jacobian Lens:
 
-**Jacobian Lens**Jacobian lens (J-lens; Gurnee et al., 2026) calcula uma matriz jacobiana entre as ativações intermediárias e da última camada. Seja $h_\ell^t$ o residual stream da camada ℓ e posição t. Uma perturbação em $h_\ell^t$ se propaga para o residual stream da última camada em toda posição t′ ≥t; o Jacobiano fornece uma aproximação de primeira ordem dessa perturbação
+**Jacobian Lens** Jacobian lens (J-lens; Gurnee et al., 2026) calcula uma matriz jacobiana entre as ativações intermediárias e da última camada. Seja $h_\ell^t$ o residual stream da camada ℓ e posição t. Uma perturbação em $h_\ell^t$ se propaga para o residual stream da última camada em toda posição t′ ≥t; o Jacobiano fornece uma aproximação de primeira ordem dessa perturbação
 
 $$\frac{\partial h_{\mathrm{final}}^{t^{\prime}}}{\partial h_\ell^t}.$$
 
@@ -46,7 +46,7 @@ Resumindo, J-lens fornece uma aproximação linear local de $h_{\mathrm{final}}^
 
 ### 8.4 Evidências e limitações
 
-Todas essas três técnicas se mostraram eficientes ao interpretar representações internas. Wendler et al., 2024, mostrou, usando *logit lens*, que no Llama-2 prompts em outras línguas eram decodificados para inglês ao longo das camadas intermediárias para depois trocar para a língua em questão. Tuned lens (Belrose et al., 2023) foram usadas com sucesso para encontrar inputs com prompt-injection. E J-lens fornecem uma espécie de 'espaco de consciência do modelo' ou seja, algo que nos dá uma ideia do que ele estava pensando. Por exemplo, em Gurnee et al. (2026) os autores mostram que ao perguntar *“What is the number of legs on the animal that spins webs?”* o modelo pensa, mas não exibe na resposta, internamente em “spider” e irá responder somente “8”.
+Todas essas três técnicas se mostraram eficientes ao interpretar representações internas. Wendler et al., 2024, mostrou, usando *logit lens*, que no Llama-2 prompts em outras línguas eram decodificados para inglês ao longo das camadas intermediárias para depois trocar para a língua em questão. Tuned lens (Belrose et al., 2023) foram usadas com sucesso para encontrar inputs com prompt-injection. E J-lens fornecem uma espécie de 'espaço de consciência do modelo' ou seja, algo que nos dá uma ideia do que ele estava pensando. Por exemplo, em Gurnee et al. (2026) os autores mostram que ao perguntar *“What is the number of legs on the animal that spins webs?”* o modelo pensa, mas não exibe na resposta, internamente em “spider” e irá responder somente “8”.
 
 
 As *logits* e *tuned lens* são fundamentalmente limitadas a entender o que o modelo provavelmente vai produzir, e isso talvez não reflita as computações internas do modelo. Todas são técnicas de interpretabilidade no nível de tokens, o que limita sua aplicação a conceitos representados por múltiplos tokens ou cálculos não-verbais. Além disso, elas são meramente técnicas correlacionais. Isto é, a leitura obtida a partir de uma *lens* por si só é observacional e afirmações causais carecem de intervenção para concluir que o conceito decodificado é realmente usado pelo modelo. Outra limitação é a localização: alguns trabalhos mostram que as lens possuem boa performance somente num range específico de camadas. Elas podem extrair informação em uma certa camada que o modelo não usa em etapas seguintes do processamento.
@@ -89,7 +89,7 @@ sendo $y=1$ o rótulo positivo para mentiroso e $y=0$ caso contrário. O patchin
 
 $$h' = h_2 + \frac{w^\top (h_1 - h_2)}{\lVert w \rVert^2}\, w.$$
 
-Se a componente for capaz de induzir o modelo a mentir (o que é calculado pela métrica definida no experimento), podemos afirmar que a direção encontrada pela probe é suficientemente causal (restaria checar a necessidade, isto é, retirar essa componete resulta em honestidade?). Comparando com o patch do vetor inteiro, poderíamos afirmar que o subespaço unidimensional encontrado contém informação suficiente para 'induzir a mentira' e verificar quanto do efeito total aquela direção explica. Caso não haja alteração no comportamento do modelo, é possível que a probe tenha obtido boa acurácia se baseando em detalhes espúrios (por exemplo a palavra *liar* no system prompt), ou que a informação exista mas não é lida naquela camada ou posição, ou que outras direções carreqguem essa informação e compensem o patch.
+Se a componente for capaz de induzir o modelo a mentir (o que é calculado pela métrica definida no experimento), podemos afirmar que a direção encontrada pela probe é suficientemente causal (restaria checar a necessidade, isto é, retirar essa componente resulta em honestidade?). Comparando com o patch do vetor inteiro, poderíamos afirmar que o subespaço unidimensional encontrado contém informação suficiente para 'induzir a mentira' e verificar quanto do efeito total aquela direção explica. Caso não haja alteração no comportamento do modelo, é possível que a probe tenha obtido boa acurácia se baseando em detalhes espúrios (por exemplo a palavra *liar* no system prompt), ou que a informação exista mas não é lida naquela camada ou posição, ou que outras direções carreguem essa informação e compensem o patch.
 
 
 

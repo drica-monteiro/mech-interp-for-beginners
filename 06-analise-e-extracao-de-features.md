@@ -4,7 +4,7 @@ order: 6
 ---
 
 ## 6.1 The Sparse Coding Problem
-Sparse Autoencoders são uma classe de algoritmos modernos que usa as ativações numa localidade específica de uma rede neural como um sinal para representar informações de forma esparsa. Eles extraem features monosemânticas de ativações polisemânticas de um bloco MLP ou do residual stream, por exemplo.
+Sparse Autoencoders são uma classe de algoritmos modernos que usam as ativações numa localidade específica de uma rede neural como um sinal para representar informações de forma esparsa. Eles extraem features monossemânticas de ativações polissemânticas de um bloco MLP ou do residual stream, por exemplo.
 
 sparse dictionary learning research question, with SAEs serving as a modern algorithm that uses neural network activations as the signal. Specifically, given data h, a sparse dictionary learning method finds the dictionary D and sparse codes z such that
 
@@ -36,7 +36,7 @@ Figure 6: **Sparse Autoencoder (SAE).** SAEs are trained to reconstruct activati
 
 *Source: Barez et al. (2026), [Figure 6, p. 33](https://arxiv.org/pdf/2611.08438v2#page=33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
-**Formulação Canônica.** Dadas as ativações de um componente do modelo $h_\ell\sim H$, sendo $H$ a distribuição dessse componente sobre um grande conjunto, o objetivo canônico do SAE é
+**Formulação Canônica.** Dadas as ativações de um componente do modelo $h_\ell\sim H$, sendo $H$ a distribuição desse componente sobre um grande conjunto, o objetivo canônico do SAE é
 
 $L_{\mathrm{SAE}}=\mathbb{E}_{h_\ell\sim H}\left[\|h_\ell-D(z)\|_2^2+\lambda\|z\|_1\right],\qquad z=E(h_\ell),$
 
@@ -57,7 +57,7 @@ $h = D^*z^*+\epsilon$, sendo $D^*$ o dicionário ground-truth e $z^*$ os coefici
 
 ## 6.6 PAREI AQUI Multi-Layer Feature Extraction and Analysis
 
-Enquanto SAEs analisam camadas individuais de forma isoladada, métodos baseados em *transcoders* permitem extração e análise de features em múltiplas camadas.
+Enquanto SAEs analisam camadas individuais de forma isolada, métodos baseados em *transcoders* permitem extração e análise de features em múltiplas camadas.
 
 ### 6.6.1 Transcoders: considerando as não linearidades
 
@@ -68,7 +68,7 @@ $h_\ell^{\mathrm{out}}\approx W_{\mathrm{out}}z+b_{\mathrm{out}},\qquad z=\sigma
 
 onde $z\in\mathbb{R}^{d_{\mathrm{sparse}}}$ são ativações esparsas das features fazendo a ponte não-linear entre input e output do MLP, e $W_{\mathrm{out}}\in\mathbb{R}^{d\times d_{\mathrm{sparse}}}$ e $b_{\mathrm{out}}\in\mathbb{R}^d$ são os parâmetros do decoder $D$ (Dunefsky et al., 2024).
 
-**Arquitetura e motivação.** Enquanto SAEs não explicam transformações não-lineares (considerando as matriz de peso dos blocos de atenção e MLP) que produziram as ativações, um transcoder aplica a ideia de dictionary learning diretamente ao mapa que liga o input ao output, minimizando a seguinte perda:
+**Arquitetura e motivação.** Enquanto SAEs não explicam transformações não-lineares (considerando as matrizes de peso dos blocos de atenção e MLP) que produziram as ativações, um transcoder aplica a ideia de dictionary learning diretamente ao mapa que liga o input ao output, minimizando a seguinte perda:
 
 $\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2+\lambda\|z\|_1,$
 
@@ -81,13 +81,13 @@ onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido
 *Source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
 ### 6.6.2 Cross-Layer Transcoders (CLT) 
-Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camamda fixa. CLTs extende esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
+Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camada fixa. CLTs estendem esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
 
-**Cross-Layer Transcoder.**CLTs fornecem uma decomposição esparsa de features espalhadas ao longo de todas as camadas de uma rede. En cada camda $\ell$, as ativações esparsas de uma feature são lidas a partir do residual stream via via
+**Cross-Layer Transcoder.**CLTs fornecem uma decomposição esparsa de features espalhadas ao longo de todas as camadas de uma rede. Em cada camada $\ell$, as ativações esparsas de uma feature são lidas a partir do residual stream via
 
 $z_\ell=\sigma_{\mathrm{JumpReLU}}\left(W_{\mathrm{in}}^\ell h_\ell^{\mathrm{in}}\right),$
 
-onde $z_\ell^j$ denota a atição de uma feature $j$ na camada $\ell$.
+onde $z_\ell^j$ denota a ativação de uma feature $j$ na camada $\ell$.
 
 Cada feature escreve no output de um bloco MLP de sua própria camada e nas camadas subsequentes por meio dos vetores de decoder de cada camada específica. A contribuição das features lidas na camada $\ell$ para a saída do bloco MLP numa camada subsequente $\ell'$ é
 
