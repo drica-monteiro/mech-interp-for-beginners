@@ -78,6 +78,8 @@ onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido
 )
 ![Figure 7: Transcoders and CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
 
+*Source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
+
 ### 6.6.2 Cross-Layer Transcoders (CLT) 
 Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camamda fixa. CLTs extende esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
 
