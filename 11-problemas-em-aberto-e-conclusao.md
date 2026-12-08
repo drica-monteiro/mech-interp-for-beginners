@@ -1,20 +1,20 @@
 ---
-title: "14. Problemas em aberto e conclusão"
-order: 14
+title: "11. Problemas em aberto e conclusão"
+order: 11
 ---
 
-## 14.2 Desafios em avaliação e Benchmarking
+## 11.2 Desafios em avaliação e Benchmarking
 
 Não há padrões claramente definidos para os métodos em IM. Muitos são otimizados para objetivos específicos e faltam métricas generalizadas de faithfulness, robustez, escalabilidade. Tudo isso torna muito difícil comparar avanços de diferentes abordagens. 
 
-## 14.5 Ontologia e incompletude
+## 11.5 Ontologia e incompletude
 
 Também há um problemana inerente de incompletude: a possível perda de informação ao reduzir as representacoes de sistemas altamente complexos a modelos causais interpretáveis por humanosq. Tudo isos pode deixar fora de nossas visões outros comportamentos relevantes que nem sabemos se existem.
 
 Há também um problema ontológico que extrapola a dificuldade técnica: o quão próximo da verdade estão as interpretações dadas pelos métodos de IM? Dado que múltiplas descrições podem explicar o mesmo comportamento, 
 
 
-## 15. Conclusão 
+## Conclusão 
 
 Apesar das várias limitações do campo, há diversos trabalhos que comprovam a utilidade e validam métodos de IM que são relevantes no contexto prático de segurança (detectando comportamento enganoso (INSERIR REF) ou identificando capacidades perigosas(INSERIR REF)). Além disso, a área apresentou progresso relevante (e acelerado) nos últimos anos.
 

@@ -14,11 +14,11 @@
 - [7. Circuitos em IM: activation patching para induzir um modelo a mentir](07-circuitos-e-activation-patching.md)
 - [8. Colocando uma lente nas representações intermediárias](08-lentes-nas-representacoes-intermediarias.md)
 - [9. Análise das representações: direcionando o comportamento do modelo](09-analise-das-representacoes-e-steering.md)
-- [13. Interpretabilidade Mecanística e AI Safety: pesquisa em alinhamento](13-interpretabilidade-mecanistica-e-ai-safety.md)
-- [14. Problemas em aberto e conclusão](14-problemas-em-aberto-e-conclusao.md)
+- [10. Interpretabilidade Mecanística e AI Safety: pesquisa em alinhamento](10-interpretabilidade-mecanistica-e-ai-safety.md)
+- [11. Problemas em aberto e conclusão](11-problemas-em-aberto-e-conclusao.md)
 
 ## Source and licensing
 
-> **Source material — draft, not original lecture notes.** Selected excerpts from Fazl Barez, Tung-Yu Wu, Hunar Batra, Gabriele Dominici, Florent Draye, Yanai Elazar, Damiano Fornasiere, Antía García, Abir Harrasse, Riley Harris, Sara Hooker, Michael Lan, Belinda Z. Li, Aaron Maiwald, Narmeen Fatimah Oozeer, Naomi Saphra, Or David Shafran, Adi Simhi, Robert Trager, Shriyash Kaustubh Upadhyay, Ziyu Yao, Yu Zhao, Shay B. Cohen, Mor Geva, Yoshua Bengio, Stella Biderman and Hassan Sajjad (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts selected from the annotated PDF, transcribed and reformatted as Markdown; omissions and possible extraction errors remain. The course author's original contributions are separately licensed under CC BY-SA 4.0. No endorsement is implied.
+Este material é baseado em Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, disponível sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Trechos e figuras do survey foram traduzidos, adaptados e reformatados; as figuras reproduzidas trazem a fonte na legenda. O conteúdo original da autora é licenciado sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Os autores do survey não endossam este material.
 
 [Extraction notes](EXTRACTION-NOTES.md). Figures 6, 7, 10, 13 and 15 are reproduced from the survey, with source and license information in their respective chapters.
