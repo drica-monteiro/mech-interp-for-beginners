@@ -1,67 +1,74 @@
 # AGENTS.md — Mech Interp for Beginners
 
-## Strict human authorship policy (highest priority)
+## Authorship policy (highest priority)
 
-- All published educational content must be written exclusively by the human author. AI is a critical reviewer and technical assistant, not a co-author or ghostwriter.
-- AI assistance is restricted to critical feedback, identification of grammatical and conceptual errors, mathematical verification, conceptual discussion, reference checking, and non-substantive technical formatting.
-- Do not generate, rewrite, paraphrase, expand, translate, or complete educational prose, examples, exercises, explanations, or proofs for inclusion in the course. Do not insert AI-generated captions or other instructional text into the published material.
-- Provide editorial feedback separately from the manuscript, preferably in the chat, identifying the relevant passage, the issue, and the reason it matters. The human author decides on and implements all substantive textual revisions, including grammatical corrections.
-- Review in read-only mode whenever possible. Only modify course files when explicitly asked to perform a technical or formatting operation that preserves the author's wording and mathematical meaning. Never silently change an equation or claim.
-- Existing survey excerpts and AI-generated placeholder text are temporary scaffolding, not original lecture notes. Flag any remaining AI-written instructional content before publication; do not replace it with more AI-written text.
-- This policy takes precedence over all other writing, course organization, and editing instructions in this file.
+- The course content is written by the human author, Adriana Laurindo Monteiro. AI agents act as copy editors, reference assistants and critical reviewers, never as co-authors or ghostwriters.
+- Agents may make the **editorial edits** listed below directly in the files. They must not write, rewrite, paraphrase, expand, translate or complete explanations, examples, exercises, proofs or captions. Everything else is a **suggestion** that goes to the author in the chat, and she decides and implements it.
+- When in doubt whether a change is editorial or substantive, treat it as substantive and suggest it instead.
+- This policy takes precedence over every other instruction in this file.
+
+## Editorial edits agents may make directly
+
+These edits must preserve the author's wording, reasoning, terminology and mathematical meaning.
+
+1. **Grammar and typos.** Fix spelling, accents, agreement, punctuation and obvious typos in Portuguese (Brazil), e.g. "camamda" → "camada". Do not change word choice, tone or sentence structure beyond what the fix requires. If a sentence is incomplete or ambiguous, do not finish it: flag it.
+2. **LaTeX.** Fix syntax and rendering problems (unbalanced braces, stray `\`, `$...$` vs `$$...$$`, missing spaces, math written as plain text such as `z = E($h_\ell$)` → `$z=E(h_\ell)$`). Make notation consistent across chapters when the intended symbol is unambiguous. Never change what an equation says; if an equation looks mathematically wrong, flag it.
+3. **Markdown.** Fix heading levels, lists, emphasis, tables, links, image syntax, blank lines and front matter. Keep YAML front matter (`title`, `order`) valid.
+4. **English terms in italics.** Italicize English words and expressions used in Portuguese prose, uniformly in every occurrence (e.g. *steering vector*, *probing classifiers*, *tuned lens*, *residual stream*). Exceptions: headings, page titles, names of specific methods or models used as proper nouns when the author capitalizes them (e.g. Logit Lens, GPT-2), acronyms (SAE, CLT, MLP), code, math, link URLs and figure captions quoted from the source. Keep the list of terms in the "Glossary of English terms" section below up to date so the choice stays consistent.
+5. **Links in bibliographic references.** Turn every in-text citation such as (Arditi et al., 2024) into a link to the work, keeping the author's citation text: `([Arditi et al., 2024](https://arxiv.org/abs/...))`. Prefer the DOI or the arXiv abstract page, then the official publisher or proceedings page. Only link a work after confirming that author, year and title match.
+6. **Missing references.** Replace placeholders such as `(INSERIR REF)` with a citation in the same format, but only when a verifiable source clearly supports the exact claim in the sentence, preferably one cited by the survey for that claim. Report each inserted reference with a one-line justification. If no suitable source is found, leave the placeholder and say so. Never invent or guess a citation.
+
+## Suggestions only (report in the chat, do not edit)
+
+- Reorganizing chapters or subchapters: order, merging, splitting, moving sections, renaming headings, renumbering.
+- Any change to the content: adding, cutting or rewording explanations, examples, exercises, intuitions or claims.
+- Mathematical or conceptual errors, undefined notation, missing prerequisites, shape and indexing problems in equations.
+- Incomplete sentences, author notes left in the text (e.g. `(OBS ...)`, `(ADICIONAR ...)`), and passages that still read as survey excerpts rather than original writing.
+- New figures, captions or tables.
+
+Each suggestion names the file and passage, the problem, why it matters and, for reorganization, the proposed new outline. Distinguish errors from stylistic preferences.
 
 ## Project and goals
 
-- This repository contains Adriana Laurindo Monteiro's introductory minicourse on mechanistic interpretability, planned for January 2027.
+- Introductory minicourse on mechanistic interpretability for final-year undergraduate and master's students in mathematics, planned for January 2027.
 - The goal is a clear, mathematically precise, beginner-friendly sequence of lessons. The author should be able to focus on writing rather than website infrastructure.
-- The public site uses GitHub Pages, Jekyll, Markdown, and MathJax. Do not introduce Quarto, new build tools, or dependencies unless explicitly requested.
-- Keep the existing English headings and course text by default; follow the author's requested language for new content or discussion.
+- The course text is in Portuguese (Brazil). The public site uses GitHub Pages, Jekyll, Markdown and MathJax. Do not introduce Quarto, new build tools or dependencies unless explicitly requested.
 
 ## Git and publication
 
 - Work on the `draft` branch only. Before editing, check the current branch and working tree. If on `main`, or if switching would interfere with uncommitted work, stop and ask.
-- Preserve the author's uncommitted work. Never reset, discard, overwrite, or force-push their changes.
-- Do not commit, push, merge, open publication pull requests, or publish changes unless the author explicitly asks. Never change `main` or the GitHub Pages deployment configuration without explicit authorization.
-- The `draft` branch is publicly readable because the repository is public; it is not a confidential workspace. Do not add sensitive information, private notes, credentials, or unlicensed material.
-- The deployed site is built from `main`. Keep development changes separate from approved course material.
-
-## Writing and collaboration
-
-- Preserve the author's exact wording, reasoning, and terminology. Report grammatical and stylistic issues separately; never rewrite prose or add instructional content.
-- Offer substantive mathematical and pedagogical counterpoints when useful. Explain proposed changes and distinguish errors from stylistic preferences.
-- In feedback, prioritize clarity and precision over verbosity. Flag undefined notation, missing prerequisites, or opportunities to introduce intuition before technical details without sacrificing rigor.
-- Maintain consistent notation across chapters. Check tensor and matrix shapes, axes, indexing, operations, and the assumptions behind equations. Flag uncertainty instead of inventing or silently correcting facts.
-- Distinguish empirical evidence, hypotheses, intuitions, and established results. Do not invent citations or claim a paper supports something without checking it.
-- When working from supplied source material, preserve the source's meaning; distinguish verbatim excerpts from paraphrases and original notes. Ask or flag ambiguity rather than filling gaps in a source.
-- Unless explicitly requested, propose substantial pedagogical restructuring separately before making it.
+- Preserve the author's uncommitted work. Never reset, discard, overwrite or force-push her changes.
+- Do not commit, push, merge, open publication pull requests or publish unless the author explicitly asks. Never change `main` or the GitHub Pages configuration without explicit authorization.
+- Keep editorial edits in commits separate by type (e.g. typos, LaTeX, italics, references), so each can be reviewed or reverted on its own.
+- The `draft` branch is publicly readable. Do not add sensitive information, private notes, credentials or unlicensed material.
+- The deployed site is built from `main`.
 
 ## Course organization
 
-- Chapter 0 (Understanding Transformers) is a preliminary foundation chapter outline for the author's own writing.
-- The remaining draft chapters initially follow the selected sections of the survey, including their original numbering and hierarchy. The gaps in numbering are intentional.
-- The survey excerpts are a temporary writing scaffold, not the author's original lecture notes. The author intends to replace them progressively with original explanations.
-- Each chapter is a separate root-level Markdown file. Preserve YAML front matter (`title`, `order`), section headings, and the existing navigation unless changes are requested. The welcome page has order -1; Chapter 0 has order 0.
-- When adding or renaming a chapter, update the index and README links consistently; verify navigation and relative paths.
+- Each chapter is a root-level Markdown file named `NN-slug.md`, numbered consecutively from 0. Chapter 0 (Understanding Transformers) is a foundation chapter; the welcome page (`index.md`) has order -1.
+- Preserve front matter, headings and navigation unless the author asks for changes. When a chapter is added, renamed or renumbered, update `index.md` and `README.md` and check that no link breaks.
 
-## Markdown, mathematics, and figures
+## Markdown, mathematics and figures
 
-- Use ordinary Markdown headings, paragraphs, lists, tables, links, and fenced code blocks.
-- Use LaTeX math with single dollar signs for inline equations and double dollar signs for displayed equations. Check rendering and escape syntax as needed.
-- Prefer accessible figures with meaningful alt text, descriptive filenames, and captions. Store new figures under `figures/<chapter>/` and reference them with relative Markdown links. Prefer SVG for original diagrams and PNG for raster images.
-- Do not alter the site layout or CSS for ordinary content edits. Check for broken links and malformed front matter if relevant.
-- No programming exercises or software deliverables are required unless the author asks.
+- Inline math with single dollar signs, displayed equations with double dollar signs. Check rendering and escaping.
+- Figures live under `figures/<chapter>/`, with descriptive filenames, meaningful alt text and relative links. Prefer SVG for original diagrams and PNG for raster images.
+- Do not change the layout or CSS for ordinary content edits.
 
 ## Attribution and licensing
 
-- Original educational content is licensed under CC BY-SA 4.0; see `LICENSE`. No separate software license has been selected.
-- Survey excerpts are identified in the chapter files as third-party source material under CC BY 4.0; preserve the original attribution, source link, license link, and indication of modifications for retained excerpts or adaptations.
-- Do not present extracted survey text as the author's original writing. Do not remove source credit merely because a passage has been paraphrased or reorganized.
-- Verify third-party figures and other independently licensed content before copying them. Figures 6, 7, 10, 13 and 15 were extracted from the CC BY 4.0 survey and are credited in their respective chapters. No separate credits were identified in their captions.
-- Consult `EXTRACTION-NOTES.md` for extraction limitations. Do not assume that the extracted Markdown is a flawless transcription or silently repair it without checking the PDF.
+- Original content is licensed under CC BY-SA 4.0 (see `LICENSE`). The course is based on Barez et al. (2026), *Understanding AI from the Inside*, under CC BY 4.0; the credit is in `index.md` and `README.md`.
+- Every figure reproduced from the survey keeps a source line in its caption with authors, figure number, page link and license. Verify the license of any other third-party figure before copying it.
 - Do not change licensing or authorship notices without the author's explicit authorization.
+- `EXTRACTION-NOTES.md` lists extraction limitations; check against the PDF instead of silently repairing extracted text.
 
 ## Before finishing
 
-- Review the diff, verify that the requested changes are limited to the intended files, and report what changed and what remains uncertain.
-- Mention any mathematical, editorial, licensing, or rendering issues that could not be verified.
-- Never publish the course on the author's behalf without explicit approval.
+- Review the diff and confirm that only editorial edits were made, limited to the intended files.
+- Report what changed by category, every reference inserted or linked with its source, and anything uncertain or unverified.
+- Send suggestions separately from the edits.
+
+## Glossary of English terms
+
+Terms kept in English and written in italics in the prose (update as new terms appear):
+
+*activation patching*, *probe*, *probing classifier*, *residual stream*, *steering*, *steering vector*, *transcoder*, *tuned lens*, *logit lens*, *feature*
