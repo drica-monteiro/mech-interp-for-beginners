@@ -8,16 +8,16 @@ Essa é uma seção 'dicionário'. Aqui reunimos vários termos e conceitos usad
 
 **Interpretabilidade comportamental**
 
-Interpretabilidade comportamental estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ através dos pares de input–output (x, $f_\theta(x)$) para $x\in\mathcal{D}\subseteq\mathcal{X}$, sendo D um conjunto de teste finito. Também podemos usar o termo 'black-box' para nos referirmos a essa classe de métodos, já que nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
+Interpretabilidade comportamental estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ através dos pares de input–output $(x, f_\theta(x))$ para $x\in\mathcal{D}\subseteq\mathcal{X}$, sendo $\mathcal{D}$ um conjunto de teste finito. Também podemos usar o termo 'black-box' para nos referirmos a essa classe de métodos, já que nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
 
 **Interpretabilidade Mecanística (IM)**
-Interpretabilidade Mecanística estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros θ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
+Interpretabilidade Mecanística estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros $\theta$ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
 
 ## 4.2 Polissemia neural nas representações do modelo
 
 **Conceito.** Um conceito é uma unidade de informação ou conhecimento que pode ser identificada e reutilizada em diferentes contextos e instâncias. Podem corresponder ou não a conceitos familiares para humanos, como 'um cachorro' ou 'a cor vermelha'.
 
-Para um neurônio $n_\ell$ na camada ℓ, considere sua ativação no token de posição t para algum prompt de x, denotado por $n_\ell^t(x)$. Podemos facilmente interpretar esse neurônio se ele responde a somente um único significado semântico. Por exemplo, quando $n_\ell^t(x)$ é maior e positivo toda vez que a posição t corresponder à palavra 'azul' e fica perto de zero caso contrário, e também quando ele tem um efeito causal nas saídas do modelo em direções mais próximas ou mais distantes a conceitos relacionados semanticamente à palavra azul. Nesse caso, podemos concluir que esse neurônio corresponde ao conceito de azul.
+Para um neurônio $n_\ell$ na camada $\ell$, considere sua ativação no token de posição $t$ para algum prompt de $x$, denotado por $n_\ell^t(x)$. Podemos facilmente interpretar esse neurônio se ele responde a somente um único significado semântico. Por exemplo, quando $n_\ell^t(x)$ é maior e positivo toda vez que a posição $t$ corresponder à palavra 'azul' e fica perto de zero caso contrário, e também quando ele tem um efeito causal nas saídas do modelo em direções mais próximas ou mais distantes a conceitos relacionados semanticamente à palavra azul. Nesse caso, podemos concluir que esse neurônio corresponde ao conceito de azul.
 
 **Polissemia neural.** Neuron Polysemanticity é o fenômeno em que um neurônio $n_\ell$ responde simultaneamente a múltiplos conceitos. Formalmente, considere dois conceitos distintos $c_1$ e $c_2$ e seus inputs correspondentes $x_1$ e $x_2$, além de duas posições de tokens de interesse $t_{c_1}$ e $t_{c_2}$. As ativações $n_\ell^{t_{c_1}}(x_1)$ e $n_\ell^{t_{c_2}}(x_2)$ são ambas altas, além de também influenciarem causalmente o comportamento do modelo associado aos dois conceitos.
 

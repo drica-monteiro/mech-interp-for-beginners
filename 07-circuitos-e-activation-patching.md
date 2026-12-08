@@ -7,11 +7,11 @@ Extração e análise de features constituem uma ferramenta útil de descrição
 
 **Activation Patching**
 
-Dado um modelo $f_\theta(\cdot)$ parametrizado por θ e um input x, *activation patching* avalia a contribuição causal de algumas componentes S ao substituir suas ativações por valores de referência específicos $\tilde h_S$ e medir a mudança resultante na saída do modelo. A importância causal de S para x é definida como
+Dado um modelo $f_\theta(\cdot)$ parametrizado por $\theta$ e um input $x$, *activation patching* avalia a contribuição causal de algumas componentes $S$ ao substituir suas ativações por valores de referência específicos $\tilde h_S$ e medir a mudança resultante na saída do modelo. A importância causal de $S$ para $x$ é definida como
 
 $$s_S(x)=M\left(f_\theta(x)\right)-M\left(f_\theta\left(x^{[S\leftarrow\tilde h_S]}\right)\right),$$
 
-sendo M(·) uma métrica escalar calculada a partir da saída do modelo, por exemplo a *logit difference* para a resposta do token, e $x^{[S\leftarrow\tilde h_S]}$ denota um forward pass em x no qual as ativações da componente S são substituídas por $\tilde h_S$ enquanto os cálculos restantes permanecem intactos. As ativações de referência $\tilde h_S$ em geral são originadas a partir de um input modificado para adicionar ou remover uma informação específica. Alguns trabalhos podem inclusive colocar em $\tilde h_S$ o valor zero ou a ativação média. A mudança resultante quantifica o efeito causal ao intervir em S (Zhang & Nanda, 2024).
+sendo $M(\cdot)$ uma métrica escalar calculada a partir da saída do modelo, por exemplo a *logit difference* para a resposta do token, e $x^{[S\leftarrow\tilde h_S]}$ denota um forward pass em $x$ no qual as ativações da componente $S$ são substituídas por $\tilde h_S$ enquanto os cálculos restantes permanecem intactos. As ativações de referência $\tilde h_S$ em geral são originadas a partir de um input modificado para adicionar ou remover uma informação específica. Alguns trabalhos podem inclusive colocar em $\tilde h_S$ o valor zero ou a ativação média. A mudança resultante quantifica o efeito causal ao intervir em $S$ (Zhang & Nanda, 2024).
 
 
 >**Induzindo um modelo a mentir:** (inspirado em Campbell, Ren & Guo, 2023, arXiv:2311.15131; prompts e afirmações são próprios):

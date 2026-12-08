@@ -14,7 +14,7 @@ Um conceito pode ser efetivamente representado por uma feature correspondente a 
 Se o espaço de ativações é o $\mathbb{R}^3$, pense numa feature linear como uma seta $w$. Para entender a força dessa seta, podemos projetar as ativações em $w$. (INCLUIR UMA FIGURA DE PROJECAO?)
 Sob uma versão forte da HRL, todos os conceitos são bem representados como features lineares. Nesse caso, as ativações de um modelo podem ser aproximadamente decompostas como uma combinação aditiva de tais features:
 
-$h(x)\approx\sum_i\alpha_i\phi_i,$
+$$h(x)\approx\sum_i\alpha_i\phi_i,$$
 
 onde $\alpha_i\in\mathbb{R}$ denota a força da feature $\phi_i$ dependendo do input $x$. Sob a versão fraca, somente alguns conceitos admitem tal representação linear (Sharkey et al., 2025; Smith, 2024).
 
@@ -27,7 +27,7 @@ A hipótese de superposição diz que modelos codificam mais features do que sua
 
 **Hipótese de Superposição**
 
-Se existem m features e d dimensões, então a hipótese de superposição afirma que m ≫d. Isso implica neurônios polissêmicos: o mesmo neurônio participa na codificação de múltiplos conceitos não relacionados.
+Se existem $m$ features e $d$ dimensões, então a hipótese de superposição afirma que $m\gg d$. Isso implica neurônios polissêmicos: o mesmo neurônio participa na codificação de múltiplos conceitos não relacionados.
 
 **Superposição vs HRL vs neurônios polissêmicos.** Note que ela é compatível com a HRL: pensando novamente em $\mathbb{R}^3$, podem existir 4 setas (cada uma representando uma feature) cuja soma resulta na ativação. O problema é que ao projetar cada feature, as outras também interferem nela. Além disso, a existência de neurônios polissêmicos é uma consequência dessa hipótese. 
 
