@@ -76,6 +76,7 @@ onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido
 
 (OBS SERA QUE DEFINE ESSA PERDA DE FORMA GERAL E COLOCA SAE E TRANSCODERS COMO CASOS ESPECIFICOS?voce consegue produzir uma tabela com duas linhas uma sae e outra transcoder, duas colunas uma de input e outra de alvo. e adicionar no texto?
 )
+
 ![Figure 7: Transcoders and CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
 
 *Source: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
@@ -83,7 +84,7 @@ onde $z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$ é definido
 ### 6.6.2 Cross-Layer Transcoders (CLT) 
 Transcoders reconstroem o output de um bloco MLP a partir do seu input numa mesma camada fixa. CLTs estendem esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
 
-**Cross-Layer Transcoder.**CLTs fornecem uma decomposição esparsa de features espalhadas ao longo de todas as camadas de uma rede. Em cada camada $\ell$, as ativações esparsas de uma feature são lidas a partir do residual stream via
+**Cross-Layer Transcoder.** CLTs fornecem uma decomposição esparsa de features espalhadas ao longo de todas as camadas de uma rede. Em cada camada $\ell$, as ativações esparsas de uma feature são lidas a partir do residual stream via
 
 $$z_\ell=\sigma_{\mathrm{JumpReLU}}\left(W_{\mathrm{in}}^\ell h_\ell^{\mathrm{in}}\right),$$
 

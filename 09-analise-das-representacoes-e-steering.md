@@ -16,15 +16,19 @@ Um *steering vector* $v_{\mathrm{steer}}\in\mathbb{R}^d$ é uma direção no esp
 $$v_{\mathrm{steer}}=\mathbb{E}[h_\ell\mid\mathrm{preferred}]-\mathbb{E}[h_\ell\mid\mathrm{unpreferred}].$$
 
 Durante a inferência, a intervenção é
+
 $$\tilde h_\ell=h_\ell+\alpha v_{\mathrm{steer}},$$
+
 sendo $\alpha$ o parâmetro de intensidade.
 
 **Vetor de recusa**
 
 Um vetor de recusa (Arditi et al., 2024) é um vetor de steering associado à tendência do modelo de recusar pedidos. Defina $h_\ell^t\in\mathbb{R}^d$ como o residual stream na camada $\ell$ e posição de token $t$. Podemos construir o vetor de diff-in means abaixo:
+
 $$r_\ell=\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{refuse}}}[h_\ell^t(x)]-\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{comply}}}[h_\ell^t(x)],$$
 
 onde $\mathcal{D}_{\mathrm{refuse}}$ contém prompts que provocam a recusa e $\mathcal{D}_{\mathrm{comply}}$ contém prompts correspondentes para os quais o modelo deve obedecer.
+
 A projeção
 
 $$s_\ell^t=\langle h_\ell^t,r_\ell\rangle$$
@@ -39,4 +43,5 @@ Figure 15: **Steering Vectors.** A steering vector $v_{\mathrm{steer}}$ can be c
 *Source: Barez et al. (2026), [Figure 15, p. 82](https://arxiv.org/pdf/2611.08438v2#page=82), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
 **Limitações: fragilidade e opacidade**
+
 Embora comprovadamente úteis, métodos de steering podem ser frágeis gerando resultados que não necessariamente se transferem para outras circunstâncias (outros modelos ou datasets). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras features, interagir de forma não-linear com outras computações ou circuitos em paralelo sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 

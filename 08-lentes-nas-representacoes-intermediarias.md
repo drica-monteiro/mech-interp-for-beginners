@@ -8,7 +8,9 @@ Essa seção discute técnicas que traduzem representações intermediárias dir
 ## 8.1 Logit Lens: 
 
 **Logit Lens (Figure 10)** A técnica logit lens (nostalgebraist, 2020) aplica a matriz de unembedding $W_U$ em qualquer camada intermediária $\ell$ resultando nas logits, isto é, nos scores que podem ser traduzidos em probabilidades sobre o vocabulário do modelo. Para uma ativação $h_\ell$ na camada $\ell$, logit lens computa:
+
 $$\mathrm{logits}_\ell=W_Uh_\ell.$$
+
 O objetivo é produzir uma trajetória da previsão do modelo, mostrando quando e onde o modelo se compromete a gerar certos tokens.
 
 ![Figure 10: Logit Lens](figures/08-representacoes-intermediarias/figure-10-logit-lens.png)
@@ -44,7 +46,7 @@ Gurnee et al. (2026) posteriormente definiu *J-lens vectors* considerando as lin
 
 Resumindo, J-lens fornece uma aproximação linear local de $h_{\mathrm{final}}^{t^{\prime}}$ na posição $t'\geq t$ avaliada em $h_\ell^t$, tomando a média sobre prompts e posições finais de tokens. Ou seja, considere o restante do forward pass como uma função que mapeia $h_\ell^t$ até $h_{\mathrm{final}}^{t^{\prime}}$, com todo o restante fixado. A matriz $J_\ell$ é o jacobiano dessa função. Consider the rest of the forward pass as a function from h_l,t to h_final,t’ for t’ ≥ t, with everything else held fixed. Then consider J, the Jacobian of this function, and average over all prompts and late token positions.
 
-### 8.4 Evidências e limitações
+## 8.4 Evidências e limitações
 
 Todas essas três técnicas se mostraram eficientes ao interpretar representações internas. Wendler et al., 2024, mostrou, usando *logit lens*, que no Llama-2 prompts em outras línguas eram decodificados para inglês ao longo das camadas intermediárias para depois trocar para a língua em questão. Tuned lens (Belrose et al., 2023) foram usadas com sucesso para encontrar inputs com prompt-injection. E J-lens fornecem uma espécie de 'espaço de consciência do modelo' ou seja, algo que nos dá uma ideia do que ele estava pensando. Por exemplo, em Gurnee et al. (2026) os autores mostram que ao perguntar *“What is the number of legs on the animal that spins webs?”* o modelo pensa, mas não exibe na resposta, internamente em “spider” e irá responder somente “8”.
 

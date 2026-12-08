@@ -10,13 +10,15 @@ A pesquisa em alinhamento tenta entender como podemos fazer com que sistemas de 
 
 ## 10.1 Por que é tão difícil construir uma IA segura?  
 Se os modelos têm capacidades tão complexas, por que não simplesmente programamos um sistema para realizar atividades alinhadas ao que consideramos seguro?
- 
- https://substack.com/home/post/p-222774614
+
+<https://substack.com/home/post/p-222774614>
 
 ## 10.2 Como treinar uma IA segura? 
 Ok, agora que já estamos convencidos de que precisamos de uma IA segura e do quão difícil pode ser fazer isso, vamos discutir algumas técnicas de “treinamento seguro”. Vou falar de quatro delas, da mais simples à mais contra-intuitiva.
- https://dricamonteiro.substack.com/p/como-treinar-uma-ia-segura
+
+<https://dricamonteiro.substack.com/p/como-treinar-uma-ia-segura>
 
 ## 10.3 Quem decide o que é perigoso?
 Hoje vamos falar sobre o perigo em si: o que as empresas consideram perigoso, e o que elas fazem para medir esse perigo. Apesar de haver vários laboratórios grandes lançando modelos no mercado, vou apenas me ater àquele que eu mais uso, a Anthropic.
-https://dricamonteiro.substack.com/p/quem-decide-o-que-e-perigoso
+
+<https://dricamonteiro.substack.com/p/quem-decide-o-que-e-perigoso>
