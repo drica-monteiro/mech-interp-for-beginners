@@ -5,7 +5,7 @@ order: 11
 
 ## 11.2 Desafios em avaliação e Benchmarking
 
-Não há padrões claramente definidos para os métodos em IM. Muitos são otimizados para objetivos específicos e faltam métricas generalizadas de faithfulness, robustez, escalabilidade. Tudo isso torna muito difícil comparar avanços de diferentes abordagens. 
+Não há padrões claramente definidos para os métodos em IM. Muitos são otimizados para objetivos específicos e faltam métricas generalizadas de *faithfulness*, robustez, escalabilidade. Tudo isso torna muito difícil comparar avanços de diferentes abordagens. 
 
 ## 11.5 Ontologia e incompletude
 

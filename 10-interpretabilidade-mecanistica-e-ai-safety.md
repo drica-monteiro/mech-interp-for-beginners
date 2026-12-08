@@ -5,7 +5,7 @@ order: 10
 
 Enquanto os métodos aqui discutidos fornecem poderosas ferramentas para entender e modificar o comportamento dos modelos, existe um problema maior que é investigar o quanto desse comportamento está alinhado com o que nós, usuários e desenvolvedores, esperamos desses sistemas.
 
-A pesquisa em alinhamento tenta entender como podemos fazer com que sistemas de IA sigam as nossas expectativas humanas. Ou seja, como podemos construir (ou controlar) modelos que sigam nossos valores, intenções e claro, sejam seguros. Na minha visão, AI Safety é um campo e alinhamento é um subcampo em que está inserida a Interpretabilidade Mecanicista. Há outros problemas, por exemplo o treinamento dos modelos, controle, os riscos catastróficos, a governança e vários outros. 
+A pesquisa em alinhamento tenta entender como podemos fazer com que sistemas de IA sigam as nossas expectativas humanas. Ou seja, como podemos construir (ou controlar) modelos que sigam nossos valores, intenções e claro, sejam seguros. Na minha visão, *AI Safety* é um campo e alinhamento é um subcampo em que está inserida a Interpretabilidade Mecanicista. Há outros problemas, por exemplo o treinamento dos modelos, controle, os riscos catastróficos, a governança e vários outros. 
 
 
 ## 10.1 Por que é tão difícil construir uma IA segura?  

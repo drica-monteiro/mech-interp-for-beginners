@@ -7,11 +7,11 @@ order: 9
 
 As últimas seções apresentaram ferramentas para localizar e entender as representações internas de um modelo em sentido amplo. Agora veremos como é possível realizar um tipo de engenharia reversa: como alteramos o espaço de ativações diretamente com o objetivo de induzir certos comportamentos de um modelo.
 
-*Steering de ativações* se refere a uma metodologia geral em que se adiciona um vetor específico às ativações intermediárias (em geral, o residual stream) para modificar os outputs de um modelo durante a inferência. O objetivo é encontrar vetores que sejam manipuláveis e relevantes para o comportamento, o que não requer mudança de pesos nem retreinamento (por isso é uma abordagem barata e muito difundida).
+*Steering de ativações* se refere a uma metodologia geral em que se adiciona um vetor específico às ativações intermediárias (em geral, o *residual stream*) para modificar os *outputs* de um modelo durante a inferência. O objetivo é encontrar vetores que sejam manipuláveis e relevantes para o comportamento, o que não requer mudança de pesos nem retreinamento (por isso é uma abordagem barata e muito difundida).
 
 **Steering Vector (Figure 15)**
 
-Um *steering vector* $v_{\mathrm{steer}}\in\mathbb{R}^d$ é uma direção no espaço de ativações tal que, quando escalonada ($\alpha v_{\mathrm{steer}}$) e somada às ativações intermediárias, conduz os outputs do modelo em direção a um comportamento alvo. Por exemplo, um steering vector pode ser o vetor de pesos aprendido por uma linear probe. Outro método bem estabelecido (Rimsky et al., 2024) é chamado de *difference-in-means*, que obtém o vetor de steering tomando a diferença média entre ativações associadas a dois comportamentos (em geral, contrastivos):
+Um *steering vector* $v_{\mathrm{steer}}\in\mathbb{R}^d$ é uma direção no espaço de ativações tal que, quando escalonada ($\alpha v_{\mathrm{steer}}$) e somada às ativações intermediárias, conduz os *outputs* do modelo em direção a um comportamento alvo. Por exemplo, um *steering vector* pode ser o vetor de pesos aprendido por uma *linear probe*. Outro método bem estabelecido (Rimsky et al., 2024) é chamado de *difference-in-means*, que obtém o vetor de *steering* tomando a diferença média entre ativações associadas a dois comportamentos (em geral, contrastivos):
 
 $$v_{\mathrm{steer}}=\mathbb{E}[h_\ell\mid\mathrm{preferred}]-\mathbb{E}[h_\ell\mid\mathrm{unpreferred}].$$
 
@@ -23,11 +23,11 @@ sendo $\alpha$ o parâmetro de intensidade.
 
 **Vetor de recusa**
 
-Um vetor de recusa (Arditi et al., 2024) é um vetor de steering associado à tendência do modelo de recusar pedidos. Defina $h_\ell^t\in\mathbb{R}^d$ como o residual stream na camada $\ell$ e posição de token $t$. Podemos construir o vetor de diff-in means abaixo:
+Um vetor de recusa (Arditi et al., 2024) é um vetor de *steering* associado à tendência do modelo de recusar pedidos. Defina $h_\ell^t\in\mathbb{R}^d$ como o *residual stream* na camada $\ell$ e posição de *token* $t$. Podemos construir o vetor de *diff-in means* abaixo:
 
 $$r_\ell=\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{refuse}}}[h_\ell^t(x)]-\mathbb{E}_{x\sim\mathcal{D}_{\mathrm{comply}}}[h_\ell^t(x)],$$
 
-onde $\mathcal{D}_{\mathrm{refuse}}$ contém prompts que provocam a recusa e $\mathcal{D}_{\mathrm{comply}}$ contém prompts correspondentes para os quais o modelo deve obedecer.
+onde $\mathcal{D}_{\mathrm{refuse}}$ contém *prompts* que provocam a recusa e $\mathcal{D}_{\mathrm{comply}}$ contém *prompts* correspondentes para os quais o modelo deve obedecer.
 
 A projeção
 
@@ -44,4 +44,4 @@ Figure 15: **Steering Vectors.** A steering vector $v_{\mathrm{steer}}$ can be c
 
 **Limitações: fragilidade e opacidade**
 
-Embora comprovadamente úteis, métodos de steering podem ser frágeis gerando resultados que não necessariamente se transferem para outras circunstâncias (outros modelos ou datasets). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras features, interagir de forma não-linear com outras computações ou circuitos em paralelo sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 
+Embora comprovadamente úteis, métodos de *steering* podem ser frágeis gerando resultados que não necessariamente se transferem para outras circunstâncias (outros modelos ou *datasets*). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras *features*, interagir de forma não-linear com outras computações ou circuitos em paralelo sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 

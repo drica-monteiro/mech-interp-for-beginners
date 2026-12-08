@@ -8,7 +8,7 @@ Essa é uma seção 'dicionário'. Aqui reunimos vários termos e conceitos usad
 
 **Interpretabilidade comportamental**
 
-Interpretabilidade comportamental estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ através dos pares de input–output $(x, f_\theta(x))$ para $x\in\mathcal{D}\subseteq\mathcal{X}$, sendo $\mathcal{D}$ um conjunto de teste finito. Também podemos usar o termo 'black-box' para nos referirmos a essa classe de métodos, já que nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
+Interpretabilidade comportamental estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ através dos pares de *input*–*output* $(x, f_\theta(x))$ para $x\in\mathcal{D}\subseteq\mathcal{X}$, sendo $\mathcal{D}$ um conjunto de teste finito. Também podemos usar o termo 'black-box' para nos referirmos a essa classe de métodos, já que nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
 
 **Interpretabilidade Mecanística (IM)**
 Interpretabilidade Mecanística estuda um modelo $f_\theta:\mathcal{X}\to\mathcal{Y}$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros $\theta$ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
@@ -17,19 +17,19 @@ Interpretabilidade Mecanística estuda um modelo $f_\theta:\mathcal{X}\to\mathca
 
 **Conceito.** Um conceito é uma unidade de informação ou conhecimento que pode ser identificada e reutilizada em diferentes contextos e instâncias. Podem corresponder ou não a conceitos familiares para humanos, como 'um cachorro' ou 'a cor vermelha'.
 
-Para um neurônio $n_\ell$ na camada $\ell$, considere sua ativação no token de posição $t$ para algum prompt de $x$, denotado por $n_\ell^t(x)$. Podemos facilmente interpretar esse neurônio se ele responde a somente um único significado semântico. Por exemplo, quando $n_\ell^t(x)$ é maior e positivo toda vez que a posição $t$ corresponder à palavra 'azul' e fica perto de zero caso contrário, e também quando ele tem um efeito causal nas saídas do modelo em direções mais próximas ou mais distantes a conceitos relacionados semanticamente à palavra azul. Nesse caso, podemos concluir que esse neurônio corresponde ao conceito de azul.
+Para um neurônio $n_\ell$ na camada $\ell$, considere sua ativação no *token* de posição $t$ para algum *prompt* de $x$, denotado por $n_\ell^t(x)$. Podemos facilmente interpretar esse neurônio se ele responde a somente um único significado semântico. Por exemplo, quando $n_\ell^t(x)$ é maior e positivo toda vez que a posição $t$ corresponder à palavra 'azul' e fica perto de zero caso contrário, e também quando ele tem um efeito causal nas saídas do modelo em direções mais próximas ou mais distantes a conceitos relacionados semanticamente à palavra azul. Nesse caso, podemos concluir que esse neurônio corresponde ao conceito de azul.
 
-**Polissemia neural.** Neuron Polysemanticity é o fenômeno em que um neurônio $n_\ell$ responde simultaneamente a múltiplos conceitos. Formalmente, considere dois conceitos distintos $c_1$ e $c_2$ e seus inputs correspondentes $x_1$ e $x_2$, além de duas posições de tokens de interesse $t_{c_1}$ e $t_{c_2}$. As ativações $n_\ell^{t_{c_1}}(x_1)$ e $n_\ell^{t_{c_2}}(x_2)$ são ambas altas, além de também influenciarem causalmente o comportamento do modelo associado aos dois conceitos.
+**Polissemia neural.** *Neuron Polysemanticity* é o fenômeno em que um neurônio $n_\ell$ responde simultaneamente a múltiplos conceitos. Formalmente, considere dois conceitos distintos $c_1$ e $c_2$ e seus *inputs* correspondentes $x_1$ e $x_2$, além de duas posições de *tokens* de interesse $t_{c_1}$ e $t_{c_2}$. As ativações $n_\ell^{t_{c_1}}(x_1)$ e $n_\ell^{t_{c_2}}(x_2)$ são ambas altas, além de também influenciarem causalmente o comportamento do modelo associado aos dois conceitos.
 
 ## 4.3 Features como unidades de representação
 
 Dado que neurônios podem ser polissêmicos, IM passou a olhar para outras alternativas de unidades de análise. Por exemplo, alguns trabalhos mostraram que modelos codificam conceitos interpretáveis a humanos como direções lineares ou variedades de baixa-dimensão no espaço de ativações (Arditi et al., 2024; Wurgaft et al., 2026). 
 
-**Feature.** Uma feature $\phi$ associada ao conceito $c$ é uma estrutura geométrica no espaço de ativações do modelo $\mathbb{R}^d$ cuja ativação contém sinal preditivo e causal para o conceito $c$.
+**Feature.** Uma *feature* $\phi$ associada ao conceito $c$ é uma estrutura geométrica no espaço de ativações do modelo $\mathbb{R}^d$ cuja ativação contém sinal preditivo e causal para o conceito $c$.
 
-Note que o termo feature não tem uma formulação matemática precisa quanto a sua forma, premissas e restrições. Além disso, muitos trabalhos divergem quanto ao que se chama de feature e operacionalizam seus métodos de maneiras distintas: alguns podem calculá-las a partir de métodos lineares ou aproximadamente lineares ou componentes linearizadas das representações internas enquanto outros podem considerar features originadas a partir de estruturas não-lineares (ADICIONAR REFS DE CADA UM DOS CASOS).
+Note que o termo *feature* não tem uma formulação matemática precisa quanto a sua forma, premissas e restrições. Além disso, muitos trabalhos divergem quanto ao que se chama de *feature* e operacionalizam seus métodos de maneiras distintas: alguns podem calculá-las a partir de métodos lineares ou aproximadamente lineares ou componentes linearizadas das representações internas enquanto outros podem considerar *features* originadas a partir de estruturas não-lineares (ADICIONAR REFS DE CADA UM DOS CASOS).
 
-⚠️ **Atenção** Feature no contexto de IM não tem o mesmo significado de Machine Learning em geral. Ou seja, feature aqui não é uma variável a ser usada para um algoritmo de regressão ou classificação.
+⚠️ **Atenção** *Feature* no contexto de IM não tem o mesmo significado de *Machine Learning* em geral. Ou seja, *feature* aqui não é uma variável a ser usada para um algoritmo de regressão ou classificação.
 
 ### 4.3.1 Espaço de ativações
 É uma cópia de $\mathbb{R}^d$ onde vivem as ativações.
@@ -39,26 +39,26 @@ Será que coloco isso?
 
 ## 4.5 Circuitos como descrições de mecanismos internos
 
-Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vezes o termo mecanismo e até agora não defini. Entenda como mecanismo interno toda a transformação feita por um modelo usando as ativações e suas unidades de representação para produzir um output específico. Uma maneira possível de estudar mecanismos internos é através de circuitos.
+Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vezes o termo mecanismo e até agora não defini. Entenda como mecanismo interno toda a transformação feita por um modelo usando as ativações e suas unidades de representação para produzir um *output* específico. Uma maneira possível de estudar mecanismos internos é através de circuitos.
 
 >**Circuito (Figure 3)**
 Para uma computação específica de um modelo, seja $G$ o gráfico computacional acíclico correspondente. Um circuito $C \subseteq G$ é um subgrafo de $G$, onde:
->- **Nós:** componentes computacionais, como $\mathrm{Attn}_\ell$ e $\mathrm{MLP}_\ell$, ou unidades de representação, como as features $\phi_i$;
+>- **Nós:** componentes computacionais, como $\mathrm{Attn}_\ell$ e $\mathrm{MLP}_\ell$, ou unidades de representação, como as *features* $\phi_i$;
 >- **Arestas:** conexões direcionadas representando fluxo de informação ou transformações entre nós.
 >
->O subgrafo $C$ representa uma coleção de componentes e interações que contribuem de forma conjunta a um comportamento ou output específico, e pode portanto servir como uma descrição daquele mecanismo correspondente.
+>O subgrafo $C$ representa uma coleção de componentes e interações que contribuem de forma conjunta a um comportamento ou *output* específico, e pode portanto servir como uma descrição daquele mecanismo correspondente.
 
 **Exemplos de circuitos**
- - **Circuito Induction head:** duas cabeças de atenção que cooperativamente implementam in-context learning (Olsson et al., 2022).
- - **Circuito QK:** Interações entre as matrizes Query-Key que priorizam certas posições de tokens (Kamath et al., 2025).
+ - **Circuito *Induction head*:** duas cabeças de atenção que cooperativamente implementam *in-context learning* (Olsson et al., 2022).
+ - **Circuito QK:** Interações entre as matrizes *Query-Key* que priorizam certas posições de *tokens* (Kamath et al., 2025).
 
 ## 4.6 Probes
 *Probe* é uma função (em geral simples, por exemplo uma função linear) que aprende alguma quantidade de interesse a partir das ativações de uma rede neural.
 
 ## 4.7 Análise mecanicista
-Embora AI Interpretability possa ser um termo muito amplo para métodos que trazem um entendimento dos mecanismos de um modelo de IA, vamos usar o termo 'mecanicista' apenas para aqueles cuja análise satisfaz dois critérios:
+Embora *AI Interpretability* possa ser um termo muito amplo para métodos que trazem um entendimento dos mecanismos de um modelo de IA, vamos usar o termo 'mecanicista' apenas para aqueles cuja análise satisfaz dois critérios:
 
-- Análise de componentes internos: tem como alvo as representações intermediárias do modelo, sejam elas neurônios, ativações, features, attention heads etc ou quaisquer outros parâmetros de aprendizado (normalização, embedding, unembedding).
-- Afirmações causais: análises que envolvem intervenção (ablações, patching ou steering) e estabelecem relações de causa e consequência.
+- Análise de componentes internos: tem como alvo as representações intermediárias do modelo, sejam elas neurônios, ativações, *features*, *attention heads* etc ou quaisquer outros parâmetros de aprendizado (normalização, *embedding*, *unembedding*).
+- Afirmações causais: análises que envolvem intervenção (ablações, *patching* ou *steering*) e estabelecem relações de causa e consequência.
 
-Uma probe linear por exemplo pode ser ótima estratégia para extrair conceitos decodificados no espaço de ativações, mas é ao realizar uma intervenção causal usando a feature extraída que a probe linear deixa de ser uma abordagem correlacional para se tornar mecanicista.
+Uma *probe* linear por exemplo pode ser ótima estratégia para extrair conceitos decodificados no espaço de ativações, mas é ao realizar uma intervenção causal usando a *feature* extraída que a *probe* linear deixa de ser uma abordagem correlacional para se tornar mecanicista.
