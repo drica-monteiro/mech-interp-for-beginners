@@ -11,6 +11,12 @@ Essa seção discute técnicas que traduzem representações intermediárias dir
 $$\mathrm{logits}_\ell=W_Uh_\ell.$$
 O objetivo é produzir uma trajetória da previsão do modelo, mostrando quando e onde o modelo se compromete a gerar certos tokens.
 
+![Figure 10: Logit Lens](figures/08-representacoes-intermediarias/figure-10-logit-lens.png)
+
+Figure 10: **Logit Lens.** Logit lens provides a window into a model’s intermediate state by applying the final unembedding layer directly to the residual stream at earlier layers ($h_1,h_2,\ldots$). This allows users to see which tokens the model is “considering” mid-computation, such as the emergence of the concept “CAT” before the final output layer is reached.
+
+*Source: Barez et al. (2026), [Figure 10, p. 67](https://arxiv.org/pdf/2611.08438v2#page=67), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
+
 ## 8.2 Tuned Lens:
 **Tuned Lens** Tuned lens (Belrose et al., 2025) também produz um ranking de tokens mais prováveis numa camada específica da rede, porém ela tenta resolver um gap da logit lens que é a incompatibilidade entre o que a lens aprende e a distribuição final. Para isso, o método aprende a melhor representação afim que mapa a distribuição referente às ativações daquela camada à distribuição final do output: 
 
@@ -49,7 +55,11 @@ As *logits* e *tuned lens* são fundamentalmente limitadas a entender o que o mo
 
 ## 8.6 Probing
 
-(ADICIONAR A FIGURA DE PROBING LINEAR FIG 13)
+![Figure 13: Probing Classifier](figures/08-representacoes-intermediarias/figure-13-probing-classifier.png)
+
+Figure 13: **Probing Classifier.** A probing classifier (or probe) tests the decodability of a concept from the target model’s internal representations. It is trained to distinguish activations associated with positive and negative examples of the concept. High probe accuracy indicates that the concept can be reliably decoded from the representation.
+
+*Source: Barez et al. (2026), [Figure 13, p. 73](https://arxiv.org/pdf/2611.08438v2#page=73), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
 Já sabemos lá do cap 04 que a expressão *probe* se refere de forma geral a funções que aprendem um conceito a partir de ativações internas. Aqui veremos como *probing classifiers* podem ser usados como um instrumento supervisionado de extração de features. Pode-se afirmar que este método, sejam probes lineares ou não, está entre os mais usados para analisar representações de redes neurais.
 

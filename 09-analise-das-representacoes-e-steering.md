@@ -34,9 +34,11 @@ $$s_\ell^t=\langle h_\ell^t,r_\ell\rangle$$
 mede a ativação ao longo da direção de recusa. Usando essa ativação, é possível manipular o comportamente de recusa de diferentes modelos em diferentes famílias (Arditi et al., 2024).
 
 
-[Figure 15 — see the original survey, p. 82](https://arxiv.org/pdf/2611.08438v2#page=82)
+![Figure 15: Steering Vectors](figures/09-steering/figure-15-steering-vectors.png)
 
 Figure 15: **Steering Vectors.** A steering vector $v_{\mathrm{steer}}$ can be constructed from the difference between the mean activations of positive and negative contrastive samples at a target layer. During inference, the vector is added to the original hidden state $h_\ell$to obtain a modified state $\tilde h_\ell$.
+
+*Source: Barez et al. (2026), [Figure 15, p. 82](https://arxiv.org/pdf/2611.08438v2#page=82), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
 **Limitações: fragilidade e opacidade**
 Embora comprovadamente úteis, métodos de steering podem ser frágeis gerando resultados que não necessariamente se transferem para outras circuntâncias (outros modelos ou datasets). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras features, interagir de forma não-linear com outras computações ou circuitos em paralelos sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 

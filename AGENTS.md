@@ -56,7 +56,7 @@
 - Original educational content is licensed under CC BY-SA 4.0; see `LICENSE`. No separate software license has been selected.
 - Survey excerpts are identified in the chapter files as third-party source material under CC BY 4.0; preserve the original attribution, source link, license link, and indication of modifications for retained excerpts or adaptations.
 - Do not present extracted survey text as the author's original writing. Do not remove source credit merely because a passage has been paraphrased or reorganized.
-- Verify third-party figures and other independently licensed content before copying them. Figure 15 is linked to the source pending confirmation of its individual reuse rights.
+- Verify third-party figures and other independently licensed content before copying them. Figures 6, 7, 10, 13 and 15 were extracted from the CC BY 4.0 survey and are credited in their respective chapters. No separate credits were identified in their captions.
 - Consult `EXTRACTION-NOTES.md` for extraction limitations. Do not assume that the extracted Markdown is a flawless transcription or silently repair it without checking the PDF.
 - Do not change licensing or authorship notices without the author's explicit authorization.
 

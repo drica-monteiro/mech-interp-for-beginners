@@ -30,6 +30,12 @@ $$\hat h_\ell=D(E(h_\ell)),$$
 
 impondo a restrição de esparsidade, isto é, z = E($h_\ell$) satisfaz  $\|z\|_0\$ pequena. Em geral, $d_{\mathrm{sparse}}$ = ed, sendo e um fator de expansão inteiro.
 
+![Figure 6: Sparse Autoencoder (SAE)](figures/06-feature-extraction/figure-06-sae.png)
+
+Figure 6: **Sparse Autoencoder (SAE).** SAEs are trained to reconstruct activations of a model component at a specific layer $\ell$, $h_\ell$, into an overcomplete, sparse latent space $z$, such that the reconstructed activation $\hat h_\ell\approx h_\ell$. By enforcing sparsity on $z$, the model decomposes dense, polysemantic representations into monosemantic, human-interpretable features.
+
+*Source: Barez et al. (2026), [Figure 6, p. 33](https://arxiv.org/pdf/2611.08438v2#page=33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
+
 **Formulação Canônica.** Dadas as ativações de um componente do modelo $h_\ell\sim H$, sendo $H$ a distribuição dessse componente sobre um grande conjunto, o objetivo canônico do SAE é
 
 $L_{\mathrm{SAE}}=\mathbb{E}_{h_\ell\sim H}\left[\|h_\ell-D(z)\|_2^2+\lambda\|z\|_1\right],\qquad z=E(h_\ell),$
