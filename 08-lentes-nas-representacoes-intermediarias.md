@@ -7,7 +7,7 @@ Essa seção discute técnicas que traduzem representações intermediárias dir
 
 ## 8.1 Logit Lens: 
 
-**Logit Lens (Figure 10)** A técnica *logit lens* ([nostalgebraist, 2020](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens)) aplica a matriz de *unembedding* $W_U$ em qualquer camada intermediária $\ell$ resultando nas *logits*, isto é, nos *scores* que podem ser traduzidos em probabilidades sobre o vocabulário do modelo. Para uma ativação $h_\ell$ na camada $\ell$, *logit lens* computa:
+**Logit Lens (Figure 10)** A técnica *logit lens* ([nostalgebraist, 2020](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens)) aplica a matriz de *unembedding* $$W_U$$ em qualquer camada intermediária $$\ell$$ resultando nas *logits*, isto é, nos *scores* que podem ser traduzidos em probabilidades sobre o vocabulário do modelo. Para uma ativação $$h_\ell$$ na camada $$\ell$$, *logit lens* computa:
 
 $$\mathrm{logits}_\ell=W_Uh_\ell.$$
 
@@ -15,7 +15,7 @@ O objetivo é produzir uma trajetória da previsão do modelo, mostrando quando 
 
 ![Figure 10: Logit Lens](figures/08-representacoes-intermediarias/figure-10-logit-lens.png)
 
-Figure 10: **Logit Lens.** Logit lens provides a window into a model’s intermediate state by applying the final unembedding layer directly to the residual stream at earlier layers ($h_1,h_2,\ldots$). This allows users to see which tokens the model is “considering” mid-computation, such as the emergence of the concept “CAT” before the final output layer is reached.
+Figure 10: **Logit Lens.** Logit lens provides a window into a model’s intermediate state by applying the final unembedding layer directly to the residual stream at earlier layers ($$h_1,h_2,\ldots$$). This allows users to see which tokens the model is “considering” mid-computation, such as the emergence of the concept “CAT” before the final output layer is reached.
 
 *Source: Barez et al. (2026), [Figure 10, p. 67](https://arxiv.org/pdf/2611.08438v2#page=67), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the original PDF and rendered as PNG; annotations excluded.*
 
@@ -24,13 +24,13 @@ Figure 10: **Logit Lens.** Logit lens provides a window into a model’s interme
 
 $$\mathrm{logits}_\ell^{\mathrm{TL}}=W_U(W_\ell h_\ell+b_\ell),$$
 
-onde $W_\ell$ e $b_\ell$ são aprendidos por camada $\ell$. Essa transformação afim é obtida por meio do seguinte problema de minimização entre a distribuição prevista pela *tuned lens* $p_\ell^{\mathrm{TL}}=\operatorname{softmax}(\mathrm{logits}_\ell^{\mathrm{TL}})$ e a distribuição final do modelo $p_{\mathrm{final}}$ via:
+onde $$W_\ell$$ e $$b_\ell$$ são aprendidos por camada $$\ell$$. Essa transformação afim é obtida por meio do seguinte problema de minimização entre a distribuição prevista pela *tuned lens* $$p_\ell^{\mathrm{TL}}=\operatorname{softmax}(\mathrm{logits}_\ell^{\mathrm{TL}})$$ e a distribuição final do modelo $$p_{\mathrm{final}}$$ via:
 
 $$\min_{W_\ell,b_\ell}\mathbb{E}_{x\sim\mathcal{D}}\left[\mathrm{KL}(p_{\mathrm{final}}(x)\|p_\ell^{\mathrm{TL}}(x))\right].$$
 
 ## 8.3 Jacobian Lens:
 
-**Jacobian Lens** *Jacobian lens* (J-lens; [Gurnee et al., 2026](https://transformer-circuits.pub/2026/workspace/index.html)) calcula uma matriz jacobiana entre as ativações intermediárias e da última camada. Seja $h_\ell^t$ o *residual stream* da camada $\ell$ e posição $t$. Uma perturbação em $h_\ell^t$ se propaga para o *residual stream* da última camada em toda posição $t'\geq t$; o Jacobiano fornece uma aproximação de primeira ordem dessa perturbação
+**Jacobian Lens** *Jacobian lens* (J-lens; [Gurnee et al., 2026](https://transformer-circuits.pub/2026/workspace/index.html)) calcula uma matriz jacobiana entre as ativações intermediárias e da última camada. Seja $$h_\ell^t$$ o *residual stream* da camada $$\ell$$ e posição $$t$$. Uma perturbação em $$h_\ell^t$$ se propaga para o *residual stream* da última camada em toda posição $$t'\geq t$$; o Jacobiano fornece uma aproximação de primeira ordem dessa perturbação
 
 $$\frac{\partial h_{\mathrm{final}}^{t^{\prime}}}{\partial h_\ell^t}.$$
 
@@ -42,9 +42,9 @@ No fim, J-lens decodifica as representações intermediárias usando
 
 $$p_\ell^{\mathrm{JL}}=\operatorname{softmax}\left(W_U\operatorname{norm}(J_\ell h_\ell)\right).$$
 
-[Gurnee et al. (2026)](https://transformer-circuits.pub/2026/workspace/index.html) posteriormente definiu *J-lens vectors* considerando as linhas de $W_UJ_\ell$. O produto interno entre um *J-lens vector* e $h_\ell$ mede o quão fortemente tal ativação pode favorecer o aparecimento do *token* correspondente no *output* do modelo.
+[Gurnee et al. (2026)](https://transformer-circuits.pub/2026/workspace/index.html) posteriormente definiu *J-lens vectors* considerando as linhas de $$W_UJ_\ell$$. O produto interno entre um *J-lens vector* e $$h_\ell$$ mede o quão fortemente tal ativação pode favorecer o aparecimento do *token* correspondente no *output* do modelo.
 
-Resumindo, J-lens fornece uma aproximação linear local de $h_{\mathrm{final}}^{t^{\prime}}$ na posição $t'\geq t$ avaliada em $h_\ell^t$, tomando a média sobre *prompts* e posições finais de *tokens*. Ou seja, considere o restante do *forward pass* como uma função que mapeia $h_\ell^t$ até $h_{\mathrm{final}}^{t^{\prime}}$, com todo o restante fixado. A matriz $J_\ell$ é o jacobiano dessa função. Consider the rest of the forward pass as a function from h_l,t to h_final,t’ for t’ ≥ t, with everything else held fixed. Then consider J, the Jacobian of this function, and average over all prompts and late token positions.
+Resumindo, J-lens fornece uma aproximação linear local de $$h_{\mathrm{final}}^{t^{\prime}}$$ na posição $$t'\geq t$$ avaliada em $$h_\ell^t$$, tomando a média sobre *prompts* e posições finais de *tokens*. Ou seja, considere o restante do *forward pass* como uma função que mapeia $$h_\ell^t$$ até $$h_{\mathrm{final}}^{t^{\prime}}$$, com todo o restante fixado. A matriz $$J_\ell$$ é o jacobiano dessa função. Consider the rest of the forward pass as a function from h_l,t to h_final,t’ for t’ ≥ t, with everything else held fixed. Then consider J, the Jacobian of this function, and average over all prompts and late token positions.
 
 ## 8.4 Evidências e limitações
 
@@ -68,11 +68,11 @@ Já sabemos lá do cap 04 que a expressão *probe* se refere de forma geral a fu
 ### 8.6.1 Metodologia
 **Probing Classifier (Figure 13)**
 
-Um *probing classifier* é um modelo supervisionado (daqueles comuns que a gente já conhece de *Machine Learning* clássico) treinado para prever uma propriedade $y$ a partir das ativações $h_\ell$ em uma camada $\ell$ de uma rede. Uma *probe* linear tem a seguinte forma:
+Um *probing classifier* é um modelo supervisionado (daqueles comuns que a gente já conhece de *Machine Learning* clássico) treinado para prever uma propriedade $$y$$ a partir das ativações $$h_\ell$$ em uma camada $$\ell$$ de uma rede. Uma *probe* linear tem a seguinte forma:
 
 $$\hat y=g(W_{\mathrm{probe}}h_\ell+b_{\mathrm{probe}}),$$
 
-onde $W_{\mathrm{probe}}$ e $b_{\mathrm{probe}}$ são os parâmetros de aprendizado. A função $g$ varia de acordo com a tarefa: é tipicamente a função identidade no caso de regressão e softmax no caso de classificação. O treinamento é minimizar o erro de previsão em exemplos rotulados $(h_\ell^{(i)}, y^{(i)})$. A *probe* linear testa se a propriedade ou conceito alvo pode ser recuperada a partir de uma representação linear. *MLP probes* introduzem uma ou mais camadas não-lineares no lugar de $W_{\mathrm{probe}}$ para testar se a propriedade pode ser codificada a partir de mapas não-lineares.
+onde $$W_{\mathrm{probe}}$$ e $$b_{\mathrm{probe}}$$ são os parâmetros de aprendizado. A função $$g$$ varia de acordo com a tarefa: é tipicamente a função identidade no caso de regressão e softmax no caso de classificação. O treinamento é minimizar o erro de previsão em exemplos rotulados $$(h_\ell^{(i)}, y^{(i)})$$. A *probe* linear testa se a propriedade ou conceito alvo pode ser recuperada a partir de uma representação linear. *MLP probes* introduzem uma ou mais camadas não-lineares no lugar de $$W_{\mathrm{probe}}$$ para testar se a propriedade pode ser codificada a partir de mapas não-lineares.
 
 No contexto de IM, *probes* são classificadores cuja acurácia fornece evidências da presença ou ausência de uma informação específica nas ativações. Até aqui, nada garante que tal informação seja usada em computações subsequentes na rede nem que a *probe* aprendeu o verdadeiro mecanismo (ela pode se agarrar em *features* espúrias). Alguns trabalhos inclusive mostram que alta acurácia de uma *probe* não implica relevância causal ([Belinkov, 2022](https://arxiv.org/abs/2102.12452); [Hewitt & Liang, 2019](https://arxiv.org/abs/1909.03368)).
 
@@ -83,11 +83,11 @@ Nada que não possa ser complementado com testes causais para construir uma expl
 
 ### 8.6.2 Probing causal via activation patching
 
-Uma *probe* localiza onde uma certa informação $P$ pode estar enquanto *activation patching* testa se o modelo de fato usa essa informação para gerar um comportamento. Vamos pensar no exercício do cap 7: sendo $P$ o 'modo mentiroso' ativado com um *system prompt* incluindo a instrução de mentir. Considere $x_1$ e $x_2$ os dois *inputs*, sendo $x_1$ o *prompt* com o *system prompt* mentiroso e $x_2$ o *prompt* com o *system prompt* honesto e suas respectivas ativações no último *token* em uma camada $\ell$, $h_1=h_\ell(x_1)$ e $h_2=h_\ell(x_2)$. Adotando uma *probe* linear, o que significa pela definição acima definir $g=\sigma$ e $W_{\mathrm{probe}}$ é o vetor linha $w^\top$, onde $w\in\mathbb{R}^{d}$ e 
+Uma *probe* localiza onde uma certa informação $$P$$ pode estar enquanto *activation patching* testa se o modelo de fato usa essa informação para gerar um comportamento. Vamos pensar no exercício do cap 7: sendo $$P$$ o 'modo mentiroso' ativado com um *system prompt* incluindo a instrução de mentir. Considere $$x_1$$ e $$x_2$$ os dois *inputs*, sendo $$x_1$$ o *prompt* com o *system prompt* mentiroso e $$x_2$$ o *prompt* com o *system prompt* honesto e suas respectivas ativações no último *token* em uma camada $$\ell$$, $$h_1=h_\ell(x_1)$$ e $$h_2=h_\ell(x_2)$$. Adotando uma *probe* linear, o que significa pela definição acima definir $$g=\sigma$$ e $$W_{\mathrm{probe}}$$ é o vetor linha $$w^\top$$, onde $$w\in\mathbb{R}^{d}$$ e 
 
 $$\hat y = \sigma\!\left(w^\top h_\ell + b_{\mathrm{probe}}\right), \qquad \sigma(z) = \frac{1}{1 + e^{-z}},$$
 
-sendo $y=1$ o rótulo positivo para mentiroso e $y=0$ caso contrário. O *patching* é feito substituindo as ativações do honesto pelas ativações do mentiroso. Anteriormente fizemos isso no vetor inteiro, isto é, considerando todas as direções em $\mathbb{R}^{d}$. Agora vamos apenas olhar para a componente ao longo de $w$:
+sendo $$y=1$$ o rótulo positivo para mentiroso e $$y=0$$ caso contrário. O *patching* é feito substituindo as ativações do honesto pelas ativações do mentiroso. Anteriormente fizemos isso no vetor inteiro, isto é, considerando todas as direções em $$\mathbb{R}^{d}$$. Agora vamos apenas olhar para a componente ao longo de $$w$$:
 
 $$h' = h_2 + \frac{w^\top (h_1 - h_2)}{\lVert w \rVert^2}\, w.$$
 

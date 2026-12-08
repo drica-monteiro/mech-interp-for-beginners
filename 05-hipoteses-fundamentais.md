@@ -9,14 +9,14 @@ A Interpretabilidade Mecanística se apoia em algumas hipóteses que não foram 
 Se neurônios não são uma unidade de representação tão efetiva, direções lineares no espaço de ativação podem ser a unidade fundamental de representação ([Park et al., 2024](https://arxiv.org/abs/2311.03658)).
 
 **Hipótese de Representação Linear (HRL)**
-Um conceito pode ser efetivamente representado por uma *feature* correspondente a uma direção linear $\phi$ no espaço de ativações $\mathbb{R}^d$. Linearidade implica que adicionar ou subtrair essa direção, ou um múltiplo escalar dela, das ativações de um modelo, pode corresponder o comportamento final, enquanto a projeção $\phi^\top h(x)$ mede aproximadamente a força dessa *feature* nas ativações $h(x)$ para um *input* $x$.
+Um conceito pode ser efetivamente representado por uma *feature* correspondente a uma direção linear $$\phi$$ no espaço de ativações $$\mathbb{R}^d$$. Linearidade implica que adicionar ou subtrair essa direção, ou um múltiplo escalar dela, das ativações de um modelo, pode corresponder o comportamento final, enquanto a projeção $$\phi^\top h(x)$$ mede aproximadamente a força dessa *feature* nas ativações $$h(x)$$ para um *input* $$x$$.
 
-Se o espaço de ativações é o $\mathbb{R}^3$, pense numa *feature* linear como uma seta $w$. Para entender a força dessa seta, podemos projetar as ativações em $w$. (INCLUIR UMA FIGURA DE PROJECAO?)
+Se o espaço de ativações é o $$\mathbb{R}^3$$, pense numa *feature* linear como uma seta $$w$$. Para entender a força dessa seta, podemos projetar as ativações em $$w$$. (INCLUIR UMA FIGURA DE PROJECAO?)
 Sob uma versão forte da HRL, todos os conceitos são bem representados como *features* lineares. Nesse caso, as ativações de um modelo podem ser aproximadamente decompostas como uma combinação aditiva de tais *features*:
 
 $$h(x)\approx\sum_i\alpha_i\phi_i,$$
 
-onde $\alpha_i\in\mathbb{R}$ denota a força da *feature* $\phi_i$ dependendo do *input* $x$. Sob a versão fraca, somente alguns conceitos admitem tal representação linear ([Sharkey et al., 2025](https://arxiv.org/abs/2501.16496); [Smith, 2024](https://www.lesswrong.com/posts/tojtPCCRpKLSHBdpn/the-strong-feature-hypothesis-could-be-wrong)).
+onde $$\alpha_i\in\mathbb{R}$$ denota a força da *feature* $$\phi_i$$ dependendo do *input* $$x$$. Sob a versão fraca, somente alguns conceitos admitem tal representação linear ([Sharkey et al., 2025](https://arxiv.org/abs/2501.16496); [Smith, 2024](https://www.lesswrong.com/posts/tojtPCCRpKLSHBdpn/the-strong-feature-hypothesis-could-be-wrong)).
 
 **Evidência empírica.** A linearidade torna a análise mecanicista bastante tratável, dado que métodos como *linear probes* são capazes de identificar, manipular e facilmente medir *features* no espaço de ativações. Evidências empíricas suportam a versão fraca: *linear probes* em diversos modelos e conceitos ([Belinkov, 2022](https://arxiv.org/abs/2102.12452)), *steering* de ativações ao longo de direções específicas induzem comportamentos alvo ([Turner et al., 2024](https://arxiv.org/abs/2308.10248)), e *sparse autoencoders* ([Bricken et al., 2023](https://transformer-circuits.pub/2023/monosemantic-features/index.html)). Também há considerável evidência de que nem todas as representações são lineares. Contraexemplos incluem interações não-lineares entre *features*, representações algoritmicas baseadas em transformações não-lineares e *features* distribuídas em múltiplos subespaços (Nanda et al., 2023; [Engels et al., 2025](https://arxiv.org/abs/2405.14860); Tiblias et al., 2026; [Csordás et al., 2024](https://arxiv.org/abs/2408.10920); Feucht et al., 2026; Wurgaft et al., 2026). 
 
@@ -26,9 +26,9 @@ A hipótese de superposição diz que modelos codificam mais *features* do que s
 
 **Hipótese de Superposição**
 
-Se existem $m$ *features* e $d$ dimensões, então a hipótese de superposição afirma que $m\gg d$. Isso implica neurônios polissêmicos: o mesmo neurônio participa na codificação de múltiplos conceitos não relacionados.
+Se existem $$m$$ *features* e $$d$$ dimensões, então a hipótese de superposição afirma que $$m\gg d$$. Isso implica neurônios polissêmicos: o mesmo neurônio participa na codificação de múltiplos conceitos não relacionados.
 
-**Superposição vs HRL vs neurônios polissêmicos.** Note que ela é compatível com a HRL: pensando novamente em $\mathbb{R}^3$, podem existir 4 setas (cada uma representando uma *feature*) cuja soma resulta na ativação. O problema é que ao projetar cada *feature*, as outras também interferem nela. Além disso, a existência de neurônios polissêmicos é uma consequência dessa hipótese. 
+**Superposição vs HRL vs neurônios polissêmicos.** Note que ela é compatível com a HRL: pensando novamente em $$\mathbb{R}^3$$, podem existir 4 setas (cada uma representando uma *feature*) cuja soma resulta na ativação. O problema é que ao projetar cada *feature*, as outras também interferem nela. Além disso, a existência de neurônios polissêmicos é uma consequência dessa hipótese. 
 
 (inserir aqui a figura do tetraedro)
 
