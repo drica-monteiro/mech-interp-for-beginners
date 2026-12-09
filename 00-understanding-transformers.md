@@ -1,89 +1,51 @@
 ---
-title: "0. Understanding Transformers"
+title: "0. Entendendo a arquitetura Transformers"
 order: 0
 ---
 
-<!-- Preliminary chapter outline. Add your own lecture notes below each heading. -->
-TESTE USANDO O VSCODE PARA ALTERAR OS .md
-## 4.4 Transformer Computation
+A famosa arquitetura Transformers é o que está por baixo do capô dos famosos Large Language Models (LLMs) de IA do nosso dia a dia: Claude, ChatGPT e outros. Muito embora a pesquisa de interpretabilidade no contexto geral de IA vá além disso, nesse texto vamos nos ater somente aos métodos de Interpretabilidade Mecanicista que analisam LLMs com essa arquitetura. Confira nessa ferramenta https://poloclub.github.io/transformer-explainer/ uma visualização interavita (e muito divertida) de uma instancia do gpt-2.
 
-<!-- PDF page 23 -->
 
-*Page 23*
+## 4.4 Residual Stream e Componentes Computacionais
 
-**Residual Stream and Computational Components**
-
-Let
-
-$$h_\ell^{1:T}(x)\in\mathbb{R}^{d\times T}$$
-
-denote the sequence of residual-stream activations at layer $$\ell$$ for an input sequence $$x$$, where $$T$$ is the sequence length and $$d$$ is the model hidden size. The residual stream serves as the shared communication channel through which transformer components exchange information. Below, in this box, we let $$h_\ell(x) := h_\ell^{1:T}(x)$$ to simplify the notation.
-
-<!-- PDF page 24 -->
-
-*Page 24*
-
-For a standard transformer layer $$\ell$$, consisting of a multi-head attention module $$\operatorname{Attn}_\ell(\cdot)$$ and a multi-layer perceptron $$\operatorname{MLP}_\ell(\cdot)$$, we have
+Seja $$h_\ell^{1:T}(x)\in\mathbb{R}^{d\times T}$$
+a sequência de ativações do residual stream na camada  $$\ell$$ para um input $$x$$, onde $$T$$ é o comprimento da sequência e $$d$$ é a dimensão oculta do modelo (adicionar aqui exemplos de no lllama tal a dimensao oculta e tanto, no qwen tal e tanto). O residual stream serve como um canal de comunicação comum pelo qual cada componente da transformer troca informação. Simplificando a notação, seja $$h_\ell(x) := h_\ell^{1:T}(x)$$. Fixando a camada $$\ell$$ de uma rede com arquitetura transformers, os módulos de atenção multi-head $$\operatorname{Attn}_\ell(\cdot)$$ e os de multi-layer perceptron (MLP) $$\operatorname{MLP}_\ell(\cdot)$$, estão relacionados ao residual stream por
 
 $$h_\ell^{\prime}(x)=h_{\ell-1}(x)+\operatorname{Attn}_\ell(h_{\ell-1}(x)),$$
 
 $$h_\ell(x)=h_\ell^{\prime}(x)+\operatorname{MLP}_\ell(h_\ell^{\prime}(x))=h_{\ell-1}(x)+\operatorname{Attn}_\ell(h_{\ell-1}(x))+\operatorname{MLP}_\ell(h_\ell^{\prime}(x)).$$
 
-Unrolling the recursion gives
+Expandindo os índices sobre todas as camadas obtemos
 
 $$h_\ell(x)=h_0(x)+\sum_{k=1}^{\ell}\left(\operatorname{Attn}_k(h_{k-1}(x))+\operatorname{MLP}_k(h_k^{\prime}(x))\right),$$
 
-where $$h_0(x)$$ denotes the input embedding representation. The equation shows that the residual stream at layer $$\ell$$ equals the input embeddings plus the accumulated outputs of all computational components that have written to the residual stream up to that point. This perspective is central to mechanistic interpretability, as it lets us decompose model computation into additive contributions from individual components ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html)).
+onde $$h_0(x)$$ denota o embedding do input. A equação mostra que o residual stream na camada $$\ell$$ é o embedding do input mais saídas acumuladas de todos os componentes que escreveram no resi residual stream até aquele ponto. Essa perspectiva é centra em IM, dado que ela permite decompor as computações do modelo em contribuições aditivas a partir de componentes individuais ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html)).
 
-For simplicity, we omit layer-normalisation operations from the notation. Following [Elhage et al. (2021)](https://transformer-circuits.pub/2021/framework/index.html), most of the layer-normalisation transformation can be absorbed into adjacent linear components
+Por simplicidade, foram omitidas dessa notação as operações de normalização por camada.
 
-**Attention Module**
+## 4.5 Módulo de Atenção
 
-A multi-head attention module consists of $$N_H$$ attention heads operating in parallel. Consider the residual-stream activations $$h_\ell^{1:T}(x)\in\mathbb{R}^{d\times T}$$ and let $$h := h_\ell^{1:T}(x)$$ for notational simplicity. For each head $$r\in\{1,\ldots,N_H\}$$, the residual stream is first projected into query, key, and value representations:
+Um módulo de atenção multi-head consiste em $$N_H$$ cabeças de atenção operando em paralelo. Considere a ativação do residual-stream $$h_\ell^{1:T}(x)\in\mathbb{R}^{d\times T}$$ e denote $$h := h_\ell^{1:T}(x)$$. Para cada cabeça, $$r\in\{1,\ldots,N_H\}$$, o residual stream é primeiro projetado em três representações, query, key, e value:
 
 $$Q^r=W_Q^rh,\qquad K^r=W_K^rh,\qquad V^r=W_V^rh,$$
 
-where $$W_Q^r, W_K^r, W_V^r\in\mathbb{R}^{d_{\mathrm{head}}\times d}$$ and $$d_{\mathrm{head}}$$ denotes the dimensionality of each attention head. The *attention pattern* of head $$r$$ is then computed as
+onde $$W_Q^r, W_K^r, W_V^r\in\mathbb{R}^{d_{\mathrm{head}}\times d}$$ e $$d_{\mathrm{head}}$$ denotam a dimensão de cada cabeça de atenção (inserir os mesmos exemplos de no modelo tal essa dimensao e tanto). O *attention pattern* da cabeça $$r$$ é calculada como
 
 $$A^r=\operatorname{softmax}\left(\frac{(Q^r)^\top K^r}{\sqrt{d_{\mathrm{head}}}}\right)\in\mathbb{R}^{T\times T},$$
 
-where the softmax is applied row-wise. Thus, $$A^r_{t,t^{\prime}}$$ denotes the attention weight assigned by the query at position $$t$$ to the key at position $$t'$$. The head then writes an update to the residual stream:
+onde a função softmax é aplicada em cada linha. Logo, $$A^r_{t,t^{\prime}}$$ denota o peso de atenção dado pelo query na posição $$t$$ ao key na posição $$t'$$. A cabeça entao escreve a seguinte atualização no residual stream:
 
 $$\Delta h^r=W_O^rV^r(A^r)^\top,$$
 
-where $$W_O^r\in\mathbb{R}^{d\times d_{\mathrm{head}}}$$. The output of the full multi-head attention module is the sum of the contributions from all heads:
+onde $$W_O^r\in\mathbb{R}^{d\times d_{\mathrm{head}}}$$. A saída do módulo de atenção multi-head é a soma das contribuições de todas as cabeças:
 
 $$\operatorname{Attn}(h)=\sum_{r=1}^{N_H}\Delta h^r.$$
 
-<!-- PDF page 25 -->
+## 4.6 Módulo de MLP
 
-*Page 25*
-
-**MLP Block**
-
-An MLP block applies a position-wise nonlinear transformation to each position of the residual stream. In the canonical transformer architecture ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)), this transformation takes the form
+Um bloco MLP aplica uma transformação não-linear em cada posição do residual stream. Na arquitetura canônica ([Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)), essa transformação é
 
 $$\Delta h_{\mathrm{MLP}}=W_2\,\sigma(W_1h+b_1)+b_2,$$
 
-where $$W_1\in\mathbb{R}^{d_{\mathrm{mlp}}\times d}$$, $$W_2\in\mathbb{R}^{d\times d_{\mathrm{mlp}}}$$, and $$\sigma(\cdot)$$ denotes a nonlinear activation function, for which the original transformer uses ReLU ([Nair & Hinton, 2010](https://mlanthology.org/icml/2010/nair2010icml-rectified)). The same transformation is applied independently at each position in the sequence. MLP blocks primarily transform and generate internal features, writing new directions into the residual stream.
-
-Notably, $$W_1$$ typically projects the activations into a much higher-dimensional space ($$d_{\mathrm{mlp}}\gg d$$), which has recently been found to yield more interpretable representations natively in the model (Nikankin et al., 2025; Arora et al., 2026
-
-
-
-## 0.1 From text to tokens and embeddings
-
-## 0.2 The Transformer architecture
-
-## 0.3 Self-attention: queries, keys, and values
-
-## 0.4 Multi-head attention and positional information
-
-## 0.5 MLP layers, residual stream, and normalization
-
-## 0.6 From hidden representations to next-token probabilities
-
-## 0.7 Prefill, autoregressive generation, and the KV cache
-
-## 0.8 What can we observe inside a Transformer?
+onde $$W_1\in\mathbb{R}^{d_{\mathrm{mlp}}\times d}$$, $$W_2\in\mathbb{R}^{d\times d_{\mathrm{mlp}}}$$, e $$\sigma(\cdot)$$ denota uma função não-linear, (ReLU na arquitetura original ([Nair & Hinton, 2010](https://mlanthology.org/icml/2010/nair2010icml-rectified))). A mesma transformação é aplicada de forma independente em cada posição do input. Blocos MLP principalmente transformam e geram features, escrevendo novas direções no residual stream.
 
