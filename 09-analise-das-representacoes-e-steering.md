@@ -45,3 +45,4 @@ Figure 15: **Steering Vectors.** A steering vector $$v_{\mathrm{steer}}$$ can be
 **Limitações: fragilidade e opacidade**
 
 Embora comprovadamente úteis, métodos de *steering* podem ser frágeis gerando resultados que não necessariamente se transferem para outras circunstâncias (outros modelos ou *datasets*). Além disso, uma intervenção causal de sucesso pode simultaneamente impactar outras *features*, interagir de forma não-linear com outras computações ou circuitos em paralelo sem corresponder a um mecanismo único e puro (Makelov et al., 2024). 
+
