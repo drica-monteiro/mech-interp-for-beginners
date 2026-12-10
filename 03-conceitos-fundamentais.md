@@ -1,5 +1,5 @@
 ---
-title: "3. Conceitos fundamentais"
+title: "3. Vocabulário: neurônios, features e circuitos"
 order: 3
 ---
 Esse é um capítulo 'dicionário'. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.

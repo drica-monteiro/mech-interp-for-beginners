@@ -1,5 +1,5 @@
 ---
-title: "4. Hipóteses fundamentais em Interpretabilidade Mecanicista"
+title: "4. Hipóteses fundamentais: linearidade, superposição e universalidade"
 order: 4
 ---
 A Interpretabilidade Mecanicista se apoia em algumas hipóteses que não foram ainda rigorosamente provadas. Apesar disso, muito do que se pesquisa hoje em dia, incluindo escolhas metodológicas e investigações empíricas, tem como base tais hipóteses.
