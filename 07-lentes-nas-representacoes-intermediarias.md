@@ -1,11 +1,11 @@
 ---
-title: "8. Colocando uma lente nas representações intermediárias"
-order: 8
+title: "7. Colocando uma lente nas representações intermediárias"
+order: 7
 ---
 
 Esse capítulo discute técnicas que traduzem representações intermediárias direto para linguagem natural. Todas as três abordagens aqui descritas são 'técnicas de decodificação', no sentido de transformar representações intermediárias em *tokens* inteligíveis para humanos. Em particular, podemos dizer que as duas primeiras, *logit* e *tuned lens*, tentam responder 'o que o modelo provavelmente diria nessa etapa?', enquanto a terceira, *Jacobian lens* (J-lens), investiga 'o que o modelo está internamente calculando?'.
 
-## 8.1 Logit Lens
+## 7.1 Logit Lens
 
 **Logit Lens (Figura 4).** A técnica *logit lens* ([nostalgebraist, 2020](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens)) aplica a matriz de *unembedding* $$W_U$$ em qualquer camada intermediária $$\ell$$, resultando nos *logits*, isto é, nos *scores* que podem ser traduzidos em probabilidades sobre o vocabulário do modelo. Para uma ativação $$h_\ell$$ na camada $$\ell$$, *logit lens* computa:
 
@@ -13,13 +13,13 @@ $$\mathrm{logits}_\ell=W_Uh_\ell.$$
 
 O objetivo é produzir uma trajetória da previsão do modelo, mostrando quando e onde o modelo se compromete a gerar certos *tokens*.
 
-![Figura 4: Logit Lens](figures/08-representacoes-intermediarias/figure-10-logit-lens.png)
+![Figura 4: Logit Lens](figures/07-representacoes-intermediarias/figure-10-logit-lens.png)
 
 Figura 4: **Logit Lens.** *Logit lens* coloca uma lente nos estados intermediários do modelo ao aplicar o *unembedding* final ao *residual stream* em camadas anteriores ($$h_1,h_2,\ldots$$). 
 
 *Fonte: Barez et al. (2026), [Figure 10, p. 67](https://arxiv.org/pdf/2611.08438v2#page=67), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada do PDF original e convertida em PNG, sem as anotações do PDF. Legenda traduzida e adaptada.*
 
-## 8.2 Tuned Lens
+## 7.2 Tuned Lens
 **Tuned Lens.** *Tuned lens* ([Belrose et al., 2025](https://arxiv.org/abs/2303.08112)) também produz um *ranking* de *tokens* mais prováveis numa camada específica da rede, porém ela tenta resolver um *gap* da *logit lens* que é a incompatibilidade entre o que o método de *lens* lê na camada onde é aplicado e a distribuição final. Para isso, o método encontra a melhor transformação afim entre as ativações $$h_\ell$$ e as ativações da última camada:
 
 $$\mathrm{logits}_\ell^{\mathrm{TL}}=W_U(W_\ell h_\ell+b_\ell),$$
@@ -28,7 +28,7 @@ onde $$W_\ell$$ e $$b_\ell$$ são aprendidos por camada $$\ell$$. Essa transform
 
 $$\min_{W_\ell,b_\ell}\mathbb{E}_{x\sim\mathcal{D}}\left[\mathrm{KL}(p_{\mathrm{final}}(x)\|p_\ell^{\mathrm{TL}}(x))\right].$$
 
-## 8.3 Jacobian Lens
+## 7.3 Jacobian Lens
 
 **Jacobian Lens.** *Jacobian lens* (J-lens; [Gurnee et al., 2026](https://transformer-circuits.pub/2026/workspace/index.html)) calcula uma matriz jacobiana entre as ativações intermediárias e as da última camada. Seja $$h_\ell^t$$ o *residual stream* da camada $$\ell$$ e posição $$t$$. Uma perturbação em $$h_\ell^t$$ se propaga para o *residual stream* da última camada em toda posição $$t'\geq t$$; a jacobiana fornece uma aproximação de primeira ordem dessa perturbação
 
@@ -46,7 +46,7 @@ onde $$\operatorname{norm}$$ é a função de normalização aplicada logo antes
 
 Resumindo, J-lens fornece uma aproximação linear local de $$h_{\mathrm{final}}^{t^{\prime}}$$ na posição $$t'\geq t$$ avaliada em $$h_\ell^t$$, tomando a média sobre *prompts* e todas as posições $$t'\geq t$$. Ou seja, considere o restante do *forward pass* como uma função que mapeia $$h_\ell^t$$ até $$h_{\mathrm{final}}^{t^{\prime}}$$, com todo o restante fixado. A matriz $$J_\ell$$ é a média das jacobianas dessa função. 
 
-## 8.4 Evidências e limitações
+## 7.4 Evidências e limitações
 
 Todas essas três técnicas se mostraram eficientes ao interpretar representações internas. [Wendler et al. (2024)](https://arxiv.org/abs/2402.10588) mostraram, usando *logit lens*, que no Llama-2 *prompts* em outras línguas eram decodificados para inglês ao longo das camadas intermediárias para depois trocar para a língua em questão. *Tuned lens* ([Belrose et al., 2025](https://arxiv.org/abs/2303.08112)) foi usada com sucesso para encontrar *inputs* com *prompt injection*. E J-lens fornece uma espécie de 'espaço de consciência do modelo', ou seja, algo que nos dá uma ideia do que ele estava pensando. Por exemplo, em [Gurnee et al. (2026)](https://transformer-circuits.pub/2026/workspace/index.html) os autores mostram que, ao usar o *prompt* *“The number of legs on the animal that spins webs is”*, o modelo pensa internamente em “spider”, mas não exibe na resposta, respondendo somente “8”.
 
@@ -55,12 +55,12 @@ As *logit* e *tuned lens* são fundamentalmente limitadas a entender o que o mod
 
 
 
-## 8.6 Probing
+## 7.5 Probing
 
-Já sabemos lá do cap. 4 que a expressão *probe* se refere de forma geral a funções que aprendem um conceito a partir de ativações internas. Aqui veremos como *probing classifiers* ([Belinkov, 2022](https://arxiv.org/abs/2102.12452)) podem ser usados como um instrumento supervisionado de extração de *features*. Pode-se afirmar que este método, que surgiu na comunidade de NLP ([Gupta et al., 2015](https://aclanthology.org/D15-1002/); [Köhn, 2015](https://aclanthology.org/D15-1246/); [Adi et al., 2017](https://arxiv.org/abs/1608.04207)), sejam *probes* lineares ou não, está entre os mais usados para analisar representações de redes neurais. Alguns exemplos são [Tenney et al. (2019)](https://aclanthology.org/P19-1452/), que usa *probes* para localizar em qual camada de uma rede se encontra um conceito, e [MacDiarmid et al. (2024)](https://www.anthropic.com/research/probes-catch-sleeper-agents), no contexto de detecção de comportamentos nocivos.
+Já sabemos lá do cap. 3 que a expressão *probe* se refere de forma geral a funções que aprendem um conceito a partir de ativações internas. Aqui veremos como *probing classifiers* ([Belinkov, 2022](https://arxiv.org/abs/2102.12452)) podem ser usados como um instrumento supervisionado de extração de *features*. Pode-se afirmar que este método, que surgiu na comunidade de NLP ([Gupta et al., 2015](https://aclanthology.org/D15-1002/); [Köhn, 2015](https://aclanthology.org/D15-1246/); [Adi et al., 2017](https://arxiv.org/abs/1608.04207)), sejam *probes* lineares ou não, está entre os mais usados para analisar representações de redes neurais. Alguns exemplos são [Tenney et al. (2019)](https://aclanthology.org/P19-1452/), que usa *probes* para localizar em qual camada de uma rede se encontra um conceito, e [MacDiarmid et al. (2024)](https://www.anthropic.com/research/probes-catch-sleeper-agents), no contexto de detecção de comportamentos nocivos.
 
 
-### 8.6.1 Metodologia
+### 7.5.1 Metodologia
 **Probing Classifier (Figura 5)**
 
 Um *probing classifier* é um modelo supervisionado (daqueles comuns que a gente já conhece de *Machine Learning* clássico) treinado para prever uma propriedade $$y$$ a partir das ativações $$h_\ell$$ em uma camada $$\ell$$ de uma rede. Uma *probe* linear tem a seguinte forma:
@@ -69,7 +69,7 @@ $$\hat y=g(W_{\mathrm{probe}}h_\ell+b_{\mathrm{probe}}),$$
 
 onde $$W_{\mathrm{probe}}$$ e $$b_{\mathrm{probe}}$$ são os parâmetros de aprendizado. A função $$g$$ varia de acordo com a tarefa: é tipicamente a função identidade no caso de regressão e softmax no caso de classificação. O treinamento é minimizar o erro de previsão em exemplos rotulados $$(h_\ell^{(i)}, y^{(i)})$$. A *probe* linear testa se a propriedade ou conceito-alvo pode ser recuperado por um mapa linear. *MLP probes* introduzem uma ou mais camadas não lineares no lugar de $$W_{\mathrm{probe}}$$ para testar se a propriedade pode ser decodificada usando mapas não lineares.
 
-![Figura 5: Probing Classifier](figures/08-representacoes-intermediarias/figure-13-probing-classifier.png)
+![Figura 5: Probing Classifier](figures/07-representacoes-intermediarias/figure-13-probing-classifier.png)
 
 Figura 5: **Probing Classifier.** Um *probing classifier* é treinado para prever uma propriedade $$y$$ a partir das ativações $$h_\ell$$ em uma camada $$\ell$$ de uma rede.
 
@@ -82,9 +82,9 @@ Nada que não possa ser complementado com testes causais para construir uma expl
 **⚠️ E na prática?** Escolha sempre o método mais simples. *Probes* altamente não lineares têm chance de fitar ruído. Compare com um *baseline*: cheque a acurácia da *probe* treinada em representações aleatórias e valide os resultados com cuidado. Reporte também estabilidade dos resultados usando diferentes *seeds* e *splits* dos dados. *Probes* são ótimas para o início de um estudo mecanicista: estabelecer a presença de uma informação (tipo o 'modo mentiroso' do exercício), comparar como essa presença se encontra em diferentes camadas e gerar e filtrar hipóteses iniciais para motivar estudos causais. Pode ser que no final da sua investigação a *probe* linear seja o melhor método, mas ela sozinha não é suficiente para afirmar resultados mecanicistas de alinhamento ou segurança.
 
 
-### 8.6.2 Probing causal via activation patching
+### 7.5.2 Probing causal via activation patching
 
-Uma *probe* localiza onde uma informação $$P$$ pode estar, enquanto *activation patching* testa se o modelo de fato usa essa informação para gerar um comportamento. Vamos pensar no [exercício do cap. 7](https://github.com/drica-monteiro/mech-interp-for-beginners/blob/draft/experiments/activation_patching_lying.ipynb): seja $$P$$ o 'modo mentiroso' ativado com um *system prompt* incluindo a instrução de mentir. Considere $$x_1$$ e $$x_2$$ os dois *inputs*, sendo $$x_1$$ o *prompt* com o *system prompt* mentiroso e $$x_2$$ o *prompt* com o *system prompt* honesto e suas respectivas ativações no último *token* em uma camada $$\ell$$, $$h_1=h_\ell(x_1)$$ e $$h_2=h_\ell(x_2)$$. Considere uma *probe* linear. Pela definição acima, defina a função $$g=\sigma$$ e o vetor $$w\in\mathbb{R}^{d}$$ tal que $$W_{\mathrm{probe}}=w^\top$$. Então 
+Uma *probe* localiza onde uma informação $$P$$ pode estar, enquanto *activation patching* testa se o modelo de fato usa essa informação para gerar um comportamento. Vamos pensar no [exercício do cap. 6](https://github.com/drica-monteiro/mech-interp-for-beginners/blob/draft/experiments/activation_patching_lying.ipynb): seja $$P$$ o 'modo mentiroso' ativado com um *system prompt* incluindo a instrução de mentir. Considere $$x_1$$ e $$x_2$$ os dois *inputs*, sendo $$x_1$$ o *prompt* com o *system prompt* mentiroso e $$x_2$$ o *prompt* com o *system prompt* honesto e suas respectivas ativações no último *token* em uma camada $$\ell$$, $$h_1=h_\ell(x_1)$$ e $$h_2=h_\ell(x_2)$$. Considere uma *probe* linear. Pela definição acima, defina a função $$g=\sigma$$ e o vetor $$w\in\mathbb{R}^{d}$$ tal que $$W_{\mathrm{probe}}=w^\top$$. Então 
 
 $$\hat y = \sigma\!\left(w^\top h_\ell + b_{\mathrm{probe}}\right), \qquad \sigma(z) = \frac{1}{1 + e^{-z}},$$
 

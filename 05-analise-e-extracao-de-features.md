@@ -1,10 +1,10 @@
 ---
-title: "6. Análise e extração de Features"
-order: 6
+title: "5. Análise e extração de Features"
+order: 5
 ---
 
 
-## 6.2 Sparse Autoencoders (SAEs)
+## 5.1 Sparse Autoencoders (SAEs)
 
 **Sparse Autoencoder (Figura 2)**
 
@@ -18,7 +18,7 @@ $$\hat h_\ell=D(E(h_\ell)),$$
 
 impondo a restrição de esparsidade, isto é, $$z=E(h_\ell)$$ satisfaz $$\|z\|_0$$ pequena. Em geral, $$d_{\mathrm{sparse}} = ed$$, sendo $$e$$ um fator de expansão inteiro.
 
-![Figura 2: Sparse Autoencoder (SAE)](figures/06-feature-extraction/figure-06-sae.png)
+![Figura 2: Sparse Autoencoder (SAE)](figures/05-feature-extraction/figure-06-sae.png)
 
 Figura 2: **Sparse Autoencoder (SAE).** SAEs são treinados para reconstruir as ativações de um componente específico numa camada $$\ell$$, $$h_\ell$$, a partir de uma representação $$z$$ em um espaço maior e esparso. Impondo a esparsidade, as representações polissêmicas são decompostas em *features* monossêmicas interpretáveis por humanos.
 
@@ -33,7 +33,7 @@ onde $$\lambda>0$$ controla esparsidade ([Cunningham et al., 2024](https://arxiv
 **Da monossemia à identificação de conceitos.** Para cada ativação de um *input*, as saídas *raw* do SAE são um pequeno conjunto de vetores. Interpretabilidade na prática requer traduzir para linguagem natural os conceitos semânticos aos quais correspondem esses vetores.
 Empiricamente, as *features* resultantes do SAE são ativadas de forma seletiva em padrões estruturados de *tokens* que aparecem em sequências, sugerindo conceitos semânticos, funcionais ou lexicais ([Marks et al., 2024b](https://arxiv.org/abs/2411.01220)). 
 
-### 6.2.1 SAEs: desafios e falhas
+### 5.1.1 SAEs: desafios e falhas
 
 Além do alto custo computacional para treinar um SAE, tal método exibe falhas sistemáticas que limitam suas afirmações. 
 
@@ -45,11 +45,11 @@ Além do alto custo computacional para treinar um SAE, tal método exibe falhas 
 $$h = D^{\ast}z^{\ast}+\epsilon$$, sendo $$D^{\ast}$$ o dicionário *ground-truth* e $$z^{\ast}$$ os coeficientes da *feature*. Um SAE é identificável quando seu treinamento recupera $$D^{\ast}$$ e $$z^{\ast}$$ a menos de simetrias como permutação e mudança de escala.
 
 
-## 6.6 Extração e análise de features em múltiplas camadas
+## 5.2 Extração e análise de features em múltiplas camadas
 
 Enquanto SAEs analisam camadas individuais de forma isolada, métodos baseados em *transcoders* permitem extração e análise de *features* em múltiplas camadas.
 
-### 6.6.1 Transcoders: considerando as não linearidades
+### 5.2.1 Transcoders: considerando as não linearidades
 
 
 **Transcoder (Figura 3a).** Um *transcoder* aprende um mapa esparso entre o *input* e o *output* de um componente do modelo (por exemplo, um bloco MLP), numa camada $$\ell$$:
@@ -65,13 +65,13 @@ $$\mathcal{L}=\|h_\ell^{\mathrm{out}}-(W_{\mathrm{out}}z+b_{\mathrm{out}})\|_2^2
 onde $$z=\sigma(W_{\mathrm{in}}h_\ell^{\mathrm{in}}+b_{\mathrm{in}})$$ é definido como acima. Por esse motivo, são mais eficientes em analisar blocos MLP, por exemplo, enquanto SAEs são o suficiente para analisar ativações do *residual stream* ([Dunefsky et al., 2024](https://arxiv.org/abs/2406.11944)). Ou seja, *transcoders* reconstroem a saída de um bloco a partir da entrada daquele bloco. SAEs, por outro lado, encontram alguma representação esparsa para a saída do bloco em análise a partir dela mesma.
 
 
-![Figura 3: Transcoders e CLTs](figures/06-feature-extraction/figure-07-transcoders.png)
+![Figura 3: Transcoders e CLTs](figures/05-feature-extraction/figure-07-transcoders.png)
 
 Figura 3: **Transcoders e CLTs.**
 
 *Fonte: Barez et al. (2026), [Figure 7, p. 42](https://arxiv.org/pdf/2611.08438v2#page=42), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada do PDF original e convertida em PNG, sem as anotações do PDF.*
 
-### 6.6.2 Cross-Layer Transcoders (CLTs) 
+### 5.2.2 Cross-Layer Transcoders (CLTs) 
 *Transcoders* reconstroem o *output* de um bloco MLP a partir do seu *input* numa mesma camada fixa. CLTs estendem esse processo para um aprendizado parcial de múltiplas saídas de camadas subsequentes.
 
 **Cross-Layer Transcoder (Figura 3b).** CLTs fornecem uma decomposição esparsa de *features* espalhadas ao longo de todas as camadas de uma rede. Em cada camada $$\ell$$, as ativações esparsas de uma *feature* são lidas a partir do *residual stream* via

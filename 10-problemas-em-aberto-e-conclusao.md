@@ -1,13 +1,13 @@
 ---
-title: "11. Problemas em aberto e conclusão"
-order: 11
+title: "10. Problemas em aberto e conclusão"
+order: 10
 ---
 
-## 11.2 Desafios em avaliação e Benchmarking
+## 10.1 Desafios em avaliação e Benchmarking
 
 Não há padrões claramente definidos para os métodos em IM. Muitos são otimizados para objetivos específicos e faltam métricas generalizadas de *faithfulness*, robustez, escalabilidade. Tudo isso torna muito difícil comparar avanços de diferentes abordagens. 
 
-## 11.5 Ontologia e incompletude
+## 10.2 Ontologia e incompletude
 
 Também há um problema inerente de incompletude: reduzir as representações de sistemas altamente complexos a modelos causais interpretáveis por humanos pode deixar alguma informação perdida no caminho. Por exemplo, o trabalho de [Meng et al. (2022)](https://arxiv.org/abs/2202.05262) identificou um mecanismo causal relacionado à recuperação factual de um modelo, mas não identificou todos os outros caminhos possivelmente relacionados a esse comportamento.
 

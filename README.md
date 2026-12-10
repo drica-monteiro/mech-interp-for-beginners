@@ -7,14 +7,14 @@
 - [0. Entendendo a arquitetura Transformers](00-understanding-transformers.md)
 - [1. Introdução à Interpretabilidade Mecanicista](01-introducao-interpretabilidade-mecanistica.md)
 - [2. Os limites da avaliação comportamental: por que olhar pra dentro?](02-limites-da-avaliacao-comportamental.md)
-- [4. Conceitos fundamentais](04-conceitos-fundamentais.md)
-- [5. Hipóteses fundamentais em Interpretabilidade Mecanicista](05-hipoteses-fundamentais.md)
-- [6. Análise e extração de Features](06-analise-e-extracao-de-features.md)
-- [7. Circuitos em IM: activation patching para induzir um modelo a mentir](07-circuitos-e-activation-patching.md)
-- [8. Colocando uma lente nas representações intermediárias](08-lentes-nas-representacoes-intermediarias.md)
-- [9. Análise das representações: direcionando o comportamento do modelo](09-analise-das-representacoes-e-steering.md)
-- [10. AI Safety para além da Interpretabilidade Mecanicista](10-interpretabilidade-mecanistica-e-ai-safety.md)
-- [11. Problemas em aberto e conclusão](11-problemas-em-aberto-e-conclusao.md)
+- [3. Conceitos fundamentais](03-conceitos-fundamentais.md)
+- [4. Hipóteses fundamentais em Interpretabilidade Mecanicista](04-hipoteses-fundamentais.md)
+- [5. Análise e extração de Features](05-analise-e-extracao-de-features.md)
+- [6. Circuitos em IM: activation patching para induzir um modelo a mentir](06-circuitos-e-activation-patching.md)
+- [7. Colocando uma lente nas representações intermediárias](07-lentes-nas-representacoes-intermediarias.md)
+- [8. Análise das representações: direcionando o comportamento do modelo](08-analise-das-representacoes-e-steering.md)
+- [9. AI Safety para além da Interpretabilidade Mecanicista](09-interpretabilidade-mecanistica-e-ai-safety.md)
+- [10. Problemas em aberto e conclusão](10-problemas-em-aberto-e-conclusao.md)
 
 ## Source and licensing
 

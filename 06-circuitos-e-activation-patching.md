@@ -1,6 +1,6 @@
 ---
-title: "7. Circuitos em IM: activation patching para induzir um modelo a mentir"
-order: 7
+title: "6. Circuitos em IM: activation patching para induzir um modelo a mentir"
+order: 6
 ---
 
 Extração e análise de *features* constituem uma ferramenta útil de descrição de vetores de ativação. Para entender como tais *features* se conectam e interagem entre si resultando num comportamento específico do modelo, circuitos são a abstração matemática que captura os mecanismos internos.

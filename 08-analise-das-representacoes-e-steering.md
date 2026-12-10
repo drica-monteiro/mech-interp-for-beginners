@@ -1,9 +1,9 @@
 ---
-title: "9. Análise das representações: direcionando o comportamento do modelo"
-order: 9
+title: "8. Análise das representações: direcionando o comportamento do modelo"
+order: 8
 ---
 
-## 9.3 Representation Engineering e Steering
+## 8.1 Representation Engineering e Steering
 
 Os últimos capítulos apresentaram ferramentas para localizar e entender as representações internas de um modelo a partir de um comportamento observado. Agora veremos como é possível realizar o caminho inverso: como alteramos o espaço de ativações diretamente com o objetivo de induzir comportamentos específicos.
 
@@ -21,7 +21,7 @@ $$\tilde h_\ell=h_\ell+\alpha v_{\mathrm{steer}},$$
 
 sendo $$\alpha$$ o parâmetro de intensidade.
 
-![Figura 6: Steering Vectors](figures/09-steering/figure-15-steering-vectors.png)
+![Figura 6: Steering Vectors](figures/08-steering/figure-15-steering-vectors.png)
 
 Figura 6: **Steering Vectors.** Um *steering vector* $$v_{\mathrm{steer}}$$ é construído a partir da diferença entre as médias e somado ao estado original $$h_\ell$$ para obter o modificado $$\tilde h_\ell$$ durante a inferência.
 

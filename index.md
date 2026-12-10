@@ -11,14 +11,14 @@ Minicurso introdutório de Interpretabilidade Mecanicista, janeiro de 2027. O ca
 - [0. Entendendo a arquitetura Transformers]({{ '/00-understanding-transformers.html' | relative_url }})
 - [1. Introdução à Interpretabilidade Mecanicista]({{ '/01-introducao-interpretabilidade-mecanistica.html' | relative_url }})
 - [2. Os limites da avaliação comportamental: por que olhar pra dentro?]({{ '/02-limites-da-avaliacao-comportamental.html' | relative_url }})
-- [4. Conceitos fundamentais]({{ '/04-conceitos-fundamentais.html' | relative_url }})
-- [5. Hipóteses fundamentais em Interpretabilidade Mecanicista]({{ '/05-hipoteses-fundamentais.html' | relative_url }})
-- [6. Análise e extração de Features]({{ '/06-analise-e-extracao-de-features.html' | relative_url }})
-- [7. Circuitos em IM: activation patching para induzir um modelo a mentir]({{ '/07-circuitos-e-activation-patching.html' | relative_url }})
-- [8. Colocando uma lente nas representações intermediárias]({{ '/08-lentes-nas-representacoes-intermediarias.html' | relative_url }})
-- [9. Análise das representações: direcionando o comportamento do modelo]({{ '/09-analise-das-representacoes-e-steering.html' | relative_url }})
-- [10. AI Safety para além da Interpretabilidade Mecanicista]({{ '/10-interpretabilidade-mecanistica-e-ai-safety.html' | relative_url }})
-- [11. Problemas em aberto e conclusão]({{ '/11-problemas-em-aberto-e-conclusao.html' | relative_url }})
+- [3. Conceitos fundamentais]({{ '/03-conceitos-fundamentais.html' | relative_url }})
+- [4. Hipóteses fundamentais em Interpretabilidade Mecanicista]({{ '/04-hipoteses-fundamentais.html' | relative_url }})
+- [5. Análise e extração de Features]({{ '/05-analise-e-extracao-de-features.html' | relative_url }})
+- [6. Circuitos em IM: activation patching para induzir um modelo a mentir]({{ '/06-circuitos-e-activation-patching.html' | relative_url }})
+- [7. Colocando uma lente nas representações intermediárias]({{ '/07-lentes-nas-representacoes-intermediarias.html' | relative_url }})
+- [8. Análise das representações: direcionando o comportamento do modelo]({{ '/08-analise-das-representacoes-e-steering.html' | relative_url }})
+- [9. AI Safety para além da Interpretabilidade Mecanicista]({{ '/09-interpretabilidade-mecanistica-e-ai-safety.html' | relative_url }})
+- [10. Problemas em aberto e conclusão]({{ '/10-problemas-em-aberto-e-conclusao.html' | relative_url }})
 
 ## Fonte e licença
 
