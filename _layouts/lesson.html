@@ -21,7 +21,7 @@
 {% assign lessons = site.pages | where_exp: 'p', 'p.order != nil' | sort: 'order' %}
 <div class="shell" id="shell">
 <aside class="course-sidebar" id="course-sidebar"><nav class="course-nav" aria-label="Sumário"><p class="eyebrow">Sumário</p>
-{% for lesson in lessons %}<a class="{% if page.url == lesson.url %}active{% endif %}" href="{{ lesson.url | relative_url }}" {% if page.url == lesson.url %}aria-current="page"{% endif %}>{{ lesson.title | escape }}</a>{% endfor %}
+{% for lesson in lessons %}<a class="{% if page.url == lesson.url %}active{% endif %}" href="{{ lesson.url | relative_url }}" {% if page.url == lesson.url %}aria-current="page"{% endif %}>{{ lesson.title | escape }}</a>{% if lesson.order == -1 %}<a class="{% if page.url == '/sobre.html' %}active{% endif %}" href="{{ '/sobre.html' | relative_url }}" {% if page.url == '/sobre.html' %}aria-current="page"{% endif %}>Sobre o material</a>{% endif %}{% endfor %}
 </nav></aside>
 <main id="main" tabindex="-1">
 <div class="article-header">
@@ -35,8 +35,8 @@
 <article id="lesson-content">{{ content }}</article>
 {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
 {% for lesson in lessons %}{% if found %}{% assign next = lesson %}{% break %}{% endif %}{% if lesson.url == page.url %}{% assign found = true %}{% else %}{% assign prev = lesson %}{% endif %}{% endfor %}
-<nav class="pager" aria-label="Navegação entre capítulos">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Anterior</span>← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Próximo</span>{{ next.title | escape }} →</a>{% endif %}</nav>
-<footer><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
+{% if page.order != nil %}<nav class="pager" aria-label="Navegação entre capítulos">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Anterior</span>← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Próximo</span>{{ next.title | escape }} →</a>{% endif %}</nav>{% endif %}
+<footer><p><a href="{{ '/sobre.html' | relative_url }}">Sobre o material</a> · <a href="https://github.com/drica-monteiro/mech-interp-for-beginners">GitHub</a></p><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
 </main>
 <aside class="toc-sidebar" id="toc-sidebar" hidden><nav aria-label="Nesta página"><p class="eyebrow">Nesta página</p><ul id="section-toc"></ul></nav></aside>
 </div>
