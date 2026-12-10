@@ -4,20 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<script>try{var t=localStorage.getItem('mi-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/site.js' | relative_url }}"></script>
 </head>
-<body>
-<header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><span>Minicurso · Janeiro de 2027</span></header>
-<div class="shell">
-<aside><nav aria-label="Conteúdo do curso"><p class="eyebrow">Conteúdo do curso</p>
+<body class="{% if page.order == -1 %}home{% endif %}">
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="{{ '/' | relative_url }}"><span class="brand-kicker">Minicurso · Janeiro de 2027</span><span>{{ site.title | escape }}</span></a>
+<div class="header-actions">
+<button class="control" id="menu-toggle" type="button" aria-controls="course-sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Sumário</span></button>
+<button class="control" id="theme-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg><span>Modo escuro</span></button>
+</div></div></header>
 {% assign lessons = site.pages | where_exp: 'p', 'p.order != nil' | sort: 'order' %}
+<div class="shell" id="shell">
+<aside class="course-sidebar" id="course-sidebar"><nav class="course-nav" aria-label="Conteúdo do curso"><p class="eyebrow">Conteúdo do curso</p>
 {% for lesson in lessons %}<a class="{% if page.url == lesson.url %}active{% endif %}" href="{{ lesson.url | relative_url }}" {% if page.url == lesson.url %}aria-current="page"{% endif %}>{{ lesson.title | escape }}</a>{% endfor %}
 </nav></aside>
-<main><p class="eyebrow">Notas do curso</p><h1>{{ page.title | escape }}</h1>{{ content }}
+<main id="main" tabindex="-1">
+<div class="article-header">
+{% if page.order == -1 %}
+<p class="eyebrow">Minicurso introdutório</p>
+{% else %}
+<p class="eyebrow">{% if page.order != nil %}Capítulo {{ page.order }}{% else %}Notas do curso{% endif %}</p><h1>{{ page.title | escape }}</h1>
+{% endif %}
+<p class="byline">Adriana Laurindo Monteiro <span aria-hidden="true">·</span> Janeiro de 2027</p>
+</div>
+<article id="lesson-content">{{ content }}</article>
 {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
 {% for lesson in lessons %}{% if found %}{% assign next = lesson %}{% break %}{% endif %}{% if lesson.url == page.url %}{% assign found = true %}{% else %}{% assign prev = lesson %}{% endif %}{% endfor %}
-<div class="pager">{% if prev %}<a href="{{ prev.url | relative_url }}">← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}">{{ next.title | escape }} →</a>{% endif %}</div>
-<footer style="margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.65"><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
-</main></div></body></html>
+<nav class="pager" aria-label="Navegação entre capítulos">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Anterior</span>← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Próximo</span>{{ next.title | escape }} →</a>{% endif %}</nav>
+<footer><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
+</main>
+<aside class="toc-sidebar" id="toc-sidebar" hidden><nav aria-label="Nesta página"><p class="eyebrow">Nesta página</p><ul id="section-toc"></ul></nav></aside>
+</div>
+</body>
+</html>
