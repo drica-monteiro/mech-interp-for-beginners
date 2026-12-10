@@ -1,15 +1,15 @@
 ---
-title: Welcome
+title: Início
 order: -1
 permalink: /
 ---
 
-# Draft course outline
+# Mech Interp for Beginners
 
-Working version of Mech Interp for Beginners, January 2027. The source extracts below are a writing scaffold, not finished lecture notes. Chapter 0 is a separate introductory chapter on Transformers. Original survey chapter numbers are retained for the remaining chapters; chapters without selected excerpts are omitted.
+Minicurso introdutório de Interpretabilidade Mecanicista, janeiro de 2027. O cap. 0 é um capítulo introdutório à parte, sobre a arquitetura Transformers.
 
-- [0. Understanding Transformers]({{ '/00-understanding-transformers.html' | relative_url }})
-- [1. Introdução à Interpretabilidade Mecanística]({{ '/01-introducao-interpretabilidade-mecanistica.html' | relative_url }})
+- [0. Entendendo a arquitetura Transformers]({{ '/00-understanding-transformers.html' | relative_url }})
+- [1. Introdução à Interpretabilidade Mecanicista]({{ '/01-introducao-interpretabilidade-mecanistica.html' | relative_url }})
 - [2. Os limites da avaliação comportamental: por que olhar pra dentro?]({{ '/02-limites-da-avaliacao-comportamental.html' | relative_url }})
 - [4. Conceitos fundamentais]({{ '/04-conceitos-fundamentais.html' | relative_url }})
 - [5. Hipóteses fundamentais em Interpretabilidade Mecanicista]({{ '/05-hipoteses-fundamentais.html' | relative_url }})
@@ -20,6 +20,6 @@ Working version of Mech Interp for Beginners, January 2027. The source extracts 
 - [10. AI Safety para além da Interpretabilidade Mecanicista]({{ '/10-interpretabilidade-mecanistica-e-ai-safety.html' | relative_url }})
 - [11. Problemas em aberto e conclusão]({{ '/11-problemas-em-aberto-e-conclusao.html' | relative_url }})
 
-## Source and license
+## Fonte e licença
 
 Este material é baseado em Barez et al. (2026), *[Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety](https://arxiv.org/abs/2611.08438v2)*, disponível sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Trechos e figuras do survey foram traduzidos, adaptados e reformatados; as figuras reproduzidas trazem a fonte na legenda. O conteúdo original da autora é licenciado sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Os autores do survey não endossam este material.
