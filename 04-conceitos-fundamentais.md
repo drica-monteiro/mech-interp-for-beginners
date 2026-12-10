@@ -2,7 +2,7 @@
 title: "4. Conceitos fundamentais"
 order: 4
 ---
-Essa é uma seção 'dicionário'. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.
+Esse é um capítulo 'dicionário'. Aqui reunimos vários termos e conceitos usados nesse material e difundidos na literatura da área.
 
 ## 4.1 Compreensão comportamental vs. mecanicista
 
@@ -10,11 +10,11 @@ Essa é uma seção 'dicionário'. Aqui reunimos vários termos e conceitos usad
 
 Interpretabilidade comportamental estuda um modelo $$f_\theta:\mathcal{X}\to\mathcal{Y}$$ através dos pares de *input*–*output* $$(x, f_\theta(x))$$ para $$x\in\mathcal{D}\subseteq\mathcal{X}$$, sendo $$\mathcal{D}$$ um conjunto de teste finito. Também podemos usar o termo '*black-box*' para nos referirmos a essa classe de métodos, já que, nesse caso, literalmente lidamos com o modelo como uma caixa-preta.
 
-**Interpretabilidade Mecanística (IM)**
+**Interpretabilidade Mecanicista (IM)**
 
-Interpretabilidade Mecanística estuda um modelo $$f_\theta:\mathcal{X}\to\mathcal{Y}$$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros $$\theta$$ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
+Interpretabilidade Mecanicista estuda um modelo $$f_\theta:\mathcal{X}\to\mathcal{Y}$$ por meio do exame de seus cálculos internos, incluindo as ativações do modelo e os parâmetros $$\theta$$ que o produziram. Note que essa investigação pode acontecer em diferentes níveis de granularidade em relação ao comportamento do modelo. Resumidamente, IM caracteriza como um comportamento ou saída de um modelo é computado.
 
-Os métodos de IM têm como principal objetivo produzir interpretações causais das representações internas que, em sua maioria, são inteligíveis a nós, humanos. Podemos citar, entre os vários do campo IM, métodos de extrações de *features*, descoberta de circuitos e métodos de *decoding*. Cada abordagem possui premissas próprias que podem produzir diferentes explicações com limitações específicas. Apesar das limitações que serão discutidas nos próximos capítulos, é seguro dizer que o campo de IM produziu técnicas modernas com resultados consolidados, constituindo uma análise sistemática de diversas famílias de modelos, inclusive com aplicações relevantes no contexto de segurança ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717); [MacDiarmid et al., 2024](https://www.anthropic.com/research/probes-catch-sleeper-agents)). 
+Os métodos de IM têm como principal objetivo produzir interpretações causais das representações internas que, em sua maioria, são inteligíveis a nós, humanos. Podemos citar, entre os vários do campo IM, métodos de extrações de *features*, descoberta de circuitos e métodos de decodificação. Cada abordagem possui premissas próprias que podem produzir diferentes explicações com limitações específicas. Apesar das limitações que serão discutidas nos próximos capítulos, é seguro dizer que o campo de IM produziu técnicas modernas com resultados consolidados, constituindo uma análise sistemática de diversas famílias de modelos, inclusive com aplicações relevantes no contexto de segurança ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717); [MacDiarmid et al., 2024](https://www.anthropic.com/research/probes-catch-sleeper-agents)). 
 
 ## 4.2 Polissemia neural nas representações do modelo
 
@@ -32,13 +32,15 @@ Dado que neurônios podem ser polissêmicos, IM passou a olhar para outras alter
 
 Note que o termo *feature* não tem uma formulação matemática precisa quanto a sua forma, premissas e restrições. Além disso, muitos trabalhos divergem quanto ao que se chama de *feature* e operacionalizam seus métodos de maneiras distintas: alguns podem calculá-las a partir de métodos lineares ou aproximadamente lineares ou componentes linearizadas das representações internas ([Yun et al., 2021](https://aclanthology.org/2021.deelio-1.1/); [Marks & Tegmark, 2024](https://arxiv.org/abs/2310.06824); [Arditi et al., 2024](https://arxiv.org/abs/2406.11717)), enquanto outros podem considerar *features* originadas a partir de estruturas não lineares ([Kirch et al., 2024](https://arxiv.org/abs/2411.03343)).
 
-⚠️ **Atenção** *Feature* no contexto de IM não tem o mesmo significado que tem em *Machine Learning* em geral. Ou seja, *feature* aqui não é uma variável a ser usada para um algoritmo de regressão ou classificação.
+⚠️ **Atenção:** *Feature* no contexto de IM não tem o mesmo significado que tem em *Machine Learning* em geral. Ou seja, *feature* aqui não é uma variável a ser usada para um algoritmo de regressão ou classificação.
 
 ### 4.3.1 Espaço de ativações
-É a cópia de $$\mathbb{R}^d$$ na qual vivem as ativações de uma certa camada, uma coordenada por neurônio. As feature directions discutidas nesse trabalho são direções nesse espaço. Esse espaço pode estar relacionado a diferentes componentes: *residual stream*, saída do bloco MLP ou de atenção. Em cada caso, a dimensão $$d$$ é determinada pela dimensão da matriz de peso daquele componente.
+É a cópia de $$\mathbb{R}^d$$ na qual vivem as ativações de uma certa camada, uma coordenada por neurônio. As *feature directions* discutidas nesse material são direções nesse espaço. Esse espaço pode estar relacionado a diferentes componentes: *residual stream*, saída do bloco MLP ou de atenção. A dimensão $$d$$ é o que chamamos de dimensão oculta.
 
-### 4.3.2 Qual a diferença entre neurônio vs ativação vs pesos
-Será que coloco isso?
+### 4.3.2 Qual a diferença entre neurônio vs. ativação vs. pesos
+Pesos são os números aprendidos durante o treinamento de um modelo (logo, eles independem do *prompt* usado como *input* por um usuário). No bloco MLP, eles são $$W_1, W_2$$ e $$b_1, b_2$$ usando a notação do cap. 0.
+
+Um neurônio é uma unidade na camada oculta de uma rede neural: é um lugar na rede que também não depende do *input*. No caso do bloco MLP, um neurônio $$i$$ é a i-ésima coordenada da camada oculta do MLP. Já a ativação é o valor que esse neurônio assume ao realizarmos uma inferência. Então ela depende do *prompt* e também da posição $$t$$ de cada *token* desse *prompt*. Pensando no exemplo do 'neurônio relacionado à cor azul', o valor de suas ativações pode mudar a depender da frase ('a cor do céu'). *Patching* e *steering*, métodos estudados nesse material, mexem nas ativações, e não nos pesos. 
 
 ## 4.5 Circuitos como descrições de mecanismos internos
 
@@ -54,7 +56,7 @@ Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vez
 
 **Exemplos de circuitos**
  - **Circuito *Induction head*:** duas cabeças de atenção que cooperativamente implementam *in-context learning* ([Olsson et al., 2022](https://arxiv.org/abs/2209.11895)).
- - **Circuito QK:** Interações entre as matrizes *Query-Key* que priorizam certas posições de *tokens* ([Kamath et al., 2025](https://transformer-circuits.pub/2025/attention-qk/)).
+ - **Circuito QK:** interações entre as matrizes *query-key* que priorizam certas posições de *tokens* ([Kamath et al., 2025](https://transformer-circuits.pub/2025/attention-qk/)).
 
 ## 4.6 Probes
 *Probe* é uma função (em geral simples, por exemplo uma função linear) que aprende alguma quantidade de interesse a partir das ativações de uma rede neural.
@@ -62,8 +64,8 @@ Já temos algumas seções escritas e uns kms rodados. Já usei algumas boas vez
 ## 4.7 Análise mecanicista
 Embora *AI Interpretability* possa ser um termo muito amplo para métodos que trazem um entendimento dos mecanismos de um modelo de IA, vamos usar o termo 'mecanicista' apenas para aqueles cuja análise satisfaz dois critérios:
 
-- Análise de componentes internos: tem como alvo as representações intermediárias do modelo, sejam elas neurônios, ativações, *features*, *attention heads* etc. ou quaisquer outros parâmetros de aprendizado (normalização, *embedding*, *unembedding*).
+- Análise de componentes internos: tem como alvo as representações intermediárias do modelo, sejam elas neurônios, ativações, *features*, cabeças de atenção etc. ou quaisquer outros parâmetros de aprendizado (normalização, *embedding*, *unembedding*).
 - Afirmações causais: análises que envolvem intervenção (ablações, *patching* ou *steering*) e estabelecem relações de causa e consequência.
 
-Uma *probe* linear, por exemplo, pode ser ótima estratégia para extrair conceitos decodificados no espaço de ativações, mas é ao realizar uma intervenção causal usando a *feature* extraída que a *probe* linear deixa de ser uma abordagem correlacional para se tornar mecanicista.
+Uma *probe* linear, por exemplo, pode ser ótima estratégia para extrair conceitos codificados no espaço de ativações, mas é ao realizar uma intervenção causal usando a *feature* extraída que a *probe* linear deixa de ser uma abordagem correlacional para se tornar mecanicista.
 
