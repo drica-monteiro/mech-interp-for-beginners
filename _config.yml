@@ -1,5 +1,5 @@
 title: Mech Interp for Beginners
-description: An introductory course in mechanistic interpretability
+description: Material introdutório de acesso aberto sobre Interpretabilidade Mecanicista
 markdown: kramdown
 kramdown:
   math_engine: mathjax
@@ -12,3 +12,4 @@ exclude:
   - README.md
   - EDITING.md
   - EXTRACTION-NOTES.md
+  - AGENTS.md

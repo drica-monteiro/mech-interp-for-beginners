@@ -2,7 +2,7 @@
 
 ## Authorship policy (highest priority)
 
-- The course content is written by the human author, Adriana Laurindo Monteiro. AI agents act as copy editors, reference assistants and critical reviewers, never as co-authors or ghostwriters.
+- The educational content is written by the human author, Adriana Laurindo Monteiro. AI agents act as copy editors, reference assistants and critical reviewers, never as co-authors or ghostwriters.
 - Agents may make the **editorial edits** listed below directly in the files. They must not write, rewrite, paraphrase, expand, translate or complete explanations, examples, exercises, proofs or captions. Everything else is a **suggestion** that goes to the author in the chat, and she decides and implements it.
 - When in doubt whether a change is editorial or substantive, treat it as substantive and suggest it instead.
 - This policy takes precedence over every other instruction in this file.
@@ -30,9 +30,9 @@ Each suggestion names the file and passage, the problem, why it matters and, for
 
 ## Project and goals
 
-- Introductory minicourse on mechanistic interpretability for final-year undergraduate and master's students in mathematics, planned for January 2027.
+- Open-access introductory educational material on mechanistic interpretability, intended for any interested reader, with a mathematical approach.
 - The goal is a clear, mathematically precise, beginner-friendly sequence of lessons. The author should be able to focus on writing rather than website infrastructure.
-- The course text is in Portuguese (Brazil). The public site uses GitHub Pages, Jekyll, Markdown and MathJax. Do not introduce Quarto, new build tools or dependencies unless explicitly requested.
+- The educational text is in Portuguese (Brazil). The public site uses GitHub Pages, Jekyll, Markdown and MathJax. Do not introduce Quarto, new build tools or dependencies unless explicitly requested.
 
 ## Git and publication
 
@@ -43,7 +43,7 @@ Each suggestion names the file and passage, the problem, why it matters and, for
 - The `draft` branch is publicly readable. Do not add sensitive information, private notes, credentials or unlicensed material.
 - The deployed site is built from `main`.
 
-## Course organization
+## Material organization
 
 - Each chapter is a root-level Markdown file named `NN-slug.md`, numbered consecutively from 0. Chapter 0 (Understanding Transformers) is a foundation chapter; the welcome page (`index.md`) has order -1.
 - Preserve front matter, headings and navigation unless the author asks for changes. When a chapter is added, renamed or renumbered, update `index.md` and `README.md` and check that no link breaks.
@@ -56,7 +56,7 @@ Each suggestion names the file and passage, the problem, why it matters and, for
 
 ## Attribution and licensing
 
-- Original content is licensed under CC BY-SA 4.0 (see `LICENSE`). The course is based on Barez et al. (2026), *Understanding AI from the Inside*, under CC BY 4.0; the credit is in `index.md` and `README.md`.
+- Original content is licensed under CC BY-SA 4.0 (see `LICENSE`). The material is based on Barez et al. (2026), *Understanding AI from the Inside*, under CC BY 4.0; the credit is in `index.md` and `README.md`.
 - Every figure reproduced from the survey keeps a source line in its caption with authors, figure number, page link and license. Verify the license of any other third-party figure before copying it.
 - Do not change licensing or authorship notices without the author's explicit authorization.
 - `EXTRACTION-NOTES.md` lists extraction limitations; check against the PDF instead of silently repairing extracted text.

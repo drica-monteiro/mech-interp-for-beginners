@@ -6,7 +6,7 @@ permalink: /
 
 # Mech Interp for Beginners
 
-Minicurso introdutório de Interpretabilidade Mecanicista, janeiro de 2027. O cap. 0 é um capítulo introdutório à parte, sobre a arquitetura Transformers.
+Material introdutório de acesso aberto sobre Interpretabilidade Mecanicista. O cap. 0 é um capítulo introdutório à parte, sobre a arquitetura Transformers.
 
 - [0. Entendendo a arquitetura Transformers]({{ '/00-understanding-transformers.html' | relative_url }})
 - [1. Introdução à Interpretabilidade Mecanicista]({{ '/01-introducao-interpretabilidade-mecanistica.html' | relative_url }})

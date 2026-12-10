@@ -1,4 +1,4 @@
-# Editing the minicourse
+# Editing the material
 
 - Open a lesson Markdown file in GitHub and click the pencil icon.
 - Keep the metadata between the two `---` lines. Write your notes below it.

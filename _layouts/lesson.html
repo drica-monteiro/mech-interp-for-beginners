@@ -13,24 +13,24 @@
 <body class="{% if page.order == -1 %}home{% endif %}">
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="{{ '/' | relative_url }}"><span class="brand-kicker">Minicurso · Janeiro de 2027</span><span>{{ site.title | escape }}</span></a>
+<a class="brand" href="{{ '/' | relative_url }}"><span class="brand-kicker">Interpretabilidade Mecanicista</span><span>{{ site.title | escape }}</span></a>
 <div class="header-actions">
 <button class="control" id="menu-toggle" type="button" aria-controls="course-sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Sumário</span></button>
 <button class="control" id="theme-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg><span>Modo escuro</span></button>
 </div></div></header>
 {% assign lessons = site.pages | where_exp: 'p', 'p.order != nil' | sort: 'order' %}
 <div class="shell" id="shell">
-<aside class="course-sidebar" id="course-sidebar"><nav class="course-nav" aria-label="Conteúdo do curso"><p class="eyebrow">Conteúdo do curso</p>
+<aside class="course-sidebar" id="course-sidebar"><nav class="course-nav" aria-label="Sumário"><p class="eyebrow">Sumário</p>
 {% for lesson in lessons %}<a class="{% if page.url == lesson.url %}active{% endif %}" href="{{ lesson.url | relative_url }}" {% if page.url == lesson.url %}aria-current="page"{% endif %}>{{ lesson.title | escape }}</a>{% endfor %}
 </nav></aside>
 <main id="main" tabindex="-1">
 <div class="article-header">
 {% if page.order == -1 %}
-<p class="eyebrow">Minicurso introdutório</p>
+<p class="eyebrow">Material de acesso aberto</p>
 {% else %}
-<p class="eyebrow">{% if page.order != nil %}Capítulo {{ page.order }}{% else %}Notas do curso{% endif %}</p><h1>{{ page.title | escape }}</h1>
+<p class="eyebrow">{% if page.order != nil %}Capítulo {{ page.order }}{% else %}Material de estudo{% endif %}</p><h1>{{ page.title | escape }}</h1>
 {% endif %}
-<p class="byline">Adriana Laurindo Monteiro <span aria-hidden="true">·</span> Janeiro de 2027</p>
+<p class="byline">Adriana Laurindo Monteiro</p>
 </div>
 <article id="lesson-content">{{ content }}</article>
 {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
