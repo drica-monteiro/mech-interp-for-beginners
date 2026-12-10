@@ -4,7 +4,7 @@
 
 ## Chapters
 
-- [0. Entendendo a arquitetura Transformers](00-understanding-transformers.md)
+- [0. Entendendo a arquitetura Transformer](00-understanding-transformers.md)
 - [1. Introdução à Interpretabilidade Mecanicista](01-introducao-interpretabilidade-mecanistica.md)
 - [2. Os limites da avaliação comportamental: por que olhar pra dentro?](02-limites-da-avaliacao-comportamental.md)
 - [3. Conceitos fundamentais](03-conceitos-fundamentais.md)
