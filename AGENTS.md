@@ -71,7 +71,7 @@ Each suggestion names the file and passage, the problem, why it matters and, for
 
 Terms kept in English and written in italics in the prose (update as new terms appear):
 
-*activation patching*, *probe*, *probing classifier*, *residual stream*, *steering*, *steering vector*, *transcoder*, *tuned lens*, *logit lens*, *feature*, *scheming*, *deception*, *sandbagging*, *black-box*, *decoding*, *baseline*, *reward hacking*, *inoculation prompting*, *framework*, *AI control*, *deployment*
+*activation patching*, *probe*, *probing classifier*, *residual stream*, *steering*, *steering vector*, *transcoder*, *tuned lens*, *logit lens*, *feature*, *scheming*, *deception*, *sandbagging*, *black-box*, *baseline*, *reward hacking*, *inoculation prompting*, *framework*, *AI control*, *deployment*, *embedding*, *feature direction*, *input*, *key*, *large language model*, *multi-head*, *multi-layer perceptron*, *output*, *query*, *value*, *difference-in-means*, *sparse autoencoder*, *principal component analysis*, *natural language processing*, *reinforcement learning from human feedback*, *log-sum-exp*, *prompt injection*
 
 Words of English origin that are already Portuguese (listed in Portuguese dictionaries) are not italicized (the author's decision):
 
