@@ -30,13 +30,13 @@
 {% else %}
 <p class="eyebrow">{% if page.order != nil %}Capítulo {{ page.order }}{% else %}Material de estudo{% endif %}</p><h1>{{ page.title | escape }}</h1>
 {% endif %}
-<p class="byline">Adriana Laurindo Monteiro</p>
+<p class="byline">{% if page.order == -1 %}<a href="https://www.linkedin.com/in/adriana-laurindo-monteiro-ph-d-39255926b/">Adriana Laurindo Monteiro</a> · Pesquisadora independente{% else %}Adriana Laurindo Monteiro{% endif %}</p>
 </div>
 <article id="lesson-content">{{ content }}</article>
 {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
 {% for lesson in lessons %}{% if found %}{% assign next = lesson %}{% break %}{% endif %}{% if lesson.url == page.url %}{% assign found = true %}{% else %}{% assign prev = lesson %}{% endif %}{% endfor %}
-<nav class="pager" aria-label="Navegação entre capítulos">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Anterior</span>← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Próximo</span>{{ next.title | escape }} →</a>{% endif %}</nav>
-<footer><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
+{% if page.order != nil %}<nav class="pager" aria-label="Navegação entre capítulos">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Anterior</span>← {{ prev.title | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Próximo</span>{{ next.title | escape }} →</a>{% endif %}</nav>{% endif %}
+<footer><p><a href="{{ '/' | relative_url }}#ai-disclosure">Declaração sobre o uso de IA</a> · <a href="https://github.com/drica-monteiro/mech-interp-for-beginners">GitHub</a></p><p>© 2026 Adriana Laurindo Monteiro. O conteúdo educacional original é licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, salvo indicação em contrário. Materiais de terceiros mantêm suas respectivas licenças.</p></footer>
 </main>
 <aside class="toc-sidebar" id="toc-sidebar" hidden><nav aria-label="Nesta página"><p class="eyebrow">Nesta página</p><ul id="section-toc"></ul></nav></aside>
 </div>

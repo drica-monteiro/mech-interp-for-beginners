@@ -1,5 +1,5 @@
 ---
-title: "0. Entendendo a arquitetura Transformers"
+title: "0. Entendendo a arquitetura Transformer"
 order: 0
 ---
 
